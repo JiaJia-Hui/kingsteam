@@ -6,12 +6,12 @@
   const retryDelays = [400, 1000, 2500];
   const idleRetryDelay = 15000;
   const clips = {
-    idle: {frames: 121, columns: 11},
-    wave: {frames: 121, columns: 11},
-    point: {frames: 121, columns: 11},
-    beg: {frames: 121, columns: 11},
+    idle: {frames: 137, columns: 11},
+    wave: {frames: 137, columns: 11},
+    point: {frames: 137, columns: 11},
+    beg: {frames: 137, columns: 11},
     celebrate: {frames: 97, columns: 11},
-    pat: {frames: 121, columns: 11}
+    pat: {frames: 137, columns: 11}
   };
   const scenes = {index: 'wave', product: 'point', cart: 'beg'};
   const gestures = {
@@ -149,14 +149,19 @@
       last = now;
       elapsed += delta;
       const looping = active?.name === 'idle' || active?.name === restingClip;
-      const ended = active && !looping && elapsed >= active.frames * 1000 / rate;
-      if (requested && requested !== active && (!active || looping || ended || interrupt)) switchTo(requested);
+      // Automatic returns land on the neutral pose, including after an asset arrives late.
+      const nextFrame = Math.floor(elapsed * rate / 1000);
+      const frameInClip = active ? nextFrame % active.frames : 0;
+      const atSeam = active && (frameInClip >= active.frames - 1 ||
+        (nextFrame >= active.frames && frameInClip <= 2));
+      if (requested && requested !== active && (!active || looping || atSeam || interrupt)) switchTo(requested);
       if (!active) return;
 
       const frameNumber = Math.floor(elapsed * rate / 1000);
       // Keep moving if a one-shot gesture ends before its scene loop is ready.
       const frame = frameNumber % active.frames;
-      const fade = Math.min(1, elapsed / 180);
+      const blend = Math.min(1, elapsed / 210);
+      const fade = blend * blend * (3 - 2 * blend);
       if (frame !== lastFrame || fade < 1) {
         context.clearRect(0, 0, size, size);
         context.globalAlpha = 1 - fade;
