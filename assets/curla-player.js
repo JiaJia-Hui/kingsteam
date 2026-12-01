@@ -6,12 +6,12 @@
   const retryDelays = [400, 1000, 2500];
   const idleRetryDelay = 15000;
   const clips = {
-    idle: {frames: 121, columns: 12},
-    wave: {frames: 97, columns: 11},
-    point: {frames: 97, columns: 11},
-    beg: {frames: 97, columns: 11},
+    idle: {frames: 121, columns: 11},
+    wave: {frames: 121, columns: 11},
+    point: {frames: 121, columns: 11},
+    beg: {frames: 121, columns: 11},
     celebrate: {frames: 97, columns: 11},
-    pat: {frames: 97, columns: 10}
+    pat: {frames: 121, columns: 11}
   };
   const scenes = {index: 'wave', product: 'point', cart: 'beg'};
   const gestures = {
