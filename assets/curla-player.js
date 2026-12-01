@@ -3,19 +3,22 @@
 
   const size = 240;
   const rate = 24;
+  const leadFrames = 7;
+  const motionFrames = 121;
+  const exitFrames = 7;
+  const reactionBlendMs = 120;
   const retryDelays = [400, 1000, 2500];
   const idleRetryDelay = 15000;
   const clips = {
-    idle: {frames: 137, columns: 11},
-    wave: {frames: 137, columns: 11},
-    point: {frames: 137, columns: 11},
-    beg: {frames: 137, columns: 11},
-    celebrate: {frames: 97, columns: 11},
-    pat: {frames: 137, columns: 11}
+    idle: {join: 2},
+    wave: {join: 5},
+    point: {join: 5},
+    beg: {join: 5},
+    pat: {join: 2}
   };
   const scenes = {index: 'wave', product: 'point', cart: 'beg'};
   const gestures = {
-    idle: 'idle', wave: 'wave', point: 'point', celebrate: 'celebrate', pat: 'pat',
+    idle: 'idle', wave: 'wave', point: 'point', pat: 'pat',
     answer: 'point', think: 'idle', curious: 'idle'
   };
 
@@ -40,6 +43,7 @@
     let active, loading, requested;
     let retryTimer;
     let interrupt = false;
+    let firstFrame = 0, exitAt = null, blendMs = 0;
     let raf = 0, last = 0, elapsed = 0, lastFrame = -1, visible = true;
     let pending = autoplay === false || !Object.hasOwn(scenes, stage) ? 'idle' : scenes[stage];
 
@@ -47,13 +51,16 @@
       if (!sheets.has(name)) {
         const image = new Image();
         image.src = assets[name];
-        const spec = clips[name];
+        const {join} = clips[name];
+        const cycle = motionFrames + join;
+        const frames = leadFrames + cycle + exitFrames;
+        const columns = 11;
         sheets.set(name, image.decode().then(() => {
-          if (image.naturalWidth !== spec.columns * size ||
-              image.naturalHeight !== Math.ceil(spec.frames / spec.columns) * size) {
+          if (image.naturalWidth !== columns * size ||
+              image.naturalHeight !== Math.ceil(frames / columns) * size) {
             throw new Error('Invalid Curla animation sheet');
           }
-          return {image, name, ...spec};
+          return {image, name, columns, cycle};
         }).catch(() => {
           sheets.delete(name);
           return null;
@@ -107,6 +114,7 @@
       pending = name;
       interrupt = immediate;
       requested = undefined;
+      exitAt = null;
       prepare();
     }
 
@@ -126,12 +134,17 @@
       if (!interrupt) selectClip(restingClip, wasLooping);
     }
 
-    function switchTo(sheet) {
-      previousContext.clearRect(0, 0, size, size);
-      previousContext.drawImage(active && !canvas.hidden ? canvas : poster.complete && poster.naturalWidth ? poster : sheet.image,
-        0, 0, size, size, 0, 0, size, size);
+    function switchTo(sheet, fromNeutral = false) {
+      const replacing = active && !canvas.hidden;
+      if (replacing && !fromNeutral) {
+        previousContext.clearRect(0, 0, size, size);
+        previousContext.drawImage(canvas, 0, 0);
+      }
+      firstFrame = !replacing ? 0 : fromNeutral ? 1 : leadFrames;
+      blendMs = replacing && !fromNeutral ? reactionBlendMs : 0;
       active = sheet;
       elapsed = 0;
+      exitAt = null;
       lastFrame = -1;
       requested = undefined;
       portrait.dataset.motion = active.name;
@@ -148,26 +161,34 @@
       const delta = last ? Math.min(now - last, 100) : 0;
       last = now;
       elapsed += delta;
-      const looping = active?.name === 'idle' || active?.name === restingClip;
-      // Automatic returns land on the neutral pose, including after an asset arrives late.
-      const nextFrame = Math.floor(elapsed * rate / 1000);
-      const frameInClip = active ? nextFrame % active.frames : 0;
-      const atSeam = active && (frameInClip >= active.frames - 1 ||
-        (nextFrame >= active.frames && frameInClip <= 2));
-      if (requested && requested !== active && (!active || looping || atSeam || interrupt)) switchTo(requested);
+      if (requested && (!active || interrupt)) switchTo(requested);
       if (!active) return;
 
-      const frameNumber = Math.floor(elapsed * rate / 1000);
-      // Keep moving if a one-shot gesture ends before its scene loop is ready.
-      const frame = frameNumber % active.frames;
-      const blend = Math.min(1, elapsed / 210);
+      let timeline = firstFrame + Math.floor(elapsed * rate / 1000);
+      if (requested && requested !== active && exitAt === null) {
+        const cycleStart = leadFrames + Math.floor(Math.max(0, timeline - leadFrames) / active.cycle) * active.cycle;
+        const motionEnd = cycleStart + motionFrames;
+        exitAt = timeline <= motionEnd ? motionEnd : motionEnd + active.cycle;
+      }
+      if (requested && exitAt !== null && timeline >= exitAt + exitFrames) {
+        switchTo(requested, true);
+        timeline = firstFrame;
+      }
+
+      // The steady loop joins its own end and start, without replaying the neutral pose.
+      const frame = exitAt !== null && timeline >= exitAt
+        ? leadFrames + active.cycle + timeline - exitAt
+        : timeline < leadFrames ? timeline : leadFrames + (timeline - leadFrames) % active.cycle;
+      const blend = blendMs ? Math.min(1, elapsed / blendMs) : 1;
       const fade = blend * blend * (3 - 2 * blend);
       if (frame !== lastFrame || fade < 1) {
         context.clearRect(0, 0, size, size);
-        context.globalAlpha = 1 - fade;
-        context.drawImage(previous, 0, 0);
-        // Add premultiplied pixel contributions to avoid dimming transparent edges.
-        context.globalCompositeOperation = 'lighter';
+        if (fade < 1) {
+          context.globalAlpha = 1 - fade;
+          context.drawImage(previous, 0, 0);
+          // Add premultiplied pixel contributions to avoid dimming transparent edges.
+          context.globalCompositeOperation = 'lighter';
+        }
         context.globalAlpha = fade;
         context.drawImage(active.image, frame % active.columns * size, Math.floor(frame / active.columns) * size,
           size, size, 0, 0, size, size);
@@ -212,7 +233,7 @@
       clearTimeout(retryTimer);
     }, {once: true});
     launcher.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && active?.name === 'idle') play('wave');
+      if (event.pointerType === 'mouse' && active?.name === 'idle') play('wave', {immediate: true});
     }, {signal});
     sync();
     return {play, setBrowsing, refresh: sync};
