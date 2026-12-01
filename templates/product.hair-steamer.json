@@ -302,6 +302,27 @@
     "ks_flagship_after_comparison": {
       "type": "ks-flagship-steamer-details",
       "settings": {}
+    },
+    "ks_customer_reviews": {
+      "type": "ks-unified-product-reviews",
+      "blocks": {
+        "judge_me_reviews_review_widget_7NcyVz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_7NcyVz"
+      ],
+      "settings": {
+        "heading": "Customer Reviews",
+        "initial_limit": 10
+      }
     }
   },
   "order": [
@@ -312,6 +333,7 @@
     "image_comparison_7zamyF",
     "ks_flagship_after_comparison",
     "custom_content_nLaLwh",
-    "blocks_jcpQxR"
+    "blocks_jcpQxR",
+    "ks_customer_reviews"
   ]
 }

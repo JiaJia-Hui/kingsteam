@@ -144,12 +144,34 @@
     "ks_jy162_intro": {
       "type": "ks-jy162-intro",
       "settings": {}
+    },
+    "ks_customer_reviews": {
+      "type": "ks-unified-product-reviews",
+      "blocks": {
+        "judge_me_reviews_review_widget_7NcyVz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_7NcyVz"
+      ],
+      "settings": {
+        "heading": "Customer Reviews",
+        "initial_limit": 10
+      }
     }
   },
   "order": [
     "d880451e-1d96-4f33-80f8-fffa1f3ffaa1",
     "1634180644dff29e33",
     "main",
-    "ks_jy162_intro"
+    "ks_jy162_intro",
+    "ks_customer_reviews"
   ]
 }

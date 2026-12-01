@@ -122,16 +122,19 @@
         "sticky_atc_compare": false
       }
     },
+    "ks_hs2102_intro": {
+      "type": "ks-hs2102-intro",
+      "settings": {}
+    },
     "17629351106d35bb0b": {
-      "type": "apps",
+      "type": "ks-unified-product-reviews",
       "blocks": {
         "judge_me_reviews_review_widget_7NcyVz": {
           "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "disabled": true,
           "settings": {
             "review_data": "real_data",
             "max_width": 1200,
-            "show_shop_reviews": true,
+            "show_shop_reviews": false,
             "empty_state": "empty_widget"
           }
         }
@@ -140,20 +143,9 @@
         "judge_me_reviews_review_widget_7NcyVz"
       ],
       "settings": {
-        "heading": "",
-        "heading_size": "h3",
-        "subheading": "",
-        "header_alignment": "center",
-        "container": "container",
-        "background_color": "",
-        "padding_top": 50,
-        "padding_bottom": 50,
-        "custom_class": ""
+        "heading": "Customer Reviews",
+        "initial_limit": 10
       }
-    },
-    "ks_hs2102_intro": {
-      "type": "ks-hs2102-intro",
-      "settings": {}
     }
   },
   "order": [

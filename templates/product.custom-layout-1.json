@@ -211,6 +211,27 @@
       ],
       "name": "Full width image",
       "settings": {}
+    },
+    "ks_customer_reviews": {
+      "type": "ks-unified-product-reviews",
+      "blocks": {
+        "judge_me_reviews_review_widget_7NcyVz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_7NcyVz"
+      ],
+      "settings": {
+        "heading": "Customer Reviews",
+        "initial_limit": 10
+      }
     }
   },
   "order": [
@@ -218,6 +239,7 @@
     "1634180644dff29e33",
     "main",
     "custom_content_ygBUbQ",
-    "blocks_hTLpi4"
+    "blocks_hTLpi4",
+    "ks_customer_reviews"
   ]
 }

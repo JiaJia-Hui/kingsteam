@@ -1,0 +1,155 @@
+{%- capture imported_reviews -%}
+  {%- render 'ks-imported-review-cards', product_id: product.id -%}
+{%- endcapture -%}
+{%- assign has_imported_reviews = false -%}
+{%- if imported_reviews != blank -%}
+  {%- assign has_imported_reviews = true -%}
+{%- endif -%}
+<ks-product-reviews
+  class="ks-product-reviews{% if has_imported_reviews %} ks-product-reviews--with-imported{% endif %}"
+  id="kingsteam-product-reviews"
+  data-initial-limit="{{ section.settings.initial_limit }}"
+>
+  <div class="container">
+    {%- if has_imported_reviews -%}
+      <h2 class="h3 ks-product-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <div class="ks-product-reviews__native" data-ks-native-reviews>
+      {%- for block in section.blocks -%}
+        {%- render block -%}
+      {%- endfor -%}
+    </div>
+    <div class="ks-product-reviews__cards" id="ks-imported-review-list-{{ section.id }}">
+      {{ imported_reviews }}
+    </div>
+    <div class="ks-product-reviews__actions">
+      <button class="ks-product-reviews__more" type="button" hidden aria-expanded="false">Show more reviews</button>
+    </div>
+  </div>
+</ks-product-reviews>
+{% stylesheet %}
+  .ks-product-reviews {
+    display: block;
+    padding-block: clamp(32px, 5vw, 64px);
+    scroll-margin-top: 112px;
+  }
+  .ks-product-reviews--with-imported {
+    background: #f5efe9;
+    color: #34291f;
+  }
+  .ks-product-reviews__heading {
+    text-align: center;
+    margin: 0;
+  }
+  .ks-product-reviews--with-imported .jdgm-rev-widg {
+    border: 0;
+    padding: 0;
+    margin-block: 14px 20px;
+  }
+  .ks-product-reviews--with-imported .jdgm-rev-widg__title,
+  .ks-product-reviews:has([data-ks-store-review]) .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__summary,
+  .ks-product-reviews--with-imported .jdgm-rev-widg[data-average-rating="0.00"] .jdgm-rev-widg__summary,
+  .ks-product-reviews--with-imported .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__summary {
+    display: none;
+  }
+  .ks-product-reviews .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__body { margin: 0; }
+  .ks-product-reviews__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1060px;
+    margin-inline: auto;
+  }
+  .ks-product-reviews__card {
+    background: #fffdf9;
+    border: 1px solid #e1d6c9;
+    border-radius: 12px;
+    padding: clamp(17px, 2vw, 25px);
+  }
+  .ks-product-reviews__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+  .ks-product-reviews__rating { color: #75512f; letter-spacing: .14em; }
+  .ks-product-reviews__source { color: #655747; font-size: .88em; }
+  .ks-product-reviews__quote {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .ks-product-reviews__quote p { margin: 0; }
+  .ks-product-reviews__actions { text-align: center; }
+  .ks-product-reviews__more {
+    border: 1px solid #a29180;
+    border-radius: 99px;
+    margin-top: 16px;
+    padding: 9px 18px;
+    color: inherit;
+    cursor: pointer;
+  }
+  .ks-product-reviews__more:focus-visible { outline: 2px solid #75512f; outline-offset: 3px; }
+  .ks-product-reviews [data-ks-review-overflow],
+  .ks-product-reviews__more[hidden] { display: none !important; }
+  @media (max-width: 639px) {
+    .ks-product-reviews__cards { grid-template-columns: 1fr; gap: 12px; }
+  }
+{% endstylesheet %}
+{% javascript %}
+  if (!customElements.get('ks-product-reviews')) {
+    customElements.define('ks-product-reviews', class extends HTMLElement {
+      connectedCallback() {
+        this.more = this.querySelector('.ks-product-reviews__more');
+        if (!this.more || this.observer) return;
+
+        this.native = this.querySelector('[data-ks-native-reviews]');
+        this.cards = this.querySelector('.ks-product-reviews__cards');
+        this.limit = Number(this.dataset.initialLimit);
+        this.expanded = false;
+        this.more.onclick = () => {
+          this.expanded = !this.expanded;
+          this.more.setAttribute('aria-expanded', String(this.expanded));
+          this.more.textContent = this.expanded ? 'Show fewer reviews' : 'Show more reviews';
+          this.applyReviewLimit();
+        };
+        this.observer = new MutationObserver(() => this.applyReviewLimit());
+        this.observer.observe(this.native, {childList: true, subtree: true});
+        this.observer.observe(this.cards, {childList: true});
+        this.applyReviewLimit();
+      }
+      disconnectedCallback() {
+        this.observer?.disconnect();
+        this.observer = null;
+      }
+      applyReviewLimit() {
+        const nativeReviews = this.native.querySelectorAll('.jdgm-rev-widg__reviews .jdgm-rev');
+        const cards = this.cards.querySelectorAll('[data-ks-imported-review], [data-ks-store-review]');
+        const nativeSlots = Math.max(0, this.limit - cards.length);
+        cards.forEach((card, i) => {
+          card.toggleAttribute('data-ks-review-overflow', !this.expanded && i >= this.limit);
+        });
+        nativeReviews.forEach((card, i) => {
+          card.toggleAttribute('data-ks-review-overflow', !this.expanded && i >= nativeSlots);
+        });
+        this.more.hidden = cards.length + nativeReviews.length <= this.limit;
+      }
+    });
+  }
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Customer reviews",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "range", "id": "initial_limit", "label": "Initial review limit", "min": 1, "max": 10, "step": 1, "default": 10 }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Customer reviews" }]
+}
+{% endschema %}

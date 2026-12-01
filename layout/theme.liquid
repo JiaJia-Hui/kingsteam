@@ -155,5 +155,31 @@
     {%- if request.page_type == 'index' -%}
       {% render 'kingsteam-qr-coupon' %}
     {%- endif -%}
+    {%- assign ks_review_products = '11079569244506,11079561838938,11079557022042,11079553253722,11053518324058,10731150049626,10529034240346,10528897663322,10528884425050,6867794788502,6867359072406' | split: ',' -%}
+    {%- assign ks_review_product_id = product.id | append: '' -%}
+    {%- if request.page_type == 'product' and ks_review_products contains ks_review_product_id -%}
+      {%- if product.featured_image -%}
+        <template id="ks-review-preview-product">
+          <img
+            class="ks-review-dialog__product-image"
+            src="{{ product.featured_image | image_url: width: 360 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            width="160"
+            height="160"
+            decoding="async"
+          >
+        </template>
+      {%- endif -%}
+      <script>
+          const style = document.createElement('link');
+          style.rel = 'stylesheet';
+          style.href = {{ 'ks-review-window-preview.css' | asset_url | json }};
+          const preview = document.createElement('script');
+          preview.src = {{ 'ks-review-window-preview.js' | asset_url | json }};
+          preview.dataset.product = {{ ks_review_product_id | json }};
+          preview.dataset.customerSignedIn = {% if customer %}'true'{% else %}'false'{% endif %};
+          document.head.append(style, preview);
+      </script>
+    {%- endif -%}
   </body>
 </html>
