@@ -92,7 +92,7 @@
           </ul>
         {% endif %}
       {% endcapture %}
-      <li class="ks-shop-nav__item{% if category_url != blank %} ks-shop-nav__item--linked{% endif %}">
+      <li class="ks-shop-nav__item{% if category_url != blank %} ks-shop-nav__item--linked{% endif %}"{% unless group == 'BEST SELLERS' %} data-ks-category-tone="{{ category_handle | escape }}"{% endunless %}>
         {% if category_url != blank %}
           <a class="ks-shop-nav__trigger ks-shop-nav__category-link" href="{{ category_url }}"{% if request.path == category_url %} aria-current="page"{% endif %}>{{ trigger_label | escape }}</a>
         {% endif %}

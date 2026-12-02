@@ -288,3 +288,44 @@ button.ks-shop-nav__trigger[aria-expanded='true']::after {
     display: none;
   }
 }
+
+[data-ks-category-tone="hair-care"] {
+  --ks-category-accent: #00c1d5;
+  --ks-category-wash: #def8fa;
+}
+[data-ks-category-tone="hair-tools"] {
+  --ks-category-accent: #a7c6ed;
+  --ks-category-wash: #edf4fc;
+}
+[data-ks-category-tone="home-accessory"] {
+  --ks-category-accent: #f8dc6c;
+  --ks-category-wash: #fdf5d5;
+}
+[data-ks-category-tone="discover"] {
+  --ks-category-accent: #efc1d6;
+  --ks-category-wash: #fcf0f6;
+}
+
+[data-ks-category-tone] .ks-shop-nav__panel {
+  background-color: var(--ks-category-wash, #fcfaf6);
+  box-shadow: inset 0 5px 0 var(--ks-category-accent, transparent),
+    0 14px 28px rgb(42 35 25 / 12%);
+}
+
+.ks-shop-nav-mobile [data-ks-category-tone] details[open] {
+  background-color: var(--ks-category-wash, transparent);
+}
+
+.ks-shop-nav-mobile [data-ks-category-tone]:has(details[open]) > .ks-shop-nav__category-link,
+.ks-shop-nav-mobile [data-ks-category-tone] details[open] > summary {
+  background-color: var(--ks-category-accent, #f5f0e8);
+}
+
+.ks-catalog:is([data-ks-category-tone="hair-care"], [data-ks-category-tone="hair-tools"], [data-ks-category-tone="home-accessory"]) {
+  background-color: var(--ks-category-wash);
+}
+
+.ks-catalog[data-ks-category-tone] .ks-catalog__header {
+  background-color: var(--ks-category-accent, transparent);
+  color: #090f1f;
+}
