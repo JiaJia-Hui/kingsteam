@@ -7,7 +7,6 @@
   assign experience_label = section.settings.discover_experience_label | default: 'User Experience Sharing'
   assign experience_url = section.settings.discover_experience_url | default: '/pages/user-experience-sharing'
   if request.page_type == 'index'
-    assign groups = 'ALL PRODUCTS|BEST SELLERS|HAIR TOOLS|HOME&ACCESSORY|DISCOVER' | split: '|'
     assign curl_quiz_label = 'Curl Guide'
     assign curl_quiz_url = '#learn'
     assign experience_label = 'KingSteam Community'
