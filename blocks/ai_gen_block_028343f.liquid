@@ -309,6 +309,82 @@
       height: {{ block.settings.dot_size_mobile | at_least: 8 }}px;
     }
   }
+  [data-pantone-slide] .ai-slider-image-wrapper-{{ ai_gen_id }} {
+    container-type: inline-size;
+  }
+
+  [data-pantone-slide] .ai-slider-image-{{ ai_gen_id }} {
+    object-position: center top;
+  }
+
+  [data-pantone-slide] .ai-slider-content-{{ ai_gen_id }} {
+    top: 49%;
+    left: 7.1%;
+    transform: translateY(-50%);
+    width: 39%;
+    max-width: none;
+    text-align: left;
+    color: #211e1d;
+  }
+
+  [data-pantone-art="3a"] .ai-slider-content-{{ ai_gen_id }},
+  [data-pantone-art="3b"] .ai-slider-content-{{ ai_gen_id }} {
+    left: 55.5%;
+  }
+
+  [data-pantone-art="4c"] .ai-slider-content-{{ ai_gen_id }} {
+    width: 29%;
+    color: #fff;
+  }
+
+  [data-pantone-art="4ab"] .ai-slider-content-{{ ai_gen_id }} {
+    left: 34.9%;
+    width: 30.2%;
+    text-align: center;
+  }
+
+  [data-pantone-slide] .ai-slider-heading-{{ ai_gen_id }} {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(15px, 4.15cqw, 98px);
+    font-weight: 730;
+    line-height: 1.03;
+    letter-spacing: -.044em;
+  }
+
+  [data-pantone-slide] .ai-slider-subheading-{{ ai_gen_id }} {
+    margin: .75cqw 0 0;
+    color: inherit;
+    font-size: clamp(10px, 1.8cqw, 40px);
+    font-weight: 540;
+    line-height: 1.24;
+  }
+
+  [data-pantone-art="4ab"] .ai-slider-heading-{{ ai_gen_id }} {
+    font-size: clamp(13px, 3.28cqw, 75px);
+    text-wrap: balance;
+  }
+
+  [data-pantone-art="4ab"] .ai-slider-subheading-{{ ai_gen_id }} {
+    font-size: clamp(9px, 1.53cqw, 32px);
+    text-wrap: balance;
+  }
+
+  @container (max-width: 340px) {
+    [data-pantone-slide] .ai-slider-content-{{ ai_gen_id }} {
+      top: 43%;
+    }
+
+    [data-pantone-art="4ab"] .ai-slider-heading-{{ ai_gen_id }} {
+      font-size: 12px;
+    }
+
+    [data-pantone-art="4ab"] .ai-slider-subheading-{{ ai_gen_id }} {
+      font-size: 9px;
+      line-height: 1.16;
+    }
+  }
+
 {% endstyle %}
 
 <image-slider-{{ ai_gen_id }}
@@ -321,6 +397,8 @@
       {% for i in (1..5) %}
         {% liquid
           assign slide_image_key = 'slide_' | append: i | append: '_image'
+          assign slide_asset_key = 'slide_' | append: i | append: '_asset'
+          assign slide_asset_alt_key = 'slide_' | append: i | append: '_asset_alt'
           assign slide_heading_key = 'slide_' | append: i | append: '_heading'
           assign slide_subheading_key = 'slide_' | append: i | append: '_subheading'
           assign slide_link_key = 'slide_' | append: i | append: '_link'
@@ -330,8 +408,8 @@
           assign slide_subheading = block.settings[slide_subheading_key]
           assign slide_link = block.settings[slide_link_key]
           assign slide_asset = blank
-          if i == 1 and slide_image == blank
-            assign slide_asset = block.settings.slide_1_asset
+          if slide_image == blank
+            assign slide_asset = block.settings[slide_asset_key]
           endif
           if slide_asset == 'kingsteam-black-friday-2026.jpg' and slider_timestamp >= black_friday_end
             continue
@@ -342,16 +420,28 @@
           <a
             href="{% if slide_link != blank %}{{ slide_link }}{% else %}#{% endif %}"
             class="ai-slider-slide-{{ ai_gen_id }}"
-            {% if slide_asset == 'kingsteam-black-friday-2026.jpg' %}data-artwork="black-friday"{% elsif slide_asset != blank %}data-artwork{% endif %}
+            {% if block.settings.pantone_editorial %}
+              data-pantone-slide="{{ i }}"
+              data-pantone-art="{{ slide_asset | split: '-' | last | remove: '.webp' | escape }}"
+            {% endif %}
+            {% if slide_asset == 'kingsteam-black-friday-2026.jpg' %}
+              data-artwork="black-friday"
+            {% elsif slide_asset != blank and block.settings.pantone_editorial == false %}
+              data-artwork
+            {% endif %}
             {% if slide_link == blank %}onclick="return false;"{% endif %}
           >
             <div class="ai-slider-image-wrapper-{{ ai_gen_id }}">
               {% if slide_asset != blank %}
                 <img
                   src="{{ slide_asset | asset_url }}"
-                  alt="{{ block.settings.slide_1_asset_alt | escape }}"
-                  loading="eager"
-                  fetchpriority="high"
+                  alt="{{ block.settings[slide_asset_alt_key] | escape }}"
+                  {% if forloop.first %}
+                    loading="eager"
+                    fetchpriority="high"
+                  {% else %}
+                    loading="lazy"
+                  {% endif %}
                   class="ai-slider-image-{{ ai_gen_id }}"
                 >
               {% elsif slide_image %}
@@ -553,6 +643,12 @@
   "name": "Image text slider",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "pantone_editorial",
+      "label": "Use Pantone editorial layout",
+      "default": false
+    },
     {
       "type": "header",
       "content": "Layout"
@@ -777,6 +873,17 @@
     },
     {
       "type": "text",
+      "id": "slide_2_asset",
+      "label": "Artwork asset filename",
+      "info": "Used when the image picker is empty."
+    },
+    {
+      "type": "text",
+      "id": "slide_2_asset_alt",
+      "label": "Artwork alternative text"
+    },
+    {
+      "type": "text",
       "id": "slide_2_heading",
       "label": "Heading",
       "default": "New arrivals"
@@ -800,6 +907,17 @@
       "type": "image_picker",
       "id": "slide_3_image",
       "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_asset",
+      "label": "Artwork asset filename",
+      "info": "Used when the image picker is empty."
+    },
+    {
+      "type": "text",
+      "id": "slide_3_asset_alt",
+      "label": "Artwork alternative text"
     },
     {
       "type": "text",
@@ -829,6 +947,17 @@
     },
     {
       "type": "text",
+      "id": "slide_4_asset",
+      "label": "Artwork asset filename",
+      "info": "Used when the image picker is empty."
+    },
+    {
+      "type": "text",
+      "id": "slide_4_asset_alt",
+      "label": "Artwork alternative text"
+    },
+    {
+      "type": "text",
       "id": "slide_4_heading",
       "label": "Heading"
     },
@@ -850,6 +979,17 @@
       "type": "image_picker",
       "id": "slide_5_image",
       "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "slide_5_asset",
+      "label": "Artwork asset filename",
+      "info": "Used when the image picker is empty."
+    },
+    {
+      "type": "text",
+      "id": "slide_5_asset_alt",
+      "label": "Artwork alternative text"
     },
     {
       "type": "text",
