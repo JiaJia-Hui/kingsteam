@@ -177,6 +177,7 @@
             "controls_hover_color": "#f0f0f0",
             "autoplay": true,
             "autoplay_speed": 6,
+            "slide_1_image": "shopify://shop_images/20_OFF.png",
             "slide_1_asset": "kingsteam-black-friday-2026.jpg",
             "slide_1_asset_alt": "Shop KingSteam Black Friday. Get 25% off with code BF26 through November 30.",
             "slide_1_heading": "",
@@ -296,6 +297,7 @@
       "type": "kingsteam-home-accessories",
       "settings": {
         "heading": "HOME & ACCESSORIES",
+        "layout": "accessories",
         "products": [
           "kingsteam-cordless-beard-straightener-for-men",
           "kingsteam-automatic-hairbrush-cleaner-and-disinfector-machine",
