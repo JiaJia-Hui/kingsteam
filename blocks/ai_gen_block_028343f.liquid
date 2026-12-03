@@ -414,18 +414,20 @@
 
   .ks-winter-claim-{{ ai_gen_id }} {
     position: absolute;
-    inset: 70% 11% auto auto;
+    inset: 84% auto auto 69.7%;
+    transform: translate(-50%, -50%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 8px clamp(14px, 2vw, 30px);
-    min-height: 44px;
+    min-width: clamp(158px, 13vw, 246px);
+    min-height: clamp(46px, 3.15vw, 60px);
     color: #fff;
     background: #174d88;
     border: 1px solid rgba(255,255,255,.65);
     border-radius: 999px;
     box-shadow: 0 4px 12px rgba(25,53,97,.24);
-    font: 700 clamp(11px, 1.04vw, 17px) / 1.18 var(--font-stack-header, sans-serif);
+    font: 700 clamp(12px, 1.16vw, 20px) / 1.18 var(--font-stack-header, sans-serif);
     text-transform: uppercase;
     letter-spacing: .045em;
     text-decoration: none;
@@ -444,17 +446,17 @@
 
   @media screen and (max-width: 749px) {
     .ks-winter-claim-{{ ai_gen_id }} {
-      top: auto;
-      bottom: 4%;
-      right: 3%;
-      min-height: 32px;
+      inset: 85% auto auto 72%;
+      min-width: clamp(112px, 34vw, 158px);
+      min-height: 34px;
       padding: 5px 12px;
+      font-size: clamp(11px, 2.8vw, 14px);
     }
 
     a.ks-winter-claim-{{ ai_gen_id }}::after {
       content: '';
       position: absolute;
-      inset: -6px 0;
+      inset: -6px 0 -4px;
     }
 
     [data-winter-campaign] .ai-slider-controls-{{ ai_gen_id }}--dots-only {
