@@ -62,6 +62,7 @@
             assign fetchpriority = 'high'
           endif
         %}
+        {% capture comparison_alt %}{% render 'kingsteam-image-alt', image: image, fallback: heading %}{% endcapture %}
         {% if forloop.index == 1 %}
           <div class="m-image-comparison__before m-image-comparison--media">
             {% if heading != blank %}
@@ -86,13 +87,13 @@
                     height: image_height,
                     sizes: '100vw',
                     widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
-                    alt: image.alt
-                  | escape
+                    alt: comparison_alt
                 }}
               {% else %}
                 {{ 'lifestyle-1' | placeholder_svg_tag: 'm-placeholder-svg m-image-comparison__image-desktop' }}
               {% endif %}
               {% if image_mobile != blank %}
+                {% capture comparison_mobile_alt %}{% render 'kingsteam-image-alt', image: image_mobile, fallback: comparison_alt %}{% endcapture %}
                 {% assign image_mobile_height = image_mobile.width | divided_by: image_mobile.aspect_ratio %}
                 {{
                   image_mobile
@@ -105,8 +106,7 @@
                     height: image_mobile_height,
                     sizes: '100vw',
                     widths: '375, 550, 750',
-                    alt: image_mobile.alt
-                  | escape
+                    alt: comparison_mobile_alt
                 }}
               {% endif %}
             </div>
@@ -135,13 +135,13 @@
                     height: image_height,
                     sizes: '100vw',
                     widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840',
-                    alt: image.alt
-                  | escape
+                    alt: comparison_alt
                 }}
               {% else %}
                 {{ 'lifestyle-2' | placeholder_svg_tag: 'm-placeholder-svg m-image-comparison__image-desktop' }}
               {% endif %}
               {% if image_mobile != blank %}
+                {% capture comparison_mobile_alt %}{% render 'kingsteam-image-alt', image: image_mobile, fallback: comparison_alt %}{% endcapture %}
                 {% assign image_mobile_height = image_mobile.width | divided_by: image_mobile.aspect_ratio %}
                 {{
                   image_mobile
@@ -154,8 +154,7 @@
                     height: image_mobile_height,
                     sizes: '100vw',
                     widths: '375, 550, 750',
-                    alt: image_mobile.alt
-                  | escape
+                    alt: comparison_mobile_alt
                 }}
               {% endif %}
             </div>

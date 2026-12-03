@@ -31,8 +31,11 @@
     assign fetchpriority = 'high'
   endif
 
-  assign media_alt = media.preview_image.alt | escape
+  assign media_alt = media.preview_image.alt
 %}
+{%- if media.media_type == 'image' -%}
+  {% capture media_alt %}{% render 'kingsteam-image-alt', image: media.preview_image, generic_title: product.title, fallback: product.title %}{% endcapture %}
+{%- endif -%}
 {%- capture sizes -%}
   (min-width: {{ settings.container_width }}px) {{ settings.container_width | minus: 100 | times: 0.55 | round }}px, (min-width: 990px) calc({{ 0.55 | times: 100 }}vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw - 4rem)
 {%- endcapture -%}
@@ -64,7 +67,7 @@
       id="Product-Thumb-Deferred-Poster-Modal-{{ media.id }}"
       class="deferred-media__poster"
       type="button"
-      aria-label="{{ media_alt }}"
+      aria-label="{{ media_alt | escape }}"
     >
       <span class="deferred-media__poster-button motion-reduce">
         {%- if media.media_type == 'model' -%}
@@ -127,7 +130,7 @@
     data-media-id="{{ media.id }}"
     data-media-width="{{ media.preview_image.width }}"
     data-media-height="{{ media.preview_image.width | divided_by: media.preview_image.aspect_ratio | ceil }}"
-    data-media-alt="{{ media_alt }}"
+    data-media-alt="{{ media_alt | escape }}"
     data-media-src="{{ media | image_url: width: 1946 }}"
     {% if animated and is_grid %}
       data-cascade
@@ -147,8 +150,7 @@
             fetchpriority: fetchpriority,
             widths: '70, 100, 140, 150, 200, 300, 400',
             sizes: '(max-width: 767px) calc((100vw - 30px) / 5), (max-width: 1023px) 80px, 150px',
-            alt: media.alt
-          | escape
+            alt: media_alt
         }}
       {% else %}
         {{

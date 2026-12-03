@@ -56,9 +56,10 @@
 <div class="ai-image-display-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
   <div class="ai-image-display__image-container-{{ ai_gen_id }}">
     {% if block.settings.image %}
+      {% capture image_alt %}{% render 'kingsteam-image-alt', image: block.settings.image %}{% endcapture %}
       <img
         src="{{ block.settings.image | image_url: width: 2400 }}"
-        alt="{{ block.settings.image.alt | escape }}"
+        alt="{{ image_alt | escape }}"
         loading="lazy"
         width="{{ block.settings.image.width }}"
         height="{{ block.settings.image.height }}"

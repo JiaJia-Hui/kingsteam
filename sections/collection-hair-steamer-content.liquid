@@ -223,8 +223,9 @@
 <header class="ks-banner" id="ksBanner">
   <div class="ks-banner-img">
     {%- if banner_img -%}
+      {% capture banner_alt %}{% render 'kingsteam-image-alt', image: banner_img, generic_title: 'Hair Steamer', fallback: 'Hair steamer' %}{% endcapture %}
       <img src="{{ banner_img | image_url: width: 2400 }}"
-           alt="{{ banner_img.alt | default: 'Hair Steamer' | escape }}"
+           alt="{{ banner_alt | escape }}"
            loading="eager" fetchpriority="high"
            width="{{ banner_img.width }}" height="{{ banner_img.height }}">
     {%- else -%}
@@ -306,23 +307,31 @@
   <div class="ks-ba-tabs" id="ksBaTabs">
     <button class="ks-ba-tab active" data-type="dry"
       data-before="{% if section.settings.ba_dry_before %}{{ section.settings.ba_dry_before | image_url: width: 900 }}{% endif %}"
-      data-after="{% if section.settings.ba_dry_after %}{{ section.settings.ba_dry_after | image_url: width: 900 }}{% endif %}">Dry &amp; Damaged</button>
+      data-before-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_dry_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}"
+      data-after="{% if section.settings.ba_dry_after %}{{ section.settings.ba_dry_after | image_url: width: 900 }}{% endif %}"
+      data-after-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_dry_after, generic_title: 'after', fallback: 'After appearance' %}{% endcapture %}{{ comparison_alt | escape }}">Dry &amp; Damaged</button>
     <button class="ks-ba-tab" data-type="curly"
       data-before="{% if section.settings.ba_curly_before %}{{ section.settings.ba_curly_before | image_url: width: 900 }}{% endif %}"
-      data-after="{% if section.settings.ba_curly_after %}{{ section.settings.ba_curly_after | image_url: width: 900 }}{% endif %}">Curly &amp; Coily</button>
+      data-before-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_curly_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}"
+      data-after="{% if section.settings.ba_curly_after %}{{ section.settings.ba_curly_after | image_url: width: 900 }}{% endif %}"
+      data-after-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_curly_after, generic_title: 'after', fallback: 'After appearance' %}{% endcapture %}{{ comparison_alt | escape }}">Curly &amp; Coily</button>
     <button class="ks-ba-tab" data-type="frizz"
       data-before="{% if section.settings.ba_frizz_before %}{{ section.settings.ba_frizz_before | image_url: width: 900 }}{% endif %}"
-      data-after="{% if section.settings.ba_frizz_after %}{{ section.settings.ba_frizz_after | image_url: width: 900 }}{% endif %}">Frizz-Prone</button>
+      data-before-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_frizz_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}"
+      data-after="{% if section.settings.ba_frizz_after %}{{ section.settings.ba_frizz_after | image_url: width: 900 }}{% endif %}"
+      data-after-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_frizz_after, generic_title: 'after', fallback: 'After appearance' %}{% endcapture %}{{ comparison_alt | escape }}">Frizz-Prone</button>
     <button class="ks-ba-tab" data-type="fine"
       data-before="{% if section.settings.ba_fine_before %}{{ section.settings.ba_fine_before | image_url: width: 900 }}{% endif %}"
-      data-after="{% if section.settings.ba_fine_after %}{{ section.settings.ba_fine_after | image_url: width: 900 }}{% endif %}">Fine &amp; Flat</button>
+      data-before-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_fine_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}"
+      data-after="{% if section.settings.ba_fine_after %}{{ section.settings.ba_fine_after | image_url: width: 900 }}{% endif %}"
+      data-after-alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_fine_after, generic_title: 'after', fallback: 'After appearance' %}{% endcapture %}{{ comparison_alt | escape }}">Fine &amp; Flat</button>
   </div>
   <div class="ks-ba-stage">
     <div class="ks-ba-slider" id="ksBaSlider">
       <span class="ks-ba-pill l">Before</span>
       <span class="ks-ba-pill r">After 15 min</span>
       {%- if section.settings.ba_dry_before -%}
-        <img src="{{ section.settings.ba_dry_before | image_url: width: 900 }}" alt="Before" id="ksBaBeforeImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+        <img src="{{ section.settings.ba_dry_before | image_url: width: 900 }}" alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_dry_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}" id="ksBaBeforeImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
         <div class="ks-ba-ph before" id="ksBaBefore" style="display:none">Before — Dry &amp; Brittle</div>
       {%- else -%}
         <img id="ksBaBeforeImg" src="" alt="Before" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
@@ -330,7 +339,7 @@
       {%- endif -%}
       <div class="ks-ba-after-wrap" id="ksBaAfterWrap">
         {%- if section.settings.ba_dry_after -%}
-          <img src="{{ section.settings.ba_dry_after | image_url: width: 900 }}" alt="After" id="ksBaAfterImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+          <img src="{{ section.settings.ba_dry_after | image_url: width: 900 }}" alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_dry_after, generic_title: 'after', fallback: 'After appearance' %}{% endcapture %}{{ comparison_alt | escape }}" id="ksBaAfterImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
           <div class="ks-ba-ph after" id="ksBaAfter" style="display:none">After — Soft &amp; Hydrated</div>
         {%- else -%}
           <img id="ksBaAfterImg" src="" alt="After" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
@@ -623,9 +632,9 @@
       }).join('');
       /* swap images */
       var bUrl=btn.dataset.before;var aUrl=btn.dataset.after;
-      if(ksBaBeforeImg&&bUrl){ksBaBeforeImg.src=bUrl;ksBaBeforeImg.style.display='';if(ksBaBeforePh)ksBaBeforePh.style.display='none';}
+      if(ksBaBeforeImg&&bUrl){ksBaBeforeImg.src=bUrl;ksBaBeforeImg.alt=btn.dataset.beforeAlt;ksBaBeforeImg.style.display='';if(ksBaBeforePh)ksBaBeforePh.style.display='none';}
       else if(ksBaBeforeImg){ksBaBeforeImg.style.display='none';if(ksBaBeforePh){ksBaBeforePh.style.display='';ksBaBeforePh.innerHTML=d.b;}}
-      if(ksBaAfterImg&&aUrl){ksBaAfterImg.src=aUrl;ksBaAfterImg.style.display='';if(ksBaAfterPh)ksBaAfterPh.style.display='none';}
+      if(ksBaAfterImg&&aUrl){ksBaAfterImg.src=aUrl;ksBaAfterImg.alt=btn.dataset.afterAlt;ksBaAfterImg.style.display='';if(ksBaAfterPh)ksBaAfterPh.style.display='none';}
       else if(ksBaAfterImg){ksBaAfterImg.style.display='none';if(ksBaAfterPh){ksBaAfterPh.style.display='';ksBaAfterPh.innerHTML=d.a;}}
       setSplit(50);
     });
