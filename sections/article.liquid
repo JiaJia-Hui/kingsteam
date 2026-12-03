@@ -2,6 +2,13 @@
 {{ 'article.css' | asset_url | stylesheet_tag }}
 
 {% liquid
+  assign byline_name = article.author
+  assign byline_type = 'Person'
+  if article.id == 616358609242
+    assign byline_name = 'KingSteam'
+    assign byline_type = 'Organization'
+  endif
+
   assign show_sidebar = false
   if section.settings.sidebar_show and section.blocks != blank
     assign show_sidebar = true
@@ -56,7 +63,7 @@
                 <div class="m-article__meta">
                   {% if section.settings.blog_show_author %}
                     {{ 'blogs.article.by_author' | t }}
-                    <span>{{ article.author }}</span>
+                    <span>{{ byline_name | escape }}</span>
                   {% endif %}
                   {% if section.settings.blog_show_date %}
                     {% if section.settings.blog_show_author %}{{ 'blogs.article.posted_in' | t }}{% endif %}
@@ -350,7 +357,7 @@
     "articleBody": {{ article.content | strip_html | json }},
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": {{ shop.url | append: page.url | json }}
+      "@id": {{ canonical_url | json }}
     },
     "headline": {{ article.title | json }},
     {% if article.excerpt != blank %}
@@ -365,8 +372,8 @@
     "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "author": {
-      "@type": "Person",
-      "name": {{ article.author | json }}
+      "@type": {{ byline_type | json }},
+      "name": {{ byline_name | json }}
     },
     "publisher": {
       "@type": "Organization",

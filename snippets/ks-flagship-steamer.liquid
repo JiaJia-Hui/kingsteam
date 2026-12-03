@@ -1,3 +1,4 @@
+{%- assign wash_day_steam_guide = articles['news/how-to-use-a-hair-steamer-on-wash-day'] -%}
 {%- assign main_id = intro_id | split: '__' | first | append: '__main' | prepend: 'shopify-section-' -%}
 {%- unless after_comparison -%}
 {{ 'ks-flagship-steamer.css' | asset_url | stylesheet_tag }}
@@ -130,6 +131,9 @@
           <p>Follow the manual’s distance and timing. Switch off at the end and let the unit cool before handling the attachments or reservoir.</p>
         </li>
       </ol>
+      {% if wash_day_steam_guide.url != blank %}
+      <p><a class="ks-flagship-link" href="{{ wash_day_steam_guide.url }}">Read the full wash-day steam guide <span aria-hidden="true">↗</span></a></p>
+      {% endif %}
     </div>
   </section>
 
