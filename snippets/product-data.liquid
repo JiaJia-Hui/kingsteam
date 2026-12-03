@@ -32,34 +32,40 @@
   {%- endfor -%}
 </script>
 {%- liquid
-  if product.selected_or_first_available_variant.featured_media
-    assign seo_media = product.selected_or_first_available_variant.featured_media
-  else
-    assign seo_media = product.featured_media
+  assign seo_variant = product.selected_or_first_available_variant
+  assign seo_images = product.media | where: 'media_type', 'image'
+  assign seo_brand = product.vendor
+  if seo_brand == 'Kingsteam-shop'
+    assign seo_brand = 'Kingsteam'
+  endif
+
+  assign offer_variants = product.variants
+  assign single_offer = false
+  if request.page_type == 'product' and product.handle == 'kingsteam-cordless-beard-straightener-for-men' and seo_variant != blank
+    assign offer_variants = product.variants | where: 'id', seo_variant.id
+    assign single_offer = true
   endif
 -%}
 
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org/",
+    "@context": "https://schema.org",
     "@type": "Product",
     "name": {{ product.title | json }},
     "url": {{ request.origin | append: product.url | json }},
     "image": [
-      {%- for media in product.media -%}
-        {%- if media.media_type == 'image' -%}
-          {{ media | image_url: width: media.preview_image.width | prepend: "https:" | json }}{% unless forloop.last %},{% endunless %}
-        {%- endif -%}
+      {%- for media in seo_images -%}
+        {{ media | image_url: width: media.preview_image.width | prepend: "https:" | json }}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ],
     "description": {{ product.description | strip_html | json }},
     "itemCondition": "https://schema.org/NewCondition",
-    {% if product.selected_or_first_available_variant.sku != blank -%}
-      "sku": {{ product.selected_or_first_available_variant.sku | json }},
+    {% if seo_variant.sku != blank -%}
+      "sku": {{ seo_variant.sku | json }},
     {%- endif %}
     "brand": {
       "@type": "Brand",
-      "name": {{ product.vendor | json }}
+      "name": {{ seo_brand | json }}
     },
     {%- if product.metafields.judgeme.rating.value != blank -%}
     "aggregateRating": {
@@ -68,8 +74,8 @@
       "reviewCount": {{ product.metafields.judgeme.rating_count.value | json }}
     },
     {%- endif -%}
-    "offers": [
-      {%- for variant in product.variants -%}
+    "offers": {% unless single_offer %}[{% endunless %}
+      {%- for variant in offer_variants -%}
         {
           "@type" : "Offer",
           {%- if variant.sku != blank -%}
@@ -85,7 +91,7 @@
             "gtin14": {{ variant.barcode | json }},
           {%- endif -%}
           "itemCondition": "https://schema.org/NewCondition",
-          "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
           "price": {{ variant.price | divided_by: 100.00 | json }},
           "priceCurrency": {{ cart.currency.iso_code | json }},
           "url": {{ request.origin | append: variant.url | json }},
@@ -95,6 +101,6 @@
           }
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
-    ]
+    {% unless single_offer %}]{% endunless %}
   }
 </script>
