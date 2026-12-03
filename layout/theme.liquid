@@ -43,7 +43,29 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0">
     <meta name="theme-color" content="{{ settings.color_primary }}">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {%- liquid
+      assign seo_canonical = canonical_url
+      assign alternative_page = nil
+      if current_page == 1 and current_tags == blank
+        if request.page_type == 'search' and template.suffix == 'all-products'
+          assign alternative_page = pages['all-products']
+        elsif request.page_type == 'collection' and collection.handle == 'all' and collection.title == 'Best Sellers'
+          assign alternative_page = pages['best-sellers']
+        elsif request.page_type == 'collection' and collection.handle == 'hair-tools'
+          assign alternative_page = pages['hair-tools']
+        endif
+      endif
+      if alternative_page != blank
+        assign seo_canonical = request.origin | append: alternative_page.url
+      endif
+    -%}
+    <link rel="canonical" href="{{ seo_canonical | escape }}">
+    {%- if request.page_type == 'page' and page.handle == 'hair-care' and template.suffix == 'shop-category' and page.content == blank -%}
+      {%- capture hair_care_products -%}{%- render 'kingsteam-category-products', category: 'hair-care' -%}{%- endcapture -%}
+      {%- if hair_care_products == blank -%}
+        <meta name="robots" content="noindex">
+      {%- endif -%}
+    {%- endif -%}
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
@@ -74,7 +96,7 @@
     {%- endif -%}
 
     {%- liquid
-      render 'social-meta-tags'
+      render 'social-meta-tags', seo_canonical: seo_canonical
       render 'font-face'
       render 'critical-css'
 

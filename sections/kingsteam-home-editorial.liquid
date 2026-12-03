@@ -109,8 +109,8 @@
             </div>
           </a>
         </div>
-        <div><h3>Shop</h3><a href="/collections/all">All Products</a><a href="#shopify-section-{{ homepage_sections }}__17649135672c0c9e9b">Best Sellers</a><a href="/pages/hair-tools">Hair Tools</a><a href="/pages/home-accessory">Home &amp; Accessories</a></div>
-        <div><h3>Learn</h3><a href="#learn">Curl Guide</a><a href="#shopify-section-{{ homepage_sections }}__ks_steamer_feature">Steam Care</a><a href="#routine">Wash-Day Routine</a><a href="/blogs/news">Blog</a></div>
+        <div><h3>Shop</h3><a href="{% render 'all-products-url' %}">All Products</a><a href="{{ pages['best-sellers'].url }}">Best Sellers</a><a href="/pages/hair-tools">Hair Tools</a><a href="/pages/home-accessory">Home &amp; Accessories</a></div>
+        <div><h3>Learn</h3><a href="#learn">Curl Guide</a><a href="{{ collections['hair-steamer'].url }}">Steam Care</a><a href="#routine">Wash-Day Routine</a><a href="/blogs/news">Blog</a></div>
         <div><h3>About</h3><a href="/pages/about-us">Our Story</a><a href="#community">Community</a></div>
         <div><h3>Support</h3><a href="/pages/faqs">FAQ</a><a href="/pages/return-policy">Returns &amp; Warranty</a><a href="/pages/privacy-policy">Privacy Policy</a><a href="/pages/terms-of-service">Terms of Service</a></div>
       </div>
