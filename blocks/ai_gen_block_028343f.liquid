@@ -6,6 +6,12 @@
 {%- capture black_friday_end -%}{%- render 'black-friday-end' -%}{%- endcapture -%}
 {%- assign black_friday_end = black_friday_end | plus: 0 -%}
 {%- assign slider_timestamp = 'now' | date: '%s' | plus: 0 -%}
+{%- assign winter_end = block.settings.winter_end | date: '%s' | plus: 0 -%}
+{%- assign winter_code = block.settings.winter_discount_code | strip -%}
+{%- assign show_winter_slide = false -%}
+{%- if request.page_type == 'index' and block.settings.winter_enabled and slider_timestamp < winter_end -%}
+  {%- assign show_winter_slide = true -%}
+{%- endif -%}
 
 {% style %}
   .ai-slider-{{ ai_gen_id }} {
@@ -385,15 +391,107 @@
     }
   }
 
+
+  .ks-winter-slide-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 21 / 9;
+    background-color: #dce6fb;
+  }
+
+  .ks-winter-creative-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ks-winter-image-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ks-winter-claim-{{ ai_gen_id }} {
+    position: absolute;
+    inset: 70% 11% auto auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px clamp(14px, 2vw, 30px);
+    min-height: 44px;
+    color: #fff;
+    background: #174d88;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(25,53,97,.24);
+    font: 700 clamp(11px, 1.04vw, 17px) / 1.18 var(--font-stack-header, sans-serif);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a.ks-winter-claim-{{ ai_gen_id }}:hover {
+    color: #fff;
+    background: #102f57;
+  }
+
+  .ks-winter-claim-{{ ai_gen_id }}:focus-visible {
+    outline: 2px solid #102f57;
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ks-winter-claim-{{ ai_gen_id }} {
+      top: auto;
+      bottom: 4%;
+      right: 3%;
+      min-height: 32px;
+      padding: 5px 12px;
+    }
+
+    a.ks-winter-claim-{{ ai_gen_id }}::after {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+    }
+
+    [data-winter-campaign] .ai-slider-controls-{{ ai_gen_id }}--dots-only {
+      position: static;
+      background-color: #f4f7fc;
+    }
+  }
 {% endstyle %}
 
 <image-slider-{{ ai_gen_id }}
   class="ai-slider-{{ ai_gen_id }}"
+  {% if show_winter_slide %}data-winter-campaign{% endif %}
   {% if block.settings.autoplay %}data-autoplay-delay="{{ block.settings.autoplay_speed | times: 1000 }}"{% endif %}
   {{ block.shopify_attributes }}
 >
   <div class="ai-slider-wrapper-{{ ai_gen_id }}">
     <div class="ai-slider-track-{{ ai_gen_id }}">
+      {% if show_winter_slide %}
+        <div class="ai-slider-slide-{{ ai_gen_id }} ks-winter-slide-{{ ai_gen_id }}" data-winter-finish="{{ winter_end }}">
+          <div class="ks-winter-creative-{{ ai_gen_id }}">
+            <img
+              class="ks-winter-image-{{ ai_gen_id }}"
+              src="{{ 'kingsteam-warm-winter-2026-21x9.webp' | asset_url }}"
+              alt="Winter Already Here, 20% off. Curla makes a snow angel."
+              width="1911"
+              height="819"
+              loading="eager"
+              fetchpriority="high"
+            >
+            {% if winter_code != blank %}
+              <a class="ks-winter-claim-{{ ai_gen_id }}" href="{{ routes.root_url | append: '/discount/' | replace: '//discount/', '/discount/' }}{{ winter_code | url_encode }}?redirect=%2Fcollections%2Fall" data-winter-claim>Get 20% Off</a>
+            {% else %}
+              <span class="ks-winter-claim-{{ ai_gen_id }}" aria-disabled="true">Get 20% Off</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
       {% for i in (1..5) %}
         {% liquid
           assign slide_image_key = 'slide_' | append: i | append: '_image'
@@ -436,7 +534,7 @@
                 <img
                   src="{{ slide_asset | asset_url }}"
                   alt="{{ block.settings[slide_asset_alt_key] | escape }}"
-                  {% if forloop.first %}
+                  {% if forloop.first and show_winter_slide == false %}
                     loading="eager"
                     fetchpriority="high"
                   {% else %}
@@ -521,6 +619,16 @@
         this.currentSlide = 0;
         this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
         this.autoplayDelay = Number(this.dataset.autoplayDelay);
+
+        const winterSlide = this.querySelector('[data-winter-finish]');
+        if (winterSlide) {
+          const cutoff = Number(winterSlide.dataset.winterFinish) * 1000;
+          winterSlide.querySelector('[data-winter-claim]')?.addEventListener('click', (event) => {
+            if (Date.now() < cutoff) return;
+            event.preventDefault();
+            window.location.reload();
+          }, options);
+        }
 
         const cloneSlide = (slide) => {
           const clone = slide.cloneNode(true);
@@ -643,6 +751,23 @@
   "name": "Image text slider",
   "tag": null,
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "winter_enabled",
+      "label": "Enable Warm Winter slide",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "winter_end",
+      "label": "Warm Winter cutoff",
+      "info": "Use a timestamp with time zone, aligned with the Shopify discount end time."
+    },
+    {
+      "type": "text",
+      "id": "winter_discount_code",
+      "label": "Warm Winter Shopify discount code"
+    },
     {
       "type": "checkbox",
       "id": "pantone_editorial",
