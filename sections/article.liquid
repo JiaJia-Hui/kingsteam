@@ -4,13 +4,15 @@
 {% liquid
   assign byline_name = article.author
   assign byline_type = 'Person'
+  assign is_steam_guide = false
   if article.id == 616358609242
+    assign is_steam_guide = true
     assign byline_name = 'KingSteam'
     assign byline_type = 'Organization'
   endif
 
   assign show_sidebar = false
-  if section.settings.sidebar_show and section.blocks != blank
+  if section.settings.sidebar_show and section.blocks != blank and is_steam_guide == false
     assign show_sidebar = true
   endif
 
@@ -24,6 +26,9 @@
 
   assign article_class = 'm-article'
   assign article_class = article_class | append: ' m-article--' | append: design
+  if is_steam_guide
+    assign article_class = article_class | append: ' ks-steam-guide'
+  endif
 
   if show_sidebar
     if section.settings.sidebar_position == 'left_column'
@@ -41,6 +46,10 @@
     assign container = 'container-full'
   endif
 %}
+
+{% if is_steam_guide %}
+  {{ 'kingsteam-steam-guide.css' | asset_url | stylesheet_tag }}
+{% endif %}
 
 <section data-section-type="article-template" data-section-id="{{ section.id }}" class="{{ article_class }}">
   <div class="{{ container }}">
