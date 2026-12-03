@@ -8,6 +8,10 @@
   endfor
 -%}
 {%- if selected != blank -%}
-  {%- assign image_alt = selected.alt | default: alt -%}
+  {%- if alt != blank -%}
+    {%- assign image_alt = alt -%}
+  {%- else -%}
+    {% capture image_alt %}{% render 'kingsteam-image-alt', image: selected, generic_title: product.title, fallback: product.title %}{% endcapture %}
+  {%- endif -%}
   {{ selected | image_url: width: width | image_tag: widths: widths, sizes: sizes, loading: 'lazy', alt: image_alt }}
 {%- endif -%}
