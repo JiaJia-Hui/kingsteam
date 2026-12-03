@@ -3,7 +3,7 @@
 {%- assign categories = category_definitions | split: '|' -%}
 {%- capture catalog_url -%}{%- render 'all-products-url' -%}{%- endcapture -%}
 
-{%- if request.page_type == 'page' -%}
+{%- if request.page_type == 'page' and page.handle != 'all-products' -%}
   {%- capture product_handles -%}{%- render 'kingsteam-category-products', category: page.handle -%}{%- endcapture -%}
   {%- assign product_handles = product_handles | split: '|' -%}
   {%- capture category_cards -%}
@@ -19,6 +19,9 @@
   <section class="ks-catalog" aria-labelledby="shop-category-heading"{% if page.handle == 'hair-care' or page.handle == 'hair-tools' or page.handle == 'home-accessory' %} data-ks-category-tone="{{ page.handle | escape }}"{% endif %}>
     <header class="ks-catalog__header">
       <h1 id="shop-category-heading">{{ page.title | upcase | escape }}</h1>
+      {%- if page.content != blank -%}
+        <div class="ks-catalog__intro rte">{{ page.content }}</div>
+      {%- endif -%}
       <nav class="ks-catalog__categories" aria-label="Product categories"><a href="{{ catalog_url }}">All Products</a></nav>
     </header>
     <div class="ks-catalog__content container">
@@ -32,67 +35,17 @@
     </div>
   </section>
 {%- else -%}
-{%- paginate search.results by 24 -%}
-  {%- assign category_links = '' -%}
-  {%- capture groups -%}
-    {%- for category in categories -%}
-      {%- assign details = category | split: ':' -%}
-      {%- assign category_id = details[0] -%}
-      {%- capture cards -%}
-        {%- for product in search.results -%}
-          {%- unless product.object_type == 'product' -%}{%- continue -%}{%- endunless -%}
-          {%- capture product_group -%}{%- render 'catalog-product-group', product: product -%}{%- endcapture -%}
-          {%- if product_group == category_id -%}
-            <li data-catalog-product="{{ product.handle | escape }}">
-              {%- render 'product-card-1', product: product, section: section, index: forloop.index, section_index: section.index, animated: false -%}
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- endcapture -%}
-      {%- if cards != blank -%}
-        {%- capture category_links -%}
-          {{- category_links -}}
-          <a href="#catalog-{{ category_id }}">{{ details[1] | escape }}</a>
-        {%- endcapture -%}
-        <section class="ks-catalog__group" id="catalog-{{ category_id }}" aria-labelledby="catalog-heading-{{ category_id }}">
-          <h2 id="catalog-heading-{{ category_id }}">{{ details[1] | escape }}</h2>
-          <ul class="ks-catalog__grid" role="list">{{ cards }}</ul>
-        </section>
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endcapture -%}
-
-  <section class="ks-catalog" aria-labelledby="all-products-heading">
-    <header class="ks-catalog__header">
-      <h1 id="all-products-heading">ALL PRODUCTS</h1>
-      {%- if category_links != blank -%}
-        <nav class="ks-catalog__categories" aria-label="Product categories">{{ category_links }}</nav>
-      {%- endif -%}
-    </header>
-    <div class="ks-catalog__content container">
-      {%- if groups != blank -%}
-        {{ groups }}
-      {%- else -%}
-        <p>{{ 'collections.general.no_matches' | t }}</p>
-      {%- endif -%}
-
-      {%- if paginate.pages > 1 -%}
-        <nav class="ks-catalog__categories" aria-label="Catalog pages">
-          {%- for part in paginate.parts -%}
-            {%- assign page_number = part.title | plus: 0 -%}
-            {%- if part.is_link -%}
-              <a href="{{ catalog_url }}&amp;{{ paginate.page_param }}={{ page_number }}" aria-label="Page {{ page_number }}">{{ page_number }}</a>
-            {%- elsif page_number == paginate.current_page -%}
-              <span aria-current="page">{{ part.title }}</span>
-            {%- else -%}
-              <span>{{ part.title }}</span>
-            {%- endif -%}
-          {%- endfor -%}
-        </nav>
-      {%- endif -%}
-    </div>
-  </section>
-{%- endpaginate -%}
+  {%- if request.page_type == 'page' -%}
+    {%- capture hair_handles -%}{%- render 'kingsteam-category-products', category: 'hair-tools' -%}{%- endcapture -%}
+    {%- capture home_handles -%}{%- render 'kingsteam-category-products', category: 'home-accessory' -%}{%- endcapture -%}
+    {%- capture hair_care_handles -%}{%- render 'kingsteam-category-products', category: 'hair-care' -%}{%- endcapture -%}
+    {%- assign catalog_products = hair_handles | append: '|' | append: home_handles | append: '|' | append: hair_care_handles | split: '|' | uniq -%}
+    {%- render 'kingsteam-catalog-groups', categories: categories, catalog_products: catalog_products, from_product_handles: true, intro: page.content, section: section -%}
+  {%- else -%}
+    {%- paginate search.results by 24 -%}
+      {%- render 'kingsteam-catalog-groups', categories: categories, catalog_products: search.results, section: section, paginate: paginate -%}
+    {%- endpaginate -%}
+  {%- endif -%}
 {%- endif -%}
 
 {% stylesheet %}
@@ -105,6 +58,16 @@
   .ks-catalog__header h1 {
     margin: 0;
     font-size: clamp(32px, 5vw, 52px);
+  }
+
+  .ks-catalog__intro {
+    max-width: 44rem;
+    margin: 12px auto 0;
+    line-height: 1.55;
+  }
+
+  .ks-catalog__intro p {
+    margin: 0;
   }
 
   .ks-catalog__categories {

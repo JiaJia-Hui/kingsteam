@@ -1,0 +1,69 @@
+{%- assign category_links = '' -%}
+  {%- capture groups -%}
+    {%- for category in categories -%}
+      {%- assign details = category | split: ':' -%}
+      {%- assign category_id = details[0] -%}
+      {%- capture cards -%}
+        {%- for entry in catalog_products -%}
+          {%- assign product = entry -%}
+          {%- if from_product_handles -%}
+            {%- if entry == blank -%}{%- continue -%}{%- endif -%}
+            {%- assign product = all_products[entry] -%}
+          {%- elsif product.object_type != 'product' -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- if product == blank -%}{%- continue -%}{%- endif -%}
+          {%- capture product_group -%}{%- render 'catalog-product-group', product: product -%}{%- endcapture -%}
+          {%- if product_group == category_id -%}
+            <li data-catalog-product="{{ product.handle | escape }}">
+              {%- render 'product-card-1', product: product, section: section, index: forloop.index, section_index: section.index, animated: false -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if cards != blank -%}
+        {%- capture category_links -%}
+          {{- category_links -}}
+          <a href="#catalog-{{ category_id }}">{{ details[1] | escape }}</a>
+        {%- endcapture -%}
+        <section class="ks-catalog__group" id="catalog-{{ category_id }}" aria-labelledby="catalog-heading-{{ category_id }}">
+          <h2 id="catalog-heading-{{ category_id }}">{{ details[1] | escape }}</h2>
+          <ul class="ks-catalog__grid" role="list">{{ cards }}</ul>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  <section class="ks-catalog" aria-labelledby="all-products-heading">
+    <header class="ks-catalog__header">
+      <h1 id="all-products-heading">ALL PRODUCTS</h1>
+      {%- if intro != blank -%}
+        <div class="ks-catalog__intro rte">{{ intro }}</div>
+      {%- endif -%}
+      {%- if category_links != blank -%}
+        <nav class="ks-catalog__categories" aria-label="Product categories">{{ category_links }}</nav>
+      {%- endif -%}
+    </header>
+    <div class="ks-catalog__content container">
+      {%- if groups != blank -%}
+        {{ groups }}
+      {%- else -%}
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="ks-catalog__categories" aria-label="Catalog pages">
+          {%- for part in paginate.parts -%}
+            {%- assign page_number = part.title | plus: 0 -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url | escape }}" aria-label="Page {{ page_number }}">{{ page_number }}</a>
+            {%- elsif page_number == paginate.current_page -%}
+              <span aria-current="page">{{ part.title }}</span>
+            {%- else -%}
+              <span>{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    </div>
+  </section>
