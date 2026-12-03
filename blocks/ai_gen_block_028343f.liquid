@@ -9,6 +9,9 @@
 {%- assign winter_end = block.settings.winter_end | date: '%s' | plus: 0 -%}
 {%- assign winter_code = block.settings.winter_discount_code | strip -%}
 {%- assign show_winter_slide = false -%}
+{%- assign winter_image_url = 'kingsteam-warm-winter-2026-21x9.webp' | asset_url -%}
+{%- assign winter_image_url_separator = '?' -%}
+{%- if winter_image_url contains '?' -%}{%- assign winter_image_url_separator = '&amp;' -%}{%- endif -%}
 {%- if request.page_type == 'index' and block.settings.winter_enabled and slider_timestamp < winter_end -%}
   {%- assign show_winter_slide = true -%}
 {%- endif -%}
@@ -479,7 +482,9 @@
           <div class="ks-winter-creative-{{ ai_gen_id }}">
             <img
               class="ks-winter-image-{{ ai_gen_id }}"
-              src="{{ 'kingsteam-warm-winter-2026-21x9.webp' | asset_url }}"
+              src="{{ winter_image_url | escape }}"
+              srcset="{{ winter_image_url | escape }}{{ winter_image_url_separator }}width=480 480w, {{ winter_image_url | escape }}{{ winter_image_url_separator }}width=640 640w, {{ winter_image_url | escape }}{{ winter_image_url_separator }}width=800 800w, {{ winter_image_url | escape }}{{ winter_image_url_separator }}width=1024 1024w, {{ winter_image_url | escape }}{{ winter_image_url_separator }}width=1280 1280w, {{ winter_image_url | escape }}{{ winter_image_url_separator }}width=1600 1600w, {{ winter_image_url | escape }} 1911w"
+              sizes="100vw"
               alt="Winter Already Here, 20% off. Curla makes a snow angel."
               width="1911"
               height="819"
@@ -494,6 +499,7 @@
           </div>
         </div>
       {% endif %}
+      {% assign first_slide_found = show_winter_slide %}
       {% for i in (1..5) %}
         {% liquid
           assign slide_image_key = 'slide_' | append: i | append: '_image'
@@ -517,6 +523,9 @@
         %}
 
         {% if slide_asset != blank or slide_image != blank or slide_heading != blank or slide_subheading != blank %}
+          {% assign slide_loading = 'lazy' %}
+          {% unless first_slide_found %}{% assign slide_loading = 'eager' %}{% endunless %}
+          {% assign first_slide_found = true %}
           <a
             href="{% if slide_link != blank %}{{ slide_link }}{% else %}#{% endif %}"
             class="ai-slider-slide-{{ ai_gen_id }}"
@@ -533,26 +542,25 @@
           >
             <div class="ai-slider-image-wrapper-{{ ai_gen_id }}">
               {% if slide_asset != blank %}
+                {% assign theme_image_url = slide_asset | asset_url %}
+                {% assign theme_image_url_separator = '?' %}
+                {% if theme_image_url contains '?' %}{% assign theme_image_url_separator = '&amp;' %}{% endif %}
                 <img
-                  src="{{ slide_asset | asset_url }}"
-                  alt="{{ block.settings[slide_asset_alt_key] | escape }}"
-                  {% if forloop.first and show_winter_slide == false %}
-                    loading="eager"
-                    fetchpriority="high"
-                  {% else %}
-                    loading="lazy"
+                  src="{{ theme_image_url | escape }}"
+                  {% if slide_asset contains 'kingsteam-pantone-slide-' %}
+                    srcset="{{ theme_image_url | escape }}{{ theme_image_url_separator }}width=480 480w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=640 640w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=800 800w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=1024 1024w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=1280 1280w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=1600 1600w, {{ theme_image_url | escape }}{{ theme_image_url_separator }}width=1800 1800w"
+                    sizes="100vw"
                   {% endif %}
+                  alt="{{ block.settings[slide_asset_alt_key] | escape }}"
+                  loading="{{ slide_loading }}"
+                  {% if slide_loading == 'eager' and request.page_type == 'index' %}fetchpriority="high"{% endif %}
                   class="ai-slider-image-{{ ai_gen_id }}"
                 >
               {% elsif slide_image %}
-                <img
-                  src="{{ slide_image | image_url: width: 2000 }}"
-                  alt="{{ slide_image.alt | escape }}"
-                  loading="lazy"
-                  width="{{ slide_image.width }}"
-                  height="{{ slide_image.height }}"
-                  class="ai-slider-image-{{ ai_gen_id }}"
-                >
+                {% assign slide_class = 'ai-slider-image-' | append: ai_gen_id %}
+                {% assign slide_priority = 'auto' %}
+                {% if slide_loading == 'eager' and request.page_type == 'index' %}{% assign slide_priority = 'high' %}{% endif %}
+                {{ slide_image | image_url: width: 2000 | image_tag: widths: '480, 640, 800, 1024, 1280, 1600, 2000', sizes: '100vw', loading: slide_loading, fetchpriority: slide_priority, class: slide_class }}
               {% else %}
                 <div class="ai-slider-placeholder-{{ ai_gen_id }}">
                   {{ 'image' | placeholder_svg_tag }}

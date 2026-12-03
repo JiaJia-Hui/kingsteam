@@ -73,10 +73,27 @@
       <link rel="shortcut icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- assign storefront_title = page_title -%}
-    {%- if template.name == 'search' and template.suffix == 'all-products' -%}
-      {%- assign storefront_title = 'All Products' -%}
-    {%- endif -%}
+    {%- liquid
+      assign storefront_title = page_title
+      assign meta_description = page_description | default: shop.description
+      if template.name == 'search' and template.suffix == 'all-products'
+        assign storefront_title = 'All Products'
+      elsif request.page_type == 'page' and page.handle == 'best-sellers'
+        if page_title == page.title
+          assign storefront_title = 'Best Sellers: Hair Steamers & Styling Tools | Kingsteam'
+        endif
+        if meta_description == shop.description or meta_description == blank
+          assign meta_description = 'Shop the KingSteam best sellers, including the 2-in-1 hair and facial steamer, ionic hair dryers and a diffuser for curly hair.'
+        endif
+      elsif request.page_type == 'blog' and blog.handle == 'news'
+        if page_title == blog.title
+          assign storefront_title = 'Wash-Day & Curl Care Guides | Kingsteam'
+        endif
+        if meta_description == shop.description or meta_description == blank
+          assign meta_description = 'Explore KingSteam guides for curls and coils, from using a hooded hair steamer on wash day to building an at-home hair care routine.'
+        endif
+      endif
+    -%}
     <title>
       {{- storefront_title -}}
       {%- if current_tags -%}
@@ -90,13 +107,12 @@
       {%- endif -%}
     </title>
 
-    {%- assign meta_description = page_description | default: shop.description -%}
     {%- if meta_description != blank -%}
       <meta name="description" content="{{ meta_description | escape }}">
     {%- endif -%}
 
     {%- liquid
-      render 'social-meta-tags', seo_canonical: seo_canonical
+      render 'social-meta-tags', seo_canonical: seo_canonical, seo_title: storefront_title, seo_description: meta_description
       render 'font-face'
       render 'critical-css'
 
