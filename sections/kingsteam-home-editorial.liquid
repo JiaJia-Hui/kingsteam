@@ -1,3 +1,4 @@
+{%- assign wash_day_steam_guide = articles['news/how-to-use-a-hair-steamer-on-wash-day'] -%}
 {{ 'kingsteam-home.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'kingsteam-home.js' | asset_url }}" defer="defer"></script>
 {%- assign homepage_sections = section.id | split: '__' | first -%}
@@ -56,7 +57,7 @@
         <div class="section-head centered"><p class="eyebrow">The KingSteam journal</p><h2>Get to know your curls.</h2><p>Find your curl pattern, get started with steam and build a routine you can keep.</p></div>
         <div class="learn-grid">
           <article><img src="{{ 'kingsteam-home-curl-guide.webp' | asset_url }}" alt="" loading="lazy" width="960" height="640"><div><h3>Curl guide</h3><p>Get to know waves, curls and coils to plan your next wash day.</p><button class="text-link" type="button" data-open="curl-guide">Read the curl guide <span aria-hidden="true">↗</span></button></div></article>
-          <article><img src="{{ 'kingsteam-steamer-editorial.webp' | asset_url }}" alt="" loading="lazy" width="1200" height="850"><div><h3>Steam care 101</h3><p>See where the hood fits into a deep-conditioning routine.</p><button class="text-link" type="button" data-open="steam-guide">Read the steam guide <span aria-hidden="true">↗</span></button></div></article>
+          <article><img src="{{ 'kingsteam-steamer-editorial.webp' | asset_url }}" alt="" loading="lazy" width="1200" height="850"><div><h3>Steam care 101</h3><p>See where the hood fits into a deep-conditioning routine.</p>{% if wash_day_steam_guide.url != blank %}<a class="text-link" href="{{ wash_day_steam_guide.url }}">Read the steam guide <span aria-hidden="true">↗</span></a>{% else %}<button class="text-link" type="button" data-open="steam-guide">Read the steam guide <span aria-hidden="true">↗</span></button>{% endif %}</div></article>
           <article><img src="{{ 'kingsteam-home-journal.webp' | asset_url }}" alt="" loading="lazy" width="1440" height="960"><div><h3>Routine builder</h3><p>Choose a finish and see which tool fits your routine.</p><button class="text-link" type="button" data-open="builder">Build my routine <span aria-hidden="true">↗</span></button></div></article>
         </div>
       </div>
