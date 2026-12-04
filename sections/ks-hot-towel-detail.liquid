@@ -1,0 +1,12 @@
+{%- if product.handle == 'kingsteam-hot-towel-dispenser' -%}
+  {{ 'ks-pdp-detail.css' | asset_url | stylesheet_tag }}
+  {% render 'ks-hot-towel-dispenser', product: product, intro_id: section.id %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hot Towel Dispenser",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}
