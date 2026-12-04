@@ -1,6 +1,6 @@
 {%- liquid
   assign description = product.type | append: ' ' | append: product.handle | append: ' ' | append: product.title | downcase
-  if description contains 'towel-warmer' or description contains 'towel warmer'
+  if description contains 'towel-warmer' or description contains 'towel warmer' or description contains 'towel dispenser' or description contains 'towel-dispenser'
     echo 'towel-warmers'
   elsif description contains 'steamer'
     echo 'steamers'
