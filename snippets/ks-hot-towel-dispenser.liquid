@@ -15,7 +15,13 @@
       <a class="ks-pdp-button" href="#ks-features-{{ intro_id }}">Explore the features <span aria-hidden="true">↓</span></a>
     </div>
     <div class="ks-pdp-hero-media">
-      {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-lifestyle.png', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A woman holds a face towel to her cheek beside the dispenser on a yellow vanity.' %}
+      {% assign lifestyle_image = product.images[1] %}
+      {% if lifestyle_image != blank %}
+        {% assign lifestyle_alt = lifestyle_image.alt | default: 'A woman holds a face towel to her cheek beside the dispenser on a Goldfinch yellow vanity.' %}
+        {{ lifestyle_image | image_url: width: 1200 | image_tag: widths: '360, 560, 800, 1200', sizes: '(max-width: 700px) 94vw, 48vw', loading: 'lazy', alt: lifestyle_alt }}
+      {% elsif product.featured_image != blank %}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: widths: '360, 560, 800, 1200', sizes: '(max-width: 700px) 94vw, 48vw', loading: 'lazy' }}
+      {% endif %}
     </div>
   </div>
 
