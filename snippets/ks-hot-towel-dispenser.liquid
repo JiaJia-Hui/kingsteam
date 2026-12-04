@@ -29,11 +29,12 @@
     <h2 id="ks-features-title-{{ intro_id }}">Temperature, controls and dispensing</h2>
     <div class="ks-pdp-feature-grid">
       <article class="ks-pdp-card">
-        {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-vanity.jpg', widths: '360, 560, 800', width: 800, sizes: '(max-width: 700px) 94vw, 32vw', alt: 'A woman uses a face towel beside the dispenser with its tray extended.' %}
+        {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-main.png', widths: '360, 560, 800', width: 800, sizes: '(max-width: 700px) 94vw, 32vw', alt: 'White KingSteam towel dispenser with its temperature display and two cartridge types.' %}
         <div><h3>Warm or cool</h3><p>Choose 113°F, 131°F or 149°F in warm mode. For a cool towel, choose the 77°F mode and add chilled purified water.</p></div>
       </article>
       <article class="ks-pdp-card">
-        {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-controls.jpg', widths: '360, 560, 800', width: 800, sizes: '(max-width: 700px) 94vw, 32vw', alt: 'The touchscreen shows temperature, water and cartridge alerts, and the Towel, Temp and Power controls.' %}
+        <img src="{{ 'ks-hot-towel-dispenser-controls.webp' | asset_url }}" width="1100" height="451" loading="lazy"
+             alt="The touchscreen shows temperature, water and cartridge alerts, and the Towel, Temp and Power controls.">
         <div><h3>Easy-to-read controls</h3><p>The LED shows water temperature and alerts you when water or towels run low. Use the voice prompts or mute them with a double-press of Power.</p></div>
       </article>
       <article class="ks-pdp-card">
@@ -49,7 +50,8 @@
       <h2 id="ks-routine-title-{{ intro_id }}">Fresh towels for everyday routines</h2>
       <article class="ks-pdp-story-row">
         <div class="ks-pdp-story-image">
-          {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-vanity.jpg', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A countertop towel dispenser next to a woman gently holding a towel to her cheek.' %}
+          <img src="{{ 'ks-hot-towel-dispenser-vanity.webp' | asset_url }}" width="1100" height="451" loading="lazy"
+               alt="A countertop towel dispenser next to a woman gently holding a towel to her cheek.">
         </div>
         <div class="ks-pdp-story-copy">
           <h3>Before skincare or makeup</h3>
@@ -58,7 +60,8 @@
       </article>
       <article class="ks-pdp-story-row">
         <div class="ks-pdp-story-image">
-          {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-hand-care.jpg', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A woman wipes her hands with a fresh towel beside the dispenser.' %}
+          <img src="{{ 'ks-hot-towel-dispenser-hand-care.webp' | asset_url }}" width="1100" height="451" loading="lazy"
+               alt="A woman wipes her hands with a fresh towel beside the dispenser.">
         </div>
         <div class="ks-pdp-story-copy">
           <h3>After a workout</h3>
