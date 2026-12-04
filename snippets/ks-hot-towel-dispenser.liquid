@@ -1,0 +1,105 @@
+<section class="ks-pdp" data-ks-pdp="hot-towel-dispenser" aria-label="Product details">
+  <nav class="ks-pdp-shell ks-pdp-nav" aria-label="Product details navigation">
+    <a href="#ks-overview-{{ intro_id }}">Overview</a>
+    <a href="#ks-features-{{ intro_id }}">Key features</a>
+    <a href="#ks-routine-{{ intro_id }}">In your routine</a>
+    <a href="#ks-guide-{{ intro_id }}">What's included</a>
+    <a href="#ks-steps-{{ intro_id }}">How to use</a>
+    <a href="#ks-faq-{{ intro_id }}">FAQs</a>
+  </nav>
+
+  <div id="ks-overview-{{ intro_id }}" class="ks-pdp-shell ks-pdp-hero">
+    <div class="ks-pdp-hero-copy">
+      <h2>A fresh face towel at the touch of a button.</h2>
+      <p>Warm up your evening skincare routine or reach for a cool towel after a workout. The KingSteam dispenser moistens and dispenses one single-use towel at a time.</p>
+      <a class="ks-pdp-button" href="#ks-features-{{ intro_id }}">Explore the features <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="ks-pdp-hero-media">
+      {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-lifestyle.png', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A woman holds a face towel to her cheek beside the dispenser on a yellow vanity.' %}
+    </div>
+  </div>
+
+  <dl class="ks-pdp-shell ks-pdp-facts" aria-label="At a glance">
+    <div><dt>3 warm settings</dt><dd>Plus a cool towel mode</dd></div>
+    <div><dt>560 mL</dt><dd>Water tank</dd></div>
+    <div><dt>50 towels</dt><dd>Included across two cartridges</dd></div>
+  </dl>
+
+  <section id="ks-features-{{ intro_id }}" class="ks-pdp-shell ks-pdp-features" aria-labelledby="ks-features-title-{{ intro_id }}">
+    <h2 id="ks-features-title-{{ intro_id }}">Temperature, controls and dispensing</h2>
+    <div class="ks-pdp-feature-grid">
+      <article class="ks-pdp-card">
+        {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-vanity.jpg', widths: '360, 560, 800', width: 800, sizes: '(max-width: 700px) 94vw, 32vw', alt: 'A woman uses a face towel beside the dispenser with its tray extended.' %}
+        <div><h3>Warm or cool</h3><p>Choose 113°F, 131°F or 149°F in warm mode. For a cool towel, choose the 77°F mode and add chilled purified water.</p></div>
+      </article>
+      <article class="ks-pdp-card">
+        {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-controls.jpg', widths: '360, 560, 800', width: 800, sizes: '(max-width: 700px) 94vw, 32vw', alt: 'The touchscreen shows temperature, water and cartridge alerts, and the Towel, Temp and Power controls.' %}
+        <div><h3>Easy-to-read controls</h3><p>The LED shows water temperature and alerts you when water or towels run low. Use the voice prompts or mute them with a double-press of Power.</p></div>
+      </article>
+      <article class="ks-pdp-card">
+        <img src="{{ 'ks-hot-towel-dispenser-parts.webp' | asset_url }}" width="1100" height="1100" loading="lazy"
+             alt="The dispenser with labels pointing to its water tank, towel compartment, controls, speaker and dispensing tray.">
+        <div><h3>One towel at a time</h3><p>The dispenser detects the compatible cartridge and adjusts the water amount. The tray extends for dispensing and retracts automatically.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ks-routine-{{ intro_id }}" class="ks-pdp-routine" aria-labelledby="ks-routine-title-{{ intro_id }}">
+    <div class="ks-pdp-shell">
+      <h2 id="ks-routine-title-{{ intro_id }}">Fresh towels for everyday routines</h2>
+      <article class="ks-pdp-story-row">
+        <div class="ks-pdp-story-image">
+          {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-vanity.jpg', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A countertop towel dispenser next to a woman gently holding a towel to her cheek.' %}
+        </div>
+        <div class="ks-pdp-story-copy">
+          <h3>Before skincare or makeup</h3>
+          <p>Dispense a warm towel, unfold it and check its temperature before holding it against your skin.</p>
+        </div>
+      </article>
+      <article class="ks-pdp-story-row">
+        <div class="ks-pdp-story-image">
+          {% render 'ks-pdp-image', product: product, filename: 'kingsteam-hot-towel-dispenser-hand-care.jpg', widths: '360, 560, 800, 1200', width: 1200, sizes: '(max-width: 700px) 94vw, 48vw', alt: 'A woman wipes her hands with a fresh towel beside the dispenser.' %}
+        </div>
+        <div class="ks-pdp-story-copy">
+          <h3>After a workout</h3>
+          <p>Add chilled purified water and switch to cool mode for a refreshing towel for your face or hands.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ks-guide-{{ intro_id }}" class="ks-pdp-shell ks-pdp-guide" aria-labelledby="ks-guide-title-{{ intro_id }}">
+    <h2 id="ks-guide-title-{{ intro_id }}">Specs and what’s in the box</h2>
+    <dl>
+      <div><dt>Water tank</dt><dd>560 mL. Fill up to the MAX line with purified or bottled mineral water.</dd></div>
+      <div><dt>Towel cartridges</dt><dd>One white cartridge with 20 thicker towels and one black cartridge with 30 regular towels.</dd></div>
+      <div><dt>Included</dt><dd>KingSteam Hot Towel Dispenser, two towel cartridges with 50 towels total, and a user manual.</dd></div>
+      <div><dt>Standby</dt><dd>After three minutes of inactivity, the unit enters standby. Press any button to wake it.</dd></div>
+    </dl>
+  </section>
+
+  <div class="ks-pdp-care">
+    <div class="ks-pdp-shell ks-pdp-care-grid">
+      <div id="ks-steps-{{ intro_id }}">
+        <h2>How to use</h2>
+        <ol class="ks-pdp-steps">
+          <li><h3>Load the cartridge</h3><p>Place a compatible cartridge in the towel compartment and close the lid.</p></li>
+          <li><h3>Fill the tank</h3><p>Add purified or bottled mineral water to the marked fill line.</p></li>
+          <li><h3>Set the temperature</h3><p>Plug in the unit and hold Power for three seconds. Tap Temp to choose a warm setting or hold it for three seconds to switch to cool mode.</p></li>
+          <li><h3>Dispense and unfold</h3><p>Press Towel and wait for the tray to extend. Remove the towel, unfold it and check the temperature before use.</p></li>
+        </ol>
+      </div>
+      <div id="ks-faq-{{ intro_id }}" class="ks-pdp-faq">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Does cool mode chill the water?</summary><p>Cool mode uses the temperature of the water you add. Fill the tank with chilled purified water for a colder towel.</p></details>
+        <details><summary>Can I use loose compressed towels?</summary><p>Use compatible KingSteam 20- or 30-count towel cartridges. Keep the towels in their cartridge when loading.</p></details>
+        <details><summary>What do the refill indicators mean?</summary><p>The water indicator means the tank needs refilling. The towel indicator means the cartridge needs attention or replacement.</p></details>
+        <details><summary>Can I turn off the voice prompts?</summary><p>Yes. With the dispenser on, double-press Power to toggle voice prompts.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="ks-pdp-shell ks-pdp-return">
+    <a class="ks-pdp-button" href="#shopify-section-{{ intro_id | split: '__' | first }}__main">Back to product options <span aria-hidden="true">↑</span></a>
+  </div>
+</section>
