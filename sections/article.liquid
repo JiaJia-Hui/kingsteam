@@ -2,6 +2,11 @@
 {{ 'article.css' | asset_url | stylesheet_tag }}
 
 {% liquid
+  assign is_journal = false
+  if blog.handle == 'news'
+    assign is_journal = true
+  endif
+
   assign byline_name = article.author
   assign byline_type = 'Person'
   assign is_steam_guide = false
@@ -12,7 +17,7 @@
   endif
 
   assign show_sidebar = false
-  if section.settings.sidebar_show and section.blocks != blank and is_steam_guide == false
+  if section.settings.sidebar_show and section.blocks != blank and is_steam_guide == false and is_journal == false
     assign show_sidebar = true
   endif
 
@@ -26,7 +31,12 @@
 
   assign article_class = 'm-article'
   assign article_class = article_class | append: ' m-article--' | append: design
-  if is_steam_guide
+  if is_journal
+    assign article_class = article_class | append: ' ks-journal-article'
+    if is_steam_guide
+      assign article_class = article_class | append: ' ks-journal-article--steam'
+    endif
+  elsif is_steam_guide
     assign article_class = article_class | append: ' ks-steam-guide'
   endif
 
@@ -45,9 +55,20 @@
   if container == 'w-full'
     assign container = 'container-full'
   endif
+
+  if is_journal
+    for block in section.blocks
+      if block.type == 'journal_products' and block.settings.post.id == article.id
+        assign journal_block = block
+        break
+      endif
+    endfor
+  endif
 %}
 
-{% if is_steam_guide %}
+{% if is_journal %}
+  {{ 'ks-journal.css' | asset_url | stylesheet_tag }}
+{% elsif is_steam_guide %}
   {{ 'kingsteam-steam-guide.css' | asset_url | stylesheet_tag }}
 {% endif %}
 
@@ -58,15 +79,16 @@
         {% if section.settings.blog_show_breadcrumb %}
           {% render 'breadcrumb', justify: 'center' %}
         {% endif %}
-        {%- if design == 'layout2' and article.image -%}
+        {%- if is_journal == false and design == 'layout2' and article.image -%}
           <div class="m-article__feature-image m:blocks-radius">
             {% render 'responsive-image', image: article.image, image_class: 'w-full' %}
           </div>
         {%- endif -%}
-        <div role="article" class="m-article__inner">
+        <div{% unless is_journal %} role="article"{% endunless %} class="m-article__inner">
           <article>
-            <div class="m-article__header m:text-center">
-              <a class="m-article__blog" href="{{ blog.url }}">{{ blog.title }}</a>
+            {%- if is_journal %}<div class="ks-journal-article__lead">{% endif -%}
+            <div class="m-article__header{% unless is_journal %} m:text-center{% endunless %}">
+              <a class="m-article__blog" href="{{ blog.url }}">{% if is_journal %}KingSteam Blog{% else %}{{ blog.title | escape }}{% endif %}</a>
               <h1 class="m-article__title">{{ article.title }}</h1>
               {% if section.settings.blog_show_author or section.settings.blog_show_date %}
                 <div class="m-article__meta">
@@ -82,17 +104,35 @@
               {% endif %}
             </div>
 
-            {%- if design == 'layout1' and article.image -%}
+            {%- if is_journal -%}
+              {%- if article.image -%}
+                <div class="ks-journal-article__cover">
+                  {{ article.image | image_url: width: 1920 | image_tag: widths: '480, 768, 1080, 1440, 1920', sizes: '(min-width: 1440px) 762px, (min-width: 768px) 56vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+                </div>
+              {%- elsif is_steam_guide -%}
+                <div class="ks-journal-article__cover">
+                  <img src="{{ 'kingsteam-steamer-editorial.webp' | asset_url }}" width="1536" height="1024" loading="eager" fetchpriority="high" alt="KingSteam steamer with its hair hood and facial nozzle on a sunlit countertop">
+                </div>
+              {%- endif -%}
+            {%- elsif design == 'layout1' and article.image -%}
               <div class="m-article__feature-image m:blocks-radius">
                 {% render 'responsive-image', image: article.image, image_class: 'w-full' %}
               </div>
             {%- endif -%}
+
+            {%- if is_journal %}</div><div class="ks-journal-article__reading">{% endif -%}
 
             {% if article.content != blank %}
               <div class="m-article__content rte">
                 {{ article.content }}
               </div>
             {% endif %}
+
+            {%- if is_journal and journal_block != blank -%}
+              <div {{ journal_block.shopify_attributes }}>
+                {% render 'ks-journal-products', products: journal_block.settings.products, section_id: section.id %}
+              </div>
+            {%- endif -%}
 
             {%- if section.settings.blog_show_social or section.settings.blog_show_tags -%}
               <div class="m-article__footer">
@@ -150,7 +190,7 @@
             </div>
 
             {%- comment -%}Related Posts{%- endcomment -%}
-            {% if section.settings.show_related_articles %}
+            {% if is_journal == false and section.settings.show_related_articles and blog.articles_count > 1 %}
               <div class="m-related-posts">
                 <h3 class="m-related-posts__heading">{{ 'blogs.article.related_title' | t }}</h3>
                 <div class="m-related-posts__wrapper m-mixed-layout m-mixed-layout--mobile-scroll">
@@ -347,6 +387,34 @@
                 {% endform %}
               </div>
             {%- endif -%}
+          {%- if is_journal -%}
+            </div>
+            {%- capture recommendations -%}
+              {%- render 'ks-journal-shop', products: journal_block.settings.sidebar_products, section_id: section.id -%}
+              {%- if section.settings.show_related_articles and blog.articles_count > 1 -%}
+                <section class="ks-journal-related" aria-labelledby="ks-journal-related-{{ section.id }}">
+                  <h2 id="ks-journal-related-{{ section.id }}">{{ 'blogs.article.related_title' | t }}</h2>
+                  <ul>
+                    {%- assign shown = 0 -%}
+                    {%- for related_post in blog.articles limit: 4 -%}
+                      {%- unless related_post.id == article.id -%}
+                        <li>
+                          {% render 'ks-journal-card', article: related_post %}
+                        </li>
+                        {%- assign shown = shown | plus: 1 -%}
+                        {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+                      {%- endunless -%}
+                    {%- endfor -%}
+                  </ul>
+                </section>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if recommendations != blank -%}
+              <aside class="ks-journal-article__aside" aria-label="Recommendations">
+                {{ recommendations }}
+              </aside>
+            {%- endif -%}
+          {%- endif -%}
           </article>
         </div>
       </div>
@@ -569,6 +637,15 @@
     }
   ],
   "blocks": [
+    {
+      "type": "journal_products",
+      "name": "Article related products",
+      "settings": [
+        { "type": "article", "id": "post", "label": "Article" },
+        { "type": "product_list", "id": "products", "label": "Products below the article", "limit": 4 },
+        { "type": "product_list", "id": "sidebar_products", "label": "Sidebar products", "limit": 4 }
+      ]
+    },
     {
       "type": "categories",
       "name": "Widget categories",
