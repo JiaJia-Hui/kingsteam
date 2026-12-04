@@ -1,3 +1,6 @@
+{% if blog.handle == 'news' %}
+  {% render 'ks-journal-list', blog: blog, section: section %}
+{% else %}
 {{ 'component-article-card.css' | asset_url | stylesheet_tag }}
 {{ 'blog.css' | asset_url | stylesheet_tag }}
 {%- liquid
@@ -71,6 +74,8 @@
     </div>
   </section>
 {%- endpaginate -%}
+{% endif %}
+
 {% schema %}
 {
   "name": "Blog pages",

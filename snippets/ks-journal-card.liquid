@@ -1,0 +1,30 @@
+{%- liquid
+  assign summary = article.excerpt_or_content | strip_html | strip
+  assign cover = article.image
+  if cover == blank and article.id == 616358609242
+    assign cover = images['2000x2000_01_7bfe9519-ea80-4dbb-82ec-d36d4e83c520.jpg']
+  endif
+  assign loading = 'lazy'
+  if index == 1
+    assign loading = 'eager'
+  endif
+-%}
+<article class="ks-journal-card">
+  <a class="ks-journal-card__link" href="{{ article.url }}">
+    {%- if cover != blank -%}
+      <div class="ks-journal-card__media">
+        {{ cover | image_url: width: 960 | image_tag: widths: '320, 480, 640, 800, 960', sizes: '(min-width: 1250px) 390px, (min-width: 1000px) 32vw, (min-width: 700px) 48vw, 94vw', loading: loading, alt: '' }}
+      </div>
+    {%- endif -%}
+    <div class="ks-journal-card__copy">
+      {%- if topic != blank -%}
+        <span class="ks-journal-card__topic">{{ topic | escape }}</span>
+      {%- endif -%}
+      <h3>{{ article.title | escape }}</h3>
+      {%- if summary != blank -%}
+        <p>{{ summary | truncatewords: 32 }}</p>
+      {%- endif -%}
+      <span class="ks-journal__read-more">Read more <span aria-hidden="true">&#8599;</span></span>
+    </div>
+  </a>
+</article>

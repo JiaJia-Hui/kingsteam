@@ -1,0 +1,26 @@
+{%- capture cards -%}
+  {%- for item in products -%}
+    <li>
+      <a class="ks-journal-shop__card" href="{{ item.url }}">
+        {%- if item.featured_image -%}
+          <div class="ks-journal-shop__image">
+            {{ item.featured_image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 800, 960', sizes: '(min-width: 1440px) 376px, (min-width: 1024px) 30vw, (min-width: 600px) 46vw, 92vw', loading: 'lazy', alt: '' }}
+          </div>
+        {%- endif -%}
+        <div class="ks-journal-shop__details">
+          <h3>{{ item.title | escape }}</h3>
+          <span class="ks-journal-shop__action">
+            <span>View product <span aria-hidden="true">&#8599;</span></span>
+            <span>{% if item.price_varies %}From {% endif %}{{ item.price_min | money }}</span>
+          </span>
+        </div>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != blank -%}
+  <section class="ks-journal-shop" aria-labelledby="ks-journal-shop-{{ section_id }}">
+    <h2 id="ks-journal-shop-{{ section_id }}">Shop the routine</h2>
+    <ul>{{ cards }}</ul>
+  </section>
+{%- endif -%}

@@ -12,6 +12,18 @@
     "main": {
       "type": "article",
       "blocks": {
+        "ks_steam_guide_products": {
+          "type": "journal_products",
+          "settings": {
+            "post": "news/how-to-use-a-hair-steamer-on-wash-day",
+            "products": ["hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1"],
+            "sidebar_products": [
+              "2-in-1-hair-and-facial-steamer-care-ritual-kit",
+              "dryer-diffuser-for-curly-hair",
+              "stand-ionic-hair-dryer"
+            ]
+          }
+        },
         "50469c40-b191-4cca-ac7c-6a6cd0c7b8b4": {
           "type": "categories",
           "settings": {
@@ -42,6 +54,7 @@
         }
       },
       "block_order": [
+        "ks_steam_guide_products",
         "50469c40-b191-4cca-ac7c-6a6cd0c7b8b4",
         "bb3e6ad7-c917-47d9-9bce-5edf5ff286f6",
         "36be080e-5b28-4b62-b5a9-478c96b656e7"

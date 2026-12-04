@@ -1,0 +1,23 @@
+{%- capture cards -%}
+  {%- for item in products limit: 4 -%}
+    {%- if item != blank -%}
+      <li>
+        <a class="ks-journal-product" href="{{ item.url }}">
+          {%- if item.featured_image -%}
+            {{ item.featured_image | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', loading: 'lazy', alt: '' }}
+          {%- endif -%}
+          <div>
+            <h3>{{ item.title | escape }}</h3>
+            <span class="ks-journal__read-more">View product <span aria-hidden="true">&#8599;</span></span>
+          </div>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != blank -%}
+  <section class="ks-journal-products" aria-labelledby="ks-journal-products-{{ section_id }}">
+    <h2 id="ks-journal-products-{{ section_id }}">Related products</h2>
+    <ul>{{ cards }}</ul>
+  </section>
+{%- endif -%}

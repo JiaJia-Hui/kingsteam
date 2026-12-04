@@ -1,0 +1,101 @@
+{{ 'ks-journal.css' | asset_url | stylesheet_tag }}
+
+<section class="ks-journal" aria-labelledby="ks-journal-title-{{ section.id }}">
+  <header class="ks-journal__intro">
+    <div class="ks-journal__shell">
+      <h1 id="ks-journal-title-{{ section.id }}">KingSteam Blog</h1>
+      <p>Practical guides for using your hair tools and building a care routine.</p>
+    </div>
+  </header>
+
+  {%- paginate blog.articles by section.settings.blog_list -%}
+    {%- liquid
+      assign topic_names = 'Hair Tools Guide|Curl Care|Styling How-To|Product Guides'
+      assign named_topics = topic_names | split: '|'
+      assign topics = topic_names | append: '|More from KingSteam' | split: '|'
+      assign topic_links = ''
+    -%}
+    {%- capture topic_sections -%}
+      {%- for topic in topics -%}
+        {%- liquid
+          assign topic_id = topic | handle | prepend: 'ks-journal-'
+          assign cards_count = 0
+          assign category_cover = nil
+          assign use_steam_cover = false
+        -%}
+        {%- capture cards -%}
+          {%- for post in blog.articles -%}
+            {%- liquid
+              assign post_topic = 'More from KingSteam'
+              if post.id == 616358609242
+                assign post_topic = 'Hair Tools Guide'
+              else
+                for name in named_topics
+                  if post.tags contains name
+                    assign post_topic = name
+                    break
+                  endif
+                endfor
+              endif
+              if post_topic != topic
+                continue
+              endif
+
+              assign cards_count = cards_count | plus: 1
+              if category_cover == blank
+                assign category_cover = post.image
+              endif
+              if post.id == 616358609242
+                assign use_steam_cover = true
+              endif
+              render 'ks-journal-card', article: post, index: cards_count, topic: topic
+            -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if cards_count > 0 -%}
+          {%- capture topic_link -%}
+            <li>
+              <a class="ks-journal__category" href="#{{ topic_id }}">
+                {%- if category_cover != blank -%}
+                  {{ category_cover | image_url: width: 400 | image_tag: widths: '160, 240, 400', sizes: '160px', loading: 'lazy', alt: '' }}
+                {%- elsif use_steam_cover -%}
+                  <img src="{{ 'kingsteam-steamer-editorial.webp' | asset_url }}" width="1536" height="1024" alt="">
+                {%- endif -%}
+                <span>{{ topic | escape }} <span aria-hidden="true">&#8595;</span></span>
+              </a>
+            </li>
+          {%- endcapture -%}
+          {%- assign topic_links = topic_links | append: topic_link -%}
+
+          <section class="ks-journal__topic" id="{{ topic_id }}" aria-labelledby="{{ topic_id }}-title">
+            <div class="ks-journal__shell">
+              <header class="ks-journal__topic-heading">
+                <h2 id="{{ topic_id }}-title">{{ topic | escape }}</h2>
+                {%- if topic == 'Hair Tools Guide' -%}
+                  <p>Step-by-step guides to steaming and styling textured hair.</p>
+                {%- endif -%}
+              </header>
+              <div class="ks-journal__grid{% if cards_count == 1 %} ks-journal__grid--single{% endif %}">{{ cards }}</div>
+            </div>
+          </section>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- if topic_links != blank -%}
+      <nav class="ks-journal__shell ks-journal__categories" aria-labelledby="ks-journal-categories-{{ section.id }}">
+        <h2 id="ks-journal-categories-{{ section.id }}">Explore by category</h2>
+        <ul>{{ topic_links }}</ul>
+      </nav>
+      {{ topic_sections }}
+    {%- else -%}
+      <p class="ks-journal__shell ks-journal__empty">No articles found.</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <div class="ks-journal__shell ks-journal__pagination">
+        {%- render 'pagination', paginate: paginate -%}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
