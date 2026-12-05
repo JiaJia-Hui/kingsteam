@@ -1,26 +1,12 @@
-{%- capture cards -%}
-  {%- for item in products -%}
-    <li>
-      <a class="ks-journal-shop__card" href="{{ item.url }}">
-        {%- if item.featured_image -%}
-          <div class="ks-journal-shop__image">
-            {{ item.featured_image | image_url: width: 960 | image_tag: widths: '320, 480, 640, 800, 960', sizes: '(min-width: 1440px) 376px, (min-width: 1024px) 30vw, (min-width: 600px) 46vw, 92vw', loading: 'lazy', alt: '' }}
-          </div>
-        {%- endif -%}
-        <div class="ks-journal-shop__details">
-          <h3>{{ item.title | escape }}</h3>
-          <span class="ks-journal-shop__action">
-            <span>View product <span aria-hidden="true">&#8599;</span></span>
-            <span>{% if item.price_varies %}From {% endif %}{{ item.price_min | money }}</span>
-          </span>
-        </div>
-      </a>
-    </li>
-  {%- endfor -%}
-{%- endcapture -%}
-{%- if cards != blank -%}
-  <section class="ks-journal-shop" aria-labelledby="ks-journal-shop-{{ section_id }}">
+{%- if products != blank -%}
+  <section class="ks-journal-shop ks-home-refresh" aria-labelledby="ks-journal-shop-{{ section_id }}" {{ block_attributes }}>
     <h2 id="ks-journal-shop-{{ section_id }}">Shop the routine</h2>
-    <ul>{{ cards }}</ul>
+    <ul class="accessories accessories--best-sellers ks-journal-shop__grid">
+      {%- for item in products -%}
+        <li>
+          {% render 'ks-home-product-card', product: item, section_id: section_id, image_sizes: '(min-width: 1440px) 380px, (min-width: 1024px) 28vw, (min-width: 600px) 46vw, 92vw' %}
+        </li>
+      {%- endfor -%}
+    </ul>
   </section>
 {%- endif -%}

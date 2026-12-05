@@ -14,6 +14,7 @@
       assign named_topics = topic_names | split: '|'
       assign topics = topic_names | append: '|More from KingSteam' | split: '|'
       assign topic_links = ''
+      assign topic_count = 0
     -%}
     {%- capture topic_sections -%}
       {%- for topic in topics -%}
@@ -53,6 +54,7 @@
           {%- endfor -%}
         {%- endcapture -%}
         {%- if cards_count > 0 -%}
+          {%- assign topic_count = topic_count | plus: 1 -%}
           {%- capture topic_link -%}
             <li>
               <a class="ks-journal__category" href="#{{ topic_id }}">
@@ -82,11 +84,13 @@
       {%- endfor -%}
     {%- endcapture -%}
 
-    {%- if topic_links != blank -%}
+    {%- if topic_count > 1 -%}
       <nav class="ks-journal__shell ks-journal__categories" aria-labelledby="ks-journal-categories-{{ section.id }}">
         <h2 id="ks-journal-categories-{{ section.id }}">Explore by category</h2>
         <ul>{{ topic_links }}</ul>
       </nav>
+    {%- endif -%}
+    {%- if topic_count > 0 -%}
       {{ topic_sections }}
     {%- else -%}
       <p class="ks-journal__shell ks-journal__empty">No articles found.</p>
