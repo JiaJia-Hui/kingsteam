@@ -67,6 +67,11 @@
 %}
 
 {% if is_journal %}
+  {% if journal_block.settings.sidebar_products != blank %}
+    {{ 'kingsteam-home.css' | asset_url | stylesheet_tag }}
+    {{ 'ks-home-accessory-hover.css' | asset_url | stylesheet_tag }}
+    <script type="module" src="{{ 'ks-home-card-options.js' | asset_url }}"></script>
+  {% endif %}
   {{ 'ks-journal.css' | asset_url | stylesheet_tag }}
 {% elsif is_steam_guide %}
   {{ 'kingsteam-steam-guide.css' | asset_url | stylesheet_tag }}
@@ -88,30 +93,30 @@
           <article>
             {%- if is_journal %}<div class="ks-journal-article__lead">{% endif -%}
             <div class="m-article__header{% unless is_journal %} m:text-center{% endunless %}">
-              <a class="m-article__blog" href="{{ blog.url }}">{% if is_journal %}KingSteam Blog{% else %}{{ blog.title | escape }}{% endif %}</a>
+              {% unless is_journal and is_steam_guide %}
+                <a class="m-article__blog" href="{{ blog.url }}">{% if is_journal %}KingSteam Blog{% else %}{{ blog.title | escape }}{% endif %}</a>
+              {% endunless %}
               <h1 class="m-article__title">{{ article.title }}</h1>
-              {% if section.settings.blog_show_author or section.settings.blog_show_date %}
-                <div class="m-article__meta">
-                  {% if section.settings.blog_show_author %}
-                    {{ 'blogs.article.by_author' | t }}
-                    <span>{{ byline_name | escape }}</span>
-                  {% endif %}
-                  {% if section.settings.blog_show_date %}
-                    {% if section.settings.blog_show_author %}{{ 'blogs.article.posted_in' | t }}{% endif %}
-                    <span>{{ article.published_at | date: '%b %d, %Y' }}</span>
-                  {% endif %}
-                </div>
-              {% endif %}
+              {% unless is_journal and is_steam_guide %}
+                {% if section.settings.blog_show_author or section.settings.blog_show_date %}
+                  <div class="m-article__meta">
+                    {% if section.settings.blog_show_author %}
+                      {{ 'blogs.article.by_author' | t }}
+                      <span>{{ byline_name | escape }}</span>
+                    {% endif %}
+                    {% if section.settings.blog_show_date %}
+                      {% if section.settings.blog_show_author %}{{ 'blogs.article.posted_in' | t }}{% endif %}
+                      <span>{{ article.published_at | date: '%b %d, %Y' }}</span>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              {% endunless %}
             </div>
 
             {%- if is_journal -%}
-              {%- if article.image -%}
+              {%- if article.image and is_steam_guide == false -%}
                 <div class="ks-journal-article__cover">
                   {{ article.image | image_url: width: 1920 | image_tag: widths: '480, 768, 1080, 1440, 1920', sizes: '(min-width: 1440px) 762px, (min-width: 768px) 56vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
-                </div>
-              {%- elsif is_steam_guide -%}
-                <div class="ks-journal-article__cover">
-                  <img src="{{ 'kingsteam-steamer-editorial.webp' | asset_url }}" width="1536" height="1024" loading="eager" fetchpriority="high" alt="KingSteam steamer with its hair hood and facial nozzle on a sunlit countertop">
                 </div>
               {%- endif -%}
             {%- elsif design == 'layout1' and article.image -%}
@@ -124,15 +129,20 @@
 
             {% if article.content != blank %}
               <div class="m-article__content rte">
-                {{ article.content }}
+                {%- assign article_content = article.content -%}
+                {%- if is_journal and is_steam_guide -%}
+                  {%- assign first_image = article_content | split: '<img ' | slice: 1 | first | split: '>' | first -%}
+                  {%- if first_image contains '2000x2000_01_7bfe9519-ea80-4dbb-82ec-d36d4e83c520.jpg' -%}
+                    {%- capture original_image_tag -%}<img {{ first_image }}>{%- endcapture -%}
+                    {%- capture blue_image_tag -%}
+                      <img src="{{ 'kingsteam-wash-day-pantone-2717c.webp' | asset_url }}" width="1254" height="1254" alt="A woman with natural curls using the KingSteam hair steamer against a pale blue wall" loading="lazy" decoding="async">
+                    {%- endcapture -%}
+                    {%- assign article_content = article_content | replace_first: original_image_tag, blue_image_tag -%}
+                  {%- endif -%}
+                {%- endif -%}
+                {{ article_content }}
               </div>
             {% endif %}
-
-            {%- if is_journal and journal_block != blank -%}
-              <div {{ journal_block.shopify_attributes }}>
-                {% render 'ks-journal-products', products: journal_block.settings.products, section_id: section.id %}
-              </div>
-            {%- endif -%}
 
             {%- if section.settings.blog_show_social or section.settings.blog_show_tags -%}
               <div class="m-article__footer">
@@ -390,7 +400,7 @@
           {%- if is_journal -%}
             </div>
             {%- capture recommendations -%}
-              {%- render 'ks-journal-shop', products: journal_block.settings.sidebar_products, section_id: section.id -%}
+              {%- render 'ks-journal-shop', products: journal_block.settings.sidebar_products, section_id: section.id, block_attributes: journal_block.shopify_attributes -%}
               {%- if section.settings.show_related_articles and blog.articles_count > 1 -%}
                 <section class="ks-journal-related" aria-labelledby="ks-journal-related-{{ section.id }}">
                   <h2 id="ks-journal-related-{{ section.id }}">{{ 'blogs.article.related_title' | t }}</h2>
@@ -642,7 +652,6 @@
       "name": "Article related products",
       "settings": [
         { "type": "article", "id": "post", "label": "Article" },
-        { "type": "product_list", "id": "products", "label": "Products below the article", "limit": 4 },
         { "type": "product_list", "id": "sidebar_products", "label": "Sidebar products", "limit": 4 }
       ]
     },
