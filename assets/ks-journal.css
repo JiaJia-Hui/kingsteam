@@ -247,15 +247,17 @@
 .ks-journal-article--steam .ks-journal-article__lead { background: transparent; }
 
 .ks-journal-article--steam .ks-journal-article__lead .m-article__header {
-  padding: clamp(10px, 2.4vw, 34px) 0 0;
+  padding: clamp(8px, 1.4vw, 20px) 0 0;
   text-align: start;
 }
 
 .ks-journal-article--steam .ks-journal-article__lead .m-article__title {
   max-width: 100%;
   margin-inline: 0;
-  font-size: clamp(18px, 6.1vw, 70px);
-  font-weight: 750;
+  font-size: clamp(16px, 4.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: clamp(.8px, .34vw, .09em);
+  text-transform: uppercase;
   text-wrap: wrap;
 }
 
@@ -354,8 +356,8 @@
 
 /* Override the guide's stored callout backgrounds. */
 .ks-journal-article--steam .m-article__content > :is(p:first-child, div[style]) {
-  border-inline-start: 0 !important;
-  background: var(--journal-sky) !important;
+  border-inline-start: 2px solid #93c5ea !important;
+  background: var(--journal-tint) !important;
 }
 
 .ks-journal-article__aside {
