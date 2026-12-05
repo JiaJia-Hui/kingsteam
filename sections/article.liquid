@@ -96,7 +96,14 @@
               {% unless is_journal and is_steam_guide %}
                 <a class="m-article__blog" href="{{ blog.url }}">{% if is_journal %}KingSteam Blog{% else %}{{ blog.title | escape }}{% endif %}</a>
               {% endunless %}
-              <h1 class="m-article__title">{{ article.title }}</h1>
+              <h1 class="m-article__title">
+                {%- if is_journal and is_steam_guide and article.title == 'How to Use a Hair Steamer on Wash Day' -%}
+                  <span class="ks-journal-article__title-line">How to Use a Hair Steamer</span>
+                  <span class="ks-journal-article__title-line">on Wash Day</span>
+                {%- else -%}
+                  {{ article.title }}
+                {%- endif -%}
+              </h1>
               {% unless is_journal and is_steam_guide %}
                 {% if section.settings.blog_show_author or section.settings.blog_show_date %}
                   <div class="m-article__meta">
