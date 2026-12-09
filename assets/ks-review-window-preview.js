@@ -1,12 +1,17 @@
 (() => {
-  const triggerSelector = '#judgeme_product_reviews .jdgm-write-rev-link';
   const { product, customerSignedIn } = document.currentScript.dataset;
+  const triggerSelector = product ? '[data-ks-reward-review]' : '#judgeme_product_reviews .jdgm-write-rev-link';
   const servicePath = '/apps/kingsteam-gifts/reviews';
   const mediaLimits = product ? { photo: 3, video: 16, total: 24 } : { photo: 10, video: 100, total: Infinity };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const starShape = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="m13 2.5 3.15 6.38 7.04 1.03-5.09 4.96 1.2 7.02-6.3-3.31-6.3 3.31 1.2-7.02-5.09-4.96 7.04-1.03z"/></svg>';
   document.addEventListener('click', openPreview, true);
-  if (product) loadCustomerReviews();
+  if (product) {
+    document.querySelectorAll('[data-ks-reward-review], [data-ks-reward-terms]').forEach(element => {
+      element.hidden = false;
+    });
+    loadCustomerReviews();
+  }
 
   async function requestReview(mode, body, offset = 0) {
     const query = new URLSearchParams({ mode, product });

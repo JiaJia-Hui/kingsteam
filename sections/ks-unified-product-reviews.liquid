@@ -11,13 +11,15 @@
   data-initial-limit="{{ section.settings.initial_limit }}"
 >
   <div class="container">
-    {%- if has_imported_reviews -%}
-      <h2 class="h3 ks-product-reviews__heading">{{ section.settings.heading | escape }}</h2>
-    {%- endif -%}
-    <div class="ks-product-reviews__native" data-ks-native-reviews>
+    <h2 class="h3 ks-product-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    <div class="ks-product-reviews__native">
       {%- for block in section.blocks -%}
         {%- render block -%}
       {%- endfor -%}
+    </div>
+    <div class="ks-product-reviews__rewards">
+      <button class="ks-product-reviews__button" type="button" data-ks-reward-review hidden>Write a review for 10% off</button>
+      <p data-ks-reward-terms hidden>For eligible KingSteam online store orders.</p>
     </div>
     <div class="ks-product-reviews__cards" id="ks-imported-review-list-{{ section.id }}">
       {{ imported_reviews }}
@@ -46,10 +48,18 @@
     padding: 0;
     margin-block: 14px 20px;
   }
-  .ks-product-reviews--with-imported .jdgm-rev-widg__title,
-  .ks-product-reviews:has([data-ks-store-review]) .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__summary,
-  .ks-product-reviews--with-imported .jdgm-rev-widg[data-average-rating="0.00"] .jdgm-rev-widg__summary,
-  .ks-product-reviews--with-imported .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__summary {
+  .ks-product-reviews .jdgm-rev-widg__title {
+    display: none;
+  }
+  .ks-product-reviews__rewards {
+    text-align: center;
+    margin: 16px auto 24px;
+  }
+  .ks-product-reviews__rewards p {
+    margin-top: 6px;
+    font-size: .875em;
+  }
+  .ks-product-reviews__rewards:not(:has(button:not([hidden]))) {
     display: none;
   }
   .ks-product-reviews .jdgm-rev-widg[data-number-of-reviews="0"] .jdgm-rev-widg__body { margin: 0; }
@@ -85,7 +95,8 @@
   }
   .ks-product-reviews__quote p { margin: 0; }
   .ks-product-reviews__actions { text-align: center; }
-  .ks-product-reviews__more {
+  .ks-product-reviews__more,
+  .ks-product-reviews__button {
     border: 1px solid #a29180;
     border-radius: 99px;
     margin-top: 16px;
@@ -93,6 +104,8 @@
     color: inherit;
     cursor: pointer;
   }
+  .ks-product-reviews__rewards button { margin-top: 0; }
+  .ks-product-reviews__button:focus-visible,
   .ks-product-reviews__more:focus-visible { outline: 2px solid #75512f; outline-offset: 3px; }
   .ks-product-reviews [data-ks-review-overflow],
   .ks-product-reviews__more[hidden] { display: none !important; }
@@ -107,7 +120,6 @@
         this.more = this.querySelector('.ks-product-reviews__more');
         if (!this.more || this.observer) return;
 
-        this.native = this.querySelector('[data-ks-native-reviews]');
         this.cards = this.querySelector('.ks-product-reviews__cards');
         this.limit = Number(this.dataset.initialLimit);
         this.expanded = false;
@@ -118,7 +130,6 @@
           this.applyReviewLimit();
         };
         this.observer = new MutationObserver(() => this.applyReviewLimit());
-        this.observer.observe(this.native, {childList: true, subtree: true});
         this.observer.observe(this.cards, {childList: true});
         this.applyReviewLimit();
       }
@@ -127,16 +138,11 @@
         this.observer = null;
       }
       applyReviewLimit() {
-        const nativeReviews = this.native.querySelectorAll('.jdgm-rev-widg__reviews .jdgm-rev');
         const cards = this.cards.querySelectorAll('[data-ks-imported-review], [data-ks-store-review]');
-        const nativeSlots = Math.max(0, this.limit - cards.length);
-        cards.forEach((card, i) => {
-          card.toggleAttribute('data-ks-review-overflow', !this.expanded && i >= this.limit);
+        cards.forEach((card, index) => {
+          card.toggleAttribute('data-ks-review-overflow', !this.expanded && index >= this.limit);
         });
-        nativeReviews.forEach((card, i) => {
-          card.toggleAttribute('data-ks-review-overflow', !this.expanded && i >= nativeSlots);
-        });
-        this.more.hidden = cards.length + nativeReviews.length <= this.limit;
+        this.more.hidden = cards.length <= this.limit;
       }
     });
   }
