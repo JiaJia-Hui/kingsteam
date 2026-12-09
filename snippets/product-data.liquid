@@ -51,6 +51,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": {{ request.origin | append: product.url | append: '#product' | json }},
     "name": {{ product.title | json }},
     "url": {{ request.origin | append: product.url | json }},
     "image": [
@@ -97,6 +98,7 @@
           "url": {{ request.origin | append: variant.url | json }},
           "seller": {
             "@type": "Organization",
+            "@id": {{ shop.url | append: '#organization' | json }},
             "name": {{ shop.name | json }}
           }
         }{% unless forloop.last %},{% endunless %}

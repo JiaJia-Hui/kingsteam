@@ -89,24 +89,15 @@
 .ks-divider{height:1px;background:var(--ks-line);max-width:1100px;margin:0 auto}
 .ks-pillars-bg{background:var(--ks-paper-2)}
 
-/* ── BENEFITS ── */
-.ks-benefits{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:12px}
-.ks-benefits li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;padding:18px 22px;border:1px solid var(--ks-line);border-radius:2px;background:var(--ks-paper);transition:.4s;opacity:0;transform:translateY(16px)}
-.ks-benefits li.ks-in{opacity:1;transform:translateY(0)}
-.ks-benefits li:hover{background:var(--ks-clay);border-color:transparent}
-.ks-bmark{font-size:1.1rem;font-style:italic;color:var(--ks-stone);line-height:1;padding-top:4px;font-weight:400}
-.ks-btext strong{display:block;font-weight:500;font-size:.95rem;margin-bottom:3px;letter-spacing:.02em}
-.ks-btext span{color:var(--ks-ink-soft);font-size:.9rem}
-
-/* ── 3 TYPE PILLARS ── */
+/* ── STEAMER COMPARISON ── */
 .ks-pillar-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ks-line);border:1px solid var(--ks-line)}
-.ks-pillar{background:var(--ks-paper-2);padding:44px 36px;transition:.5s;opacity:0;transform:translateY(30px)}
-.ks-pillar.ks-in{opacity:1;transform:translateY(0)}
+.ks-pillar{background:var(--ks-paper-2);padding:44px 36px;transition:.5s}
+.ks-steamer-options a,.ks-wash-day-link{text-decoration:underline;text-underline-offset:.2em}
+#ks-compare{scroll-margin-top:90px}
 .ks-pillar:hover{background:var(--ks-paper)}
 .ks-pmark{font-size:1rem;font-style:italic;color:var(--ks-wood);margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--ks-line)}
 .ks-pillar h3{font-size:1.2rem;margin-bottom:10px;font-weight:500}
 .ks-pillar p{color:var(--ks-ink-soft);font-size:.9rem;margin-bottom:8px}
-.ks-best{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ks-wood);display:block;margin-top:14px}
 @media(max-width:760px){.ks-pillar-grid{grid-template-columns:1fr}}
 
 /* ── BEFORE/AFTER SLIDER ── */
@@ -128,11 +119,6 @@
 .ks-ba-copy h3{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;margin-bottom:14px;font-weight:500}
 .ks-ba-copy h3 em{font-style:italic;font-weight:300;color:var(--ks-wood-deep)}
 .ks-ba-copy p{color:var(--ks-ink-soft);margin-bottom:20px;max-width:44ch;font-size:.95rem}
-.ks-ba-metrics{display:flex;gap:28px;margin-top:22px;padding-top:22px;border-top:1px solid var(--ks-line)}
-.ks-ba-metrics b{display:block;font-size:1.8rem;line-height:1;color:var(--ks-wood-deep);font-weight:500}
-.ks-ba-metrics span{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ks-ink-soft)}
-.ks-ba-metrics div{animation:ksmetricPop .6s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes ksmetricPop{0%{opacity:0;transform:translateY(8px) scale(.9)}100%{opacity:1;transform:none}}
 @media(max-width:860px){.ks-ba-stage{grid-template-columns:1fr;gap:36px}}
 
 /* ── HAIR TYPE ROWS ── */
@@ -157,17 +143,16 @@
 
 /* ── FAQ ── */
 .ks-faq{max-width:820px;margin:0 auto}
-.ks-faq-item{border-top:1px solid var(--ks-line);opacity:0;transform:translateY(16px);transition:.7s}
-.ks-faq-item.ks-in{opacity:1;transform:translateY(0)}
+.ks-faq-item{border-top:1px solid var(--ks-line)}
 .ks-faq-item:last-child{border-bottom:1px solid var(--ks-line)}
 .ks-faq-q{width:100%;background:none;border:none;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;cursor:pointer;font-family:var(--font-stack-body,inherit);font-weight:400;font-size:.97rem;letter-spacing:.03em;color:var(--ks-ink)}
+.ks-faq-q{list-style:none}
+.ks-faq-q::-webkit-details-marker{display:none}
 .ks-faq-q:hover{color:var(--ks-wood-deep)}
 .ks-faq-icon{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid var(--ks-line);display:flex;align-items:center;justify-content:center;transition:.4s}
-.ks-faq-item.open .ks-faq-icon{background:var(--ks-wood-deep);border-color:var(--ks-wood-deep);transform:rotate(45deg)}
+.ks-faq-item[open] .ks-faq-icon{background:var(--ks-wood-deep);border-color:var(--ks-wood-deep);transform:rotate(45deg)}
 .ks-faq-icon svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none}
-.ks-faq-item.open .ks-faq-icon svg{stroke:#fff}
-.ks-faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
-.ks-faq-item.open .ks-faq-a{max-height:400px}
+.ks-faq-item[open] .ks-faq-icon svg{stroke:#fff}
 .ks-faq-a p{padding-bottom:22px;color:var(--ks-ink-soft);line-height:1.8;max-width:64ch;font-size:.93rem}
 
 /* ── CTA ── */
@@ -209,7 +194,10 @@
 
 <div class="ks-page">
 {%- liquid
-  assign steamer_product = collections['hair-steamer'].products | first
+  assign steamer_product = all_products['hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1']
+  assign ritual_kit = all_products['2-in-1-hair-and-facial-steamer-care-ritual-kit']
+  assign facial_steamer = all_products['facial-steamer-with-extendable-arm-ozone-table-top-mini-spa-face-steamer-design-for-personal-care-use-at-home-or-salon-white']
+  assign wash_day_guide = articles['news/how-to-use-a-hair-steamer-on-wash-day']
   assign banner_img = section.settings.banner_image
   if banner_img == blank and collection.image
     assign banner_img = collection.image
@@ -241,57 +229,39 @@
       {%- if steamer_product -%}
         <a href="{{ steamer_product.url }}" class="ks-btn ks-btn-fill"><span>Shop Now · {{ steamer_product.price | money }}</span></a>
       {%- endif -%}
-      <a href="#ks-results" class="ks-btn ks-btn-line">See the Results</a>
+      <a href="#ks-compare" class="ks-btn ks-btn-line">Compare Steamers</a>
     </div>
   </div>
   <div class="ks-scroll-hint">Scroll</div>
 </header>
 
-<!-- ══ WHY STEAM ══ -->
-<section class="ks-section" style="{% if section.settings.color_why_steam != blank %}background-color:{{ section.settings.color_why_steam }};{% endif %}">
-  <div class="ks-narrow">
-    <div class="ks-center-head" style="text-align:left;margin-bottom:32px">
-      <span class="ks-kicker">Why Steam</span>
-      <h2>The science behind<br>the <em>ritual.</em></h2>
-      <p>Steam works because of one simple principle: warm moisture helps soften and lift the hair cuticle, making it easier for products to absorb. For hair types that struggle with low porosity — where the cuticle naturally lies flat and resists water and product — this can be a meaningful upgrade over standard deep conditioning.</p>
-    </div>
-    <ul class="ks-benefits">
-      <li><div class="ks-bmark">i</div><div class="ks-btext"><strong>Deeper product absorption</strong><span>Conditioners, masks, and oils penetrate more evenly — steam opens the door so your products can actually get in.</span></div></li>
-      <li><div class="ks-bmark">ii</div><div class="ks-btext"><strong>Moisture retention</strong><span>Steam adds hydration without the heat damage of traditional dryers. Warmth without the trade-off.</span></div></li>
-      <li><div class="ks-bmark">iii</div><div class="ks-btext"><strong>Scalp comfort</strong><span>Warm humidity can feel deeply soothing during wash days, especially for sensitive or dry scalps.</span></div></li>
-      <li><div class="ks-bmark">iv</div><div class="ks-btext"><strong>Routine efficiency</strong><span>Many users find a 20–30 minute steam session replaces multiple repeat conditioning sessions throughout the week.</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<div class="ks-divider"></div>
-
-<!-- ══ 3 TYPES ══ -->
-<section class="ks-section ks-pillars-bg" style="{% if section.settings.color_types != blank %}background-color:{{ section.settings.color_types }};{% endif %}">
+<section class="ks-section ks-pillars-bg" id="ks-compare" aria-labelledby="ks-compare-heading" style="{% assign comparison_color = section.settings.color_types | default: section.settings.color_why_steam %}{% if comparison_color != blank %}background-color:{{ comparison_color }};{% endif %}">
   <div class="ks-center-head">
-    <span class="ks-kicker">Find the Right Fit</span>
-    <h2>Three types,<br>one <em>ritual.</em></h2>
+    <h2 id="ks-compare-heading">Which KingSteam steamer should I choose?</h2>
+    <p>Choose the 2-in-1 steamer for hooded hair steaming and separate facial sessions. The Care Ritual Kit adds hair and self-care accessories. The Facial Steamer is for facial steaming only.</p>
   </div>
-  <div class="ks-pillar-grid">
-    <div class="ks-pillar">
-      <div class="ks-pmark">Hooded Hair Steamer</div>
-      <h3>Full coverage, hands-free.</h3>
-      <p>A full-coverage dome that sits over your entire head, releasing steam evenly from all directions. Best for full deep conditioning sessions where you want salon-style treatment.</p>
-      <p>Most popular for natural hair and 4C hair routines.</p>
-      <span class="ks-best">Best for → full wash-day sessions · 20–30 min · hands-free</span>
-    </div>
-    <div class="ks-pillar">
-      <div class="ks-pmark">Handheld Hair Steamer</div>
-      <h3>Portable, precise.</h3>
-      <p>A wand-style steamer you point and move section by section. Lighter, more portable, and easier to store. Preferred for shorter routines, travel, or refreshing dry hair between wash days.</p>
-      <span class="ks-best">Best for → travel · refresh routines · smaller spaces</span>
-    </div>
-    <div class="ks-pillar">
-      <div class="ks-pmark">2-in-1 Hair &amp; Face Steamer</div>
-      <h3>One device, two routines.</h3>
-      <p>Switch between hair steaming and facial steaming with attachments designed for each. A practical choice for a single tool that supports both your hair care and skincare routine.</p>
-      <span class="ks-best">Best for → multi-use households · value-conscious buyers</span>
-    </div>
+  <div class="ks-pillar-grid ks-steamer-options">
+    {% if steamer_product != blank %}
+      <div class="ks-pillar">
+        <div class="ks-pmark">Hair and facial steaming</div>
+        <h3><a href="{{ steamer_product.url }}">{{ steamer_product.title | escape }}</a></h3>
+        <p>Use the hands-free hood for wash-day conditioning. Fit the extendable facial nozzle to the same tabletop base for a separate session.</p>
+      </div>
+    {% endif %}
+    {% if ritual_kit != blank %}
+      <div class="ks-pillar">
+        <div class="ks-pmark">Steamer and accessories</div>
+        <h3><a href="{{ ritual_kit.url }}">{{ ritual_kit.title | escape }}</a></h3>
+        <p>The same 2-in-1 steamer and attachments, plus a bonnet, sleep mask, brush, clips, ties, facial massager and makeup pouch.</p>
+      </div>
+    {% endif %}
+    {% if facial_steamer != blank %}
+      <div class="ks-pillar">
+        <div class="ks-pmark">Facial steaming only</div>
+        <h3><a href="{{ facial_steamer.url }}">{{ facial_steamer.title | escape }}</a></h3>
+        <p>A dedicated tabletop face steamer with an extendable arm. Choose it if you only plan to steam your face.</p>
+      </div>
+    {% endif %}
   </div>
 </section>
 
@@ -300,9 +270,8 @@
 <!-- ══ BEFORE / AFTER SLIDER ══ -->
 <section class="ks-section" id="ks-results" style="{% if section.settings.color_ba != blank %}background-color:{{ section.settings.color_ba }};{% endif %}">
   <div class="ks-center-head">
-    <span class="ks-kicker">Visible Results</span>
-    <h2>See the <em>difference</em> steam makes.</h2>
-    <p>Drag the slider to reveal the change. Select your hair type below.</p>
+    <h2>Wash-day looks</h2>
+    <p>Explore illustrative before-and-after looks for different hair textures. Use the tabs and drag the slider to compare the images.</p>
   </div>
   <div class="ks-ba-tabs" id="ksBaTabs">
     <button class="ks-ba-tab active" data-type="dry"
@@ -329,7 +298,7 @@
   <div class="ks-ba-stage">
     <div class="ks-ba-slider" id="ksBaSlider">
       <span class="ks-ba-pill l">Before</span>
-      <span class="ks-ba-pill r">After 15 min</span>
+      <span class="ks-ba-pill r">After</span>
       {%- if section.settings.ba_dry_before -%}
         <img src="{{ section.settings.ba_dry_before | image_url: width: 900 }}" alt="{% capture comparison_alt %}{% render 'kingsteam-image-alt', image: section.settings.ba_dry_before, generic_title: 'before', fallback: 'Before appearance' %}{% endcapture %}{{ comparison_alt | escape }}" id="ksBaBeforeImg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
         <div class="ks-ba-ph before" id="ksBaBefore" style="display:none">Before — Dry &amp; Brittle</div>
@@ -350,13 +319,8 @@
     </div>
     <div class="ks-ba-copy">
       <span class="ks-kicker" id="ksBaKicker">Dry &amp; Damaged</span>
-      <h3 id="ksBaTitle">From brittle to <em>soft &amp; supple.</em></h3>
-      <p id="ksBaDesc">Ozone ion steam opens the cuticle and drives moisture deep into each strand, restoring elasticity and shine to dry, over-processed hair.</p>
-      <div class="ks-ba-metrics" id="ksBaMetrics">
-        <div><b>+62%</b><span>Moisture retained</span></div>
-        <div><b>+48%</b><span>Shine increase</span></div>
-        <div><b>15 min</b><span>Per treatment</span></div>
-      </div>
+      <h3 id="ksBaTitle">Dry hair styling comparison</h3>
+      <p id="ksBaDesc">Compare the appearance of dry hair before and after styling.</p>
     </div>
   </div>
 </section>
@@ -368,24 +332,24 @@
   <div class="ks-center-head">
     <span class="ks-kicker">Hair Type Guide</span>
     <h2>Steam for <em>every</em> texture.</h2>
-    <p>Different curl patterns and porosity levels respond differently to steam. Here's what works best for your hair type.</p>
+    <p>Start with the directions on your conditioner and the instructions for your steamer model.</p>
   </div>
   <div class="ks-ritual">
     <div class="ks-row">
       <div class="ks-num">3C–4C</div>
-      <div><h3>Natural Hair</h3><p>A hooded steamer paired with a 20-minute deep conditioning session is the routine most cited by natural hair communities. Look for a model with adjustable steam levels and a chair-friendly height.</p><span class="ks-tag">Hooded steamer recommended</span></div>
+      <div><h3>Natural Hair</h3><p>A tabletop hood lets you sit hands-free during a conditioning routine that calls for warm, moist air.</p></div>
     </div>
     <div class="ks-row">
       <div class="ks-num">Low<br>Por.</div>
-      <div><h3>Low Porosity Hair</h3><p>Low porosity hair benefits the most dramatically from steam, because warm vapor helps lift the cuticle that otherwise blocks product penetration. A 15–25 minute steam after applying conditioner can change how moisturized your hair feels for the entire wash week.</p><span class="ks-tag">15–25 min after conditioner</span></div>
+      <div><h3>Low Porosity Hair</h3><p>Check whether your conditioner recommends heat. Follow the product label and your steamer manual for how to use it.</p></div>
     </div>
     <div class="ks-row">
       <div class="ks-num">2C–3B</div>
-      <div><h3>Curly Hair</h3><p>Steam can boost curl definition and reduce frizz by encouraging even product distribution. Lighter, finer curl types often prefer handheld steamers since hooded models can deliver more steam than needed.</p><span class="ks-tag">Handheld often preferred</span></div>
+      <div><h3>Curly Hair</h3><p>Use the hood for the conditioning step and finish the routine as directed by your conditioner label.</p></div>
     </div>
     <div class="ks-row">
       <div class="ks-num">4C</div>
-      <div><h3>Afro-Textured Hair</h3><p>Higher density and tighter coil patterns benefit from longer, more even steam exposure — making hooded steamers the standard recommendation for 4C hair.</p><span class="ks-tag">Hooded steamer · longer sessions</span></div>
+      <div><h3>Afro-Textured Hair</h3><p>Follow the hood setup and seating instructions for your model. Use the suggested session length in the steamer manual.</p></div>
     </div>
   </div>
 </section>
@@ -396,32 +360,45 @@
 <section class="ks-section" style="{% if section.settings.color_howto != blank %}background-color:{{ section.settings.color_howto }};{% endif %}">
   <div class="ks-center-head">
     <span class="ks-kicker">How to Use</span>
-    <h2>The basics,<br><em>simply put.</em></h2>
+    <h2>How to use a hair steamer on wash day</h2>
+    <p>Cleanse, apply conditioner as directed, then use the hair hood. Follow your model manual for setup, water type, seating distance and timing.</p>
+    {% if wash_day_guide != blank %}
+      <p><a class="ks-wash-day-link" href="{{ wash_day_guide.url }}">Read the step-by-step wash-day guide</a></p>
+    {% endif %}
   </div>
   <div class="ks-steps">
-    <div class="ks-step"><div class="ks-snum">01</div><div><h3>Timing</h3><p>15–25 minutes is the sweet spot for most hair types. Longer doesn't mean better — water-logged hair can become more fragile and prone to breakage.</p></div></div>
-    <div class="ks-step"><div class="ks-snum">02</div><div><h3>Distance (handheld models)</h3><p>Keep the wand 6–8 inches from your hair. Too close turns steam into water droplets and can flatten curl pattern rather than enhance it.</p></div></div>
-    <div class="ks-step"><div class="ks-snum">03</div><div><h3>Product layering</h3><p>Apply your deep conditioner before steaming, not after. Steam's job is to help the product absorb — it works best with something to push in.</p></div></div>
+    <div class="ks-step"><div class="ks-snum">01</div><div><h3>Prepare your hair</h3><p>Wash your hair and apply conditioner according to the label.</p></div></div>
+    <div class="ks-step"><div class="ks-snum">02</div><div><h3>Set up the hood</h3><p>Place the base on a level tabletop. Fit the hood while the unit is switched off and cool.</p></div></div>
+    <div class="ks-step"><div class="ks-snum">03</div><div><h3>Steam and finish</h3><p>Follow the session time in the manual and the conditioner directions. Switch the unit off and let it cool before handling the attachments or reservoir.</p></div></div>
   </div>
 </section>
 
 <div class="ks-divider"></div>
 
-<!-- ══ FAQ ══ -->
-<section class="ks-section ks-pillars-bg" style="{% if section.settings.color_faq != blank %}background-color:{{ section.settings.color_faq }};{% endif %}">
+{%- capture faq_source -%}
+What does a hair steamer do?||A hair steamer applies warm, moist air during a hair-care routine. The KingSteam tabletop hood lets you sit hands-free during the conditioning step.;;
+Should I steam before or after washing my hair?||For the KingSteam wash-day routine, wash first, apply conditioner as directed, then use the hair hood. Finish the routine according to your conditioner label.;;
+How long should I use the hair hood?||Follow the session time in the manual for your specific model and the directions on your conditioner. Stop if the steam feels too hot or uncomfortable.;;
+What kind of water should I use in the steamer?||Use the water type and fill level specified in the manual for your model.;;
+Can I steam my hair and face with the same device?||The KingSteam 2-in-1 steamer uses one tabletop base with two attachments. Fit the hood for hair and the nozzle for a separate facial session. Switch attachments only when the unit is off and cool.;;
+What does the Care Ritual Kit add?||It includes the same 2-in-1 steamer, hood and nozzle, plus a bonnet, sleep mask, brush, clips, ties, facial massager and makeup pouch.
+{%- endcapture -%}
+{%- assign faq_entries = faq_source | split: ';;' -%}
+<section class="ks-section ks-pillars-bg" aria-labelledby="ks-steamer-faq" style="{% if section.settings.color_faq != blank %}background-color:{{ section.settings.color_faq }};{% endif %}">
   <div class="ks-center-head">
-    <span class="ks-kicker">Questions</span>
-    <h2>We've heard <em>these before.</em></h2>
+    <h2 id="ks-steamer-faq">Hair steamer FAQs</h2>
   </div>
   <div class="ks-faq">
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>What does a hair steamer do?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>A hair steamer applies warm moisture to your hair to help open the cuticle, allowing conditioners and treatments to absorb more deeply. It supports moisture retention and product penetration, especially for low porosity, curly, and natural hair types.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Is a hair steamer worth it?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>For people with low porosity, curly, coily, or natural hair who struggle with dryness or product buildup, a hair steamer is one of the most-cited upgrades to a wash-day routine. For straight or already easily-moisturized hair, the benefit is smaller.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>How often should I steam my hair?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>Most users steam once a week, paired with their wash day. Some natural hair routines include a mid-week refresh steam for hydration. Daily steaming is not recommended — too much moisture exposure can over-soften strands.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Should I steam before or after washing?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>Both work, and serve different purposes. Pre-shampoo steaming (with oil) helps protect strands during cleansing. Post-wash steaming (with deep conditioner) is more common and supports deeper conditioning.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Hooded vs. handheld — which should I buy?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>A hooded hair steamer is better for long, hands-free deep conditioning sessions and full-coverage steam. A handheld is better for portability, travel, refresh routines, and smaller spaces.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Can I use a hair steamer on dry hair?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>Yes — many wavy and curly hair users steam dry hair to refresh their style mid-week without re-washing. The steam reactivates products already in your hair and revives curl pattern.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Is steaming safe for color-treated hair?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>Generally yes. Many colorists recommend it because steam supports moisture retention without exposing color to high dry heat. Keep sessions to 15–20 minutes and wait 48–72 hours after a fresh color appointment.</p></div></div>
-    <div class="ks-faq-item"><button class="ks-faq-q"><span>Hair steamer vs. heat cap — what's the difference?</span><span class="ks-faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span></button><div class="ks-faq-a"><p>A heat cap warms your hair using dry heat. A hair steamer adds both heat and moisture. For low porosity and very dry hair, steamers are typically the more effective choice.</p></div></div>
+    {% for entry in faq_entries %}
+      {% assign faq_parts = entry | split: '||' %}
+      <details class="ks-faq-item">
+        <summary class="ks-faq-q">
+          <span>{{ faq_parts[0] | strip | escape }}</span>
+          <span class="ks-faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12"><line x1="6" y1="0" x2="6" y2="12"/><line x1="0" y1="6" x2="12" y2="6"/></svg></span>
+        </summary>
+        <div class="ks-faq-a"><p>{{ faq_parts[1] | strip | escape }}</p></div>
+      </details>
+    {% endfor %}
   </div>
 </section>
 
@@ -450,7 +427,20 @@
 </div><!-- .ks-page -->
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a hair steamer do?","acceptedAnswer":{"@type":"Answer","text":"A hair steamer applies warm moisture to your hair to help open the cuticle, allowing conditioners and treatments to absorb more deeply."}},{"@type":"Question","name":"Is a hair steamer worth it?","acceptedAnswer":{"@type":"Answer","text":"For people with low porosity, curly, coily, or natural hair who struggle with dryness or product buildup, a hair steamer is one of the most-cited upgrades to a wash-day routine."}},{"@type":"Question","name":"How often should I steam my hair?","acceptedAnswer":{"@type":"Answer","text":"Most users steam once a week. Daily steaming is not recommended."}},{"@type":"Question","name":"Should I steam before or after washing?","acceptedAnswer":{"@type":"Answer","text":"Both work. Pre-shampoo steaming protects strands. Post-wash steaming with deep conditioner supports deeper conditioning."}},{"@type":"Question","name":"Hooded vs. handheld — which should I buy?","acceptedAnswer":{"@type":"Answer","text":"Hooded is better for hands-free deep conditioning. Handheld is better for portability and travel."}},{"@type":"Question","name":"Can I use a hair steamer on dry hair?","acceptedAnswer":{"@type":"Answer","text":"Yes. Many users steam dry hair to refresh curls mid-week without re-washing."}},{"@type":"Question","name":"Is steaming safe for color-treated hair?","acceptedAnswer":{"@type":"Answer","text":"Generally yes. Keep sessions to 15-20 minutes and wait 48-72 hours after coloring."}},{"@type":"Question","name":"Hair steamer vs. heat cap?","acceptedAnswer":{"@type":"Answer","text":"A heat cap uses dry heat. A hair steamer adds both heat and moisture, making it more effective for low porosity hair."}}]}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for entry in faq_entries %}
+      {% assign faq_parts = entry | split: '||' %}
+      {
+        "@type": "Question",
+        "name": {{ faq_parts[0] | strip | json }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ faq_parts[1] | strip | json }} }
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
 </script>
 
 <script>
@@ -461,7 +451,7 @@
   var mcx=innerWidth/2,mcy=innerHeight/2,px=mcx,py=mcy;
   document.addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;});
   (function follow(){mcx+=(px-mcx)*.18;mcy+=(py-mcy)*.18;mc.style.transform='translate('+mcx+'px,'+mcy+'px)';requestAnimationFrame(follow);})();
-  document.querySelectorAll('a,button,.ks-pillar,.ks-benefits li,.ks-ba-slider').forEach(function(el){
+  document.querySelectorAll('a,button,.ks-pillar,.ks-ba-slider').forEach(function(el){
     el.addEventListener('pointerenter',function(){mc.classList.add('big');});
     el.addEventListener('pointerleave',function(){mc.classList.remove('big');});
   });
@@ -569,18 +559,8 @@
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ks-in');io.unobserve(e.target);}});
   },{threshold:.15});
-  document.querySelectorAll('.ks-benefits li,.ks-pillar,.ks-row,.ks-step,.ks-faq-item').forEach(function(el,i){
+  document.querySelectorAll('.ks-row,.ks-step').forEach(function(el,i){
     el.style.transitionDelay=(i%4*.08)+'s';io.observe(el);
-  });
-
-  /* FAQ */
-  document.querySelectorAll('.ks-faq-q').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var item=btn.closest('.ks-faq-item');
-      var isOpen=item.classList.contains('open');
-      document.querySelectorAll('.ks-faq-item.open').forEach(function(o){o.classList.remove('open');});
-      if(!isOpen)item.classList.add('open');
-    });
   });
 
   /* BEFORE/AFTER SLIDER */
@@ -608,10 +588,10 @@
 
   /* B/A TAB DATA */
   var baData={
-    dry:{k:'Dry &amp; Damaged',t:'From brittle to <em>soft &amp; supple.</em>',d:'Ozone ion steam opens the cuticle and drives moisture deep into each strand, restoring elasticity and shine to dry, over-processed hair.',m:[['+62%','Moisture retained'],['+48%','Shine increase'],['15 min','Per treatment']],b:'Before — Dry &amp; Brittle',a:'After — Soft &amp; Hydrated'},
-    curly:{k:'Curly &amp; Coily',t:'From dull to <em>defined &amp; bouncy.</em>',d:'Deep steam hydration helps tight curls and coils spring back into shape — softer, springier, and far easier to detangle.',m:[['+70%','Curl definition'],['-55%','Breakage'],['15 min','Per treatment']],b:'Before — Limp curls',a:'After — Defined &amp; Bouncy'},
-    frizz:{k:'Frizz-Prone',t:'From frizzy to <em>smooth &amp; sleek.</em>',d:'By sealing moisture into the cuticle, steam calms surface frizz and flyaways, leaving hair smooth without heavy products.',m:[['-64%','Frizz reduced'],['+40%','Smoothness'],['15 min','Per treatment']],b:'Before — Frizzy',a:'After — Smooth'},
-    fine:{k:'Fine &amp; Flat',t:'From flat to <em>full &amp; alive.</em>',d:'Gentle ionized steam adds weightless moisture and lift to fine hair, boosting body and movement without weighing it down.',m:[['+45%','Volume'],['+38%','Softness'],['15 min','Per treatment']],b:'Before — Flat',a:'After — Full &amp; Lifted'}
+    dry:{k:'Dry &amp; Damaged',t:'Dry hair styling comparison',d:'Compare the appearance of dry hair before and after styling.',b:'Before — Dry &amp; Brittle',a:'After — Soft &amp; Hydrated'},
+    curly:{k:'Curly &amp; Coily',t:'Curly and coily hair styling comparison',d:'Compare two looks for curly and coily hair.',b:'Before — Limp curls',a:'After — Defined &amp; Bouncy'},
+    frizz:{k:'Frizz-Prone',t:'Frizz-prone hair styling comparison',d:'Compare the appearance of frizz-prone hair before and after styling.',b:'Before — Frizzy',a:'After — Smooth'},
+    fine:{k:'Fine &amp; Flat',t:'Fine hair styling comparison',d:'Compare two looks for fine hair.',b:'Before — Flat',a:'After — Full &amp; Lifted'}
   };
   var tabsEl=document.getElementById('ksBaTabs');
   var ksBaBeforeImg=document.getElementById('ksBaBeforeImg');
@@ -627,9 +607,7 @@
       document.getElementById('ksBaKicker').innerHTML=d.k;
       document.getElementById('ksBaTitle').innerHTML=d.t;
       document.getElementById('ksBaDesc').textContent=d.d;
-      document.getElementById('ksBaMetrics').innerHTML=d.m.map(function(x,i){
-        return '<div style="animation-delay:'+i*.08+'s"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';
-      }).join('');
+
       /* swap images */
       var bUrl=btn.dataset.before;var aUrl=btn.dataset.after;
       if(ksBaBeforeImg&&bUrl){ksBaBeforeImg.src=bUrl;ksBaBeforeImg.alt=btn.dataset.beforeAlt;ksBaBeforeImg.style.display='';if(ksBaBeforePh)ksBaBeforePh.style.display='none';}

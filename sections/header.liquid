@@ -15,8 +15,9 @@
 <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
-    "@type": "Organization",
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": {{ shop.url | append: '#organization' | json }},
     "name": {{ shop.name | json }},
     {% if logo_reference_prefix == 'asset:' and desktop_logo_svg != blank %}
       {% assign logo_url_prefix = desktop_logo_svg | slice: 0, 2 %}
@@ -42,7 +43,7 @@
       {% assign social_links_array = social_links | split: '|' %}
       {% for link in social_links_array %}{{ link | json }}{% unless forloop.last %},{% endunless %}{% endfor %}
     ],
-    "url": {{ shop.url | append: page.url | json }}
+    "url": {{ shop.url | json }}
   }
 </script>
 
@@ -50,15 +51,17 @@
   {% assign potential_action_target = shop.url | append: routes.search_url | append: '?q={search_term_string}' %}
   <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": {{ shop.url | append: '#website' | json }},
+      "publisher": { "@id": {{ shop.url | append: '#organization' | json }} },
       "name": {{ shop.name | json }},
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},
         "query-input": "required name=search_term_string"
       },
-      "url": {{ shop.url | append: page.url | json }}
+      "url": {{ shop.url | json }}
     }
   </script>
 {% endif %}

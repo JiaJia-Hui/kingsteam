@@ -14,6 +14,7 @@
     assign is_steam_guide = true
     assign byline_name = 'KingSteam'
     assign byline_type = 'Organization'
+    assign guide_product = all_products['hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1']
   endif
 
   assign show_sidebar = false
@@ -141,8 +142,9 @@
                   {%- assign first_image = article_content | split: '<img ' | slice: 1 | first | split: '>' | first -%}
                   {%- if first_image contains '2000x2000_01_7bfe9519-ea80-4dbb-82ec-d36d4e83c520.jpg' -%}
                     {%- capture original_image_tag -%}<img {{ first_image }}>{%- endcapture -%}
+                    {%- assign guide_image_url = 'kingsteam-wash-day-pantone-2717c.webp' | asset_url -%}
                     {%- capture blue_image_tag -%}
-                      <img src="{{ 'kingsteam-wash-day-pantone-2717c.webp' | asset_url }}" width="1254" height="1254" alt="A woman with natural curls using the KingSteam hair steamer against a pale blue wall" loading="lazy" decoding="async">
+                      <img src="{{ guide_image_url }}" width="1254" height="1254" alt="A woman with natural curls using the KingSteam hair steamer against a pale blue wall" loading="lazy" decoding="async">
                     {%- endcapture -%}
                     {%- assign article_content = article_content | replace_first: original_image_tag, blue_image_tag -%}
                   {%- endif -%}
@@ -444,10 +446,17 @@
     </div>
   </div>
 </section>
+{%- if guide_image_url != blank -%}
+  {%- assign guide_image_prefix = guide_image_url | slice: 0, 2 -%}
+  {%- if guide_image_prefix == '//' -%}
+    {%- assign guide_image_url = guide_image_url | prepend: 'https:' -%}
+  {%- endif -%}
+{%- endif -%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Article",
+    "@id": {{ canonical_url | append: '#article' | json }},
     "articleBody": {{ article.content | strip_html | json }},
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -457,8 +466,13 @@
     {% if article.excerpt != blank %}
       "description": {{ article.excerpt | strip_html | json }},
     {% endif %}
-    {% if article.image %}
-  {% assign image_size = article.image.width %}
+    {% if guide_product != blank %}
+      "about": { "@id": {{ request.origin | append: guide_product.url | append: '#product' | json }} },
+    {% endif %}
+    {% if guide_image_url != blank %}
+      "image": [{{ guide_image_url | json }}],
+    {% elsif article.image %}
+      {% assign image_size = article.image.width %}
       "image": [
         {{ article | image_url: width: image_size | prepend: "https:" | json }}
       ],
@@ -467,19 +481,14 @@
     "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
     "author": {
       "@type": {{ byline_type | json }},
+      {% if byline_type == 'Organization' %}
+        "@id": {{ shop.url | append: '#organization' | json }},
+      {% endif %}
       "name": {{ byline_name | json }}
     },
     "publisher": {
       "@type": "Organization",
-      {% if page_image %}
-  {% assign image_size = page_image.width %}
-        "logo": {
-          "@type": "ImageObject",
-          "height": {{ page_image.height | json }},
-          "url": {{ page_image | image_url: width: image_size | prepend: "https:" | json }},
-          "width": {{ page_image.width | json }}
-        },
-      {% endif %}
+      "@id": {{ shop.url | append: '#organization' | json }},
       "name": {{ shop.name | json }}
     }
   }
