@@ -333,7 +333,25 @@
   background: var(--ks-concept-gold);
   border-top: 1px solid rgb(9 15 31 / 23%);
 }
-.ks-home-refresh .signup { padding-block: 70px 46px; }
+.ks-home-refresh .signup {
+  --newsletter-blue: #0050b5;
+  --color-foreground: 255, 255, 255;
+  padding-block: 70px 46px;
+  background: var(--newsletter-blue);
+  color: #fff;
+}
+.ks-home-refresh .signup :is(.eyebrow, h2, .intro, .newsletter-agreement a) { color: inherit; }
+.ks-home-refresh .signup .primary {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+.ks-home-refresh .signup .primary:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--newsletter-blue);
+}
+.ks-home-refresh .signup :is(button, input, a):focus-visible { outline-color: #fff; }
 .ks-home-refresh .signup form { display: flex; gap: 8px; margin-top: 19px; }
 .ks-home-refresh .signup input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid #ab9b88; background: var(--white); color: var(--ink); border-radius: 2px; }
 .ks-home-refresh .signup button { white-space: nowrap; }
