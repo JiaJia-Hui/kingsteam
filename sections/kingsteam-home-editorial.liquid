@@ -71,11 +71,13 @@
     </div></div>
 
 <section class="footer" id="newsletter" aria-label="Newsletter and helpful links">
-    <div class="shell">
-      <div class="split signup">
+    <div class="signup">
+      <div class="shell split">
         <div><p class="eyebrow"><span></span> The KingSteam community</p><h2>Good hair days,<br>straight to your inbox.</h2><p class="intro">Get curl tips, wash-day ideas and KingSteam updates.</p>{% render 'kingsteam-home-newsletter' %}</div>
         <img src="{{ 'kingsteam-home-journal.webp' | asset_url }}" alt="Folded towel and wide-tooth comb in a sunlit bathroom" loading="lazy" width="1440" height="960">
       </div>
+    </div>
+    <div class="shell">
       <div class="footer-nav">
         <div>
           <a class="brand" href="{{ routes.root_url }}"><img src="{{ 'kingsteam-header-wordmark.svg' | asset_url }}" alt="KingSteam" width="210" height="36"></a>
