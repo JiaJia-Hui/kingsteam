@@ -16,12 +16,9 @@
       {%- endif -%}
     {%- endfor -%}
   {%- endcapture -%}
-  <section class="ks-catalog" aria-labelledby="shop-category-heading"{% if page.handle == 'hair-care' or page.handle == 'hair-tools' or page.handle == 'home-accessory' %} data-ks-category-tone="{{ page.handle | escape }}"{% endif %}>
+  <section class="ks-catalog" aria-labelledby="shop-category-heading">
     <header class="ks-catalog__header">
       <h1 id="shop-category-heading">{{ page.title | upcase | escape }}</h1>
-      {%- if page.content != blank -%}
-        <div class="ks-catalog__intro rte">{{ page.content }}</div>
-      {%- endif -%}
       <nav class="ks-catalog__categories" aria-label="Product categories"><a href="{{ catalog_url }}">All Products</a></nav>
     </header>
     <div class="ks-catalog__content container">
