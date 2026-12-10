@@ -395,6 +395,51 @@
   }
 
 
+  .ai-slider-cta-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: clamp(10px, 1.5vw, 24px);
+    padding: 0 1.25em;
+    border-radius: 4px;
+    background: #211e1d;
+    color: #fff;
+    font-family: var(--font-stack-body);
+    font-size: clamp(13px, 1.05vw, 18px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  [data-pantone-art="4c"] .ai-slider-cta-{{ ai_gen_id }} {
+    background: #fff;
+    color: #102e63;
+  }
+
+  .ai-slider-slide-{{ ai_gen_id }}:is(:hover, :focus-visible) .ai-slider-cta-{{ ai_gen_id }} {
+    text-decoration: underline;
+    text-underline-offset: .16em;
+  }
+
+  .ai-slider-slide-{{ ai_gen_id }}:focus-visible .ai-slider-cta-{{ ai_gen_id }} {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #211e1d;
+  }
+
+  @media screen and (max-width: 749px) {
+    [data-pantone-slide] .ai-slider-content-{{ ai_gen_id }} {
+      top: 44%;
+    }
+
+    .ai-slider-cta-{{ ai_gen_id }} {
+      min-height: 26px;
+      margin-top: 6px;
+      font-size: clamp(9px, 2.45vw, 13px);
+    }
+  }
+
   .ks-winter-slide-{{ ai_gen_id }} {
     position: relative;
     overflow: hidden;
@@ -507,12 +552,18 @@
           assign slide_asset_alt_key = 'slide_' | append: i | append: '_asset_alt'
           assign slide_heading_key = 'slide_' | append: i | append: '_heading'
           assign slide_subheading_key = 'slide_' | append: i | append: '_subheading'
+          assign slide_cta_key = 'slide_' | append: i | append: '_cta'
           assign slide_link_key = 'slide_' | append: i | append: '_link'
 
           assign slide_image = block.settings[slide_image_key]
           assign slide_heading = block.settings[slide_heading_key]
           assign slide_subheading = block.settings[slide_subheading_key]
           assign slide_link = block.settings[slide_link_key]
+          assign slide_cta = block.settings[slide_cta_key]
+          assign show_slide_cta = false
+          if slide_link != blank and slide_cta != blank
+            assign show_slide_cta = true
+          endif
           assign slide_asset = blank
           if slide_image == blank
             assign slide_asset = block.settings[slide_asset_key]
@@ -571,13 +622,16 @@
                 <div class="ai-slider-overlay-{{ ai_gen_id }}"></div>
               {% endif %}
 
-              {% if slide_heading != blank or slide_subheading != blank %}
+              {% if slide_heading != blank or slide_subheading != blank or show_slide_cta %}
                 <div class="ai-slider-content-{{ ai_gen_id }}">
                   {% if slide_heading != blank %}
                     <h2 class="ai-slider-heading-{{ ai_gen_id }}">{{ slide_heading }}</h2>
                   {% endif %}
                   {% if slide_subheading != blank %}
                     <p class="ai-slider-subheading-{{ ai_gen_id }}">{{ slide_subheading }}</p>
+                  {% endif %}
+                  {% if show_slide_cta %}
+                    <span class="ai-slider-cta-{{ ai_gen_id }}">{{ slide_cta | escape }}</span>
                   {% endif %}
                 </div>
               {% endif %}
@@ -993,6 +1047,11 @@
       "default": "Discover amazing products"
     },
     {
+      "type": "text",
+      "id": "slide_1_cta",
+      "label": "Link label"
+    },
+    {
       "type": "url",
       "id": "slide_1_link",
       "label": "Link"
@@ -1028,6 +1087,11 @@
       "id": "slide_2_subheading",
       "label": "Subheading",
       "default": "Check out our latest collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_cta",
+      "label": "Link label"
     },
     {
       "type": "url",
@@ -1067,6 +1131,11 @@
       "default": "Save up to 50% on selected items"
     },
     {
+      "type": "text",
+      "id": "slide_3_cta",
+      "label": "Link label"
+    },
+    {
       "type": "url",
       "id": "slide_3_link",
       "label": "Link"
@@ -1102,6 +1171,11 @@
       "label": "Subheading"
     },
     {
+      "type": "text",
+      "id": "slide_4_cta",
+      "label": "Link label"
+    },
+    {
       "type": "url",
       "id": "slide_4_link",
       "label": "Link"
@@ -1135,6 +1209,11 @@
       "type": "textarea",
       "id": "slide_5_subheading",
       "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "slide_5_cta",
+      "label": "Link label"
     },
     {
       "type": "url",
