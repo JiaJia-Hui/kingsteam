@@ -417,9 +417,13 @@
     color: #102e63;
   }
 
-  .ai-slider-slide-{{ ai_gen_id }}:is(:hover, :focus-visible) .ai-slider-cta-{{ ai_gen_id }} {
-    text-decoration: underline;
-    text-underline-offset: .16em;
+  .ai-slider-slide-{{ ai_gen_id }}:hover .ai-slider-cta-{{ ai_gen_id }} {
+    background-color: #403732;
+    text-decoration: none;
+  }
+
+  [data-pantone-art="4c"]:hover .ai-slider-cta-{{ ai_gen_id }} {
+    background-color: #edf3fc;
   }
 
   .ai-slider-slide-{{ ai_gen_id }}:focus-visible .ai-slider-cta-{{ ai_gen_id }} {

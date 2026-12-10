@@ -145,6 +145,12 @@
   <body
     id="m-theme"
     class="{{ body_classes }}"
+    {%- if request.page_type == 'page' -%}
+      {%- case page.handle -%}
+        {%- when 'best-sellers', 'hair-tools', 'hair-care', 'home-accessory', 'about-us' -%}
+          {% echo ' data-ks-page-tone="' | append: page.handle | append: '"' %}
+      {%- endcase -%}
+    {%- endif %}
     {% if template.name == 'product' %}
       data-product-id="{{ product.id }}"
     {% endif %}
