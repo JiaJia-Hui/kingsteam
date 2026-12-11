@@ -1,0 +1,48 @@
+<div
+  class="ks-white-spacing"
+  style="--ks-spacing-desktop: {{ section.settings.desktop_height }}px; --ks-spacing-mobile: {{ section.settings.mobile_height }}px;"
+  aria-hidden="true"
+></div>
+
+{% stylesheet %}
+  .ks-white-spacing {
+    height: var(--ks-spacing-mobile);
+    background-color: #fff;
+  }
+
+  @media (min-width: 651px) {
+    .ks-white-spacing {
+      height: var(--ks-spacing-desktop);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "White spacing",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 16,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop height",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile height",
+      "default": 32
+    }
+  ],
+  "presets": [{ "name": "White spacing" }]
+}
+{% endschema %}

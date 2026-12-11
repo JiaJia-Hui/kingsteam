@@ -1,0 +1,261 @@
+{%- liquid
+  assign show_press = false
+  if section.settings.palette == 'story'
+    if page.handle == 'about-us'
+      assign show_press = true
+    endif
+  else
+    assign show_press = true
+  endif
+-%}
+
+{%- if show_press and section.blocks.size > 0 -%}
+  {{ 'ks-press-coverage.css' | asset_url | stylesheet_tag }}
+  <section id="press-media" class="ks-coverage ks-coverage--{{ section.settings.palette }}" aria-labelledby="PressHeading-{{ section.id }}">
+    <ks-press-carousel class="ks-coverage__shell">
+      <header class="ks-coverage__header">
+        <h2 id="PressHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <div class="ks-coverage__controls" hidden>
+          <button type="button" data-press-toggle aria-label="Pause automatic scrolling" aria-controls="PressCards-{{ section.id }}">
+            <span data-press-pause aria-hidden="true">Ⅱ</span>
+            <span data-press-play aria-hidden="true" hidden>▶</span>
+          </button>
+          <button type="button" data-press-prev aria-label="Previous articles" aria-controls="PressCards-{{ section.id }}"><span aria-hidden="true">←</span></button>
+          <button type="button" data-press-next aria-label="Next articles" aria-controls="PressCards-{{ section.id }}"><span aria-hidden="true">→</span></button>
+        </div>
+      </header>
+
+      <ul id="PressCards-{{ section.id }}" class="ks-coverage__track" data-press-track tabindex="0" aria-labelledby="PressHeading-{{ section.id }}">
+        {% for block in section.blocks %}
+          {% if block.settings.article_url != blank and block.settings.title != blank %}
+            <li class="ks-coverage__item" {{ block.shopify_attributes }}>
+              {%- assign logo_ratio = block.settings.logo.aspect_ratio | default: 2 -%}
+              <a
+                class="ks-coverage__card{% if logo_ratio < 1.45 %} ks-coverage__card--square{% endif %}"
+                href="{{ block.settings.article_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="{{ block.settings.publisher | escape }}: {{ block.settings.title | escape }} (opens in a new tab)"
+              >
+                {% if block.settings.logo != blank %}
+                  {{ block.settings.logo | image_url: width: 360 | image_tag: widths: '180, 280, 360', sizes: '160px', loading: 'lazy', alt: block.settings.publisher }}
+                {% elsif block.settings.logo_asset != blank %}
+                  <img src="{{ block.settings.logo_asset | asset_url }}" alt="{{ block.settings.publisher | escape }}" loading="lazy" width="160" height="48">
+                {% else %}
+                  <span>{{ block.settings.publisher | escape }}</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </ks-press-carousel>
+  </section>
+{%- endif -%}
+
+{% javascript %}
+  if (!customElements.get('ks-press-carousel')) {
+    customElements.define('ks-press-carousel', class extends HTMLElement {
+      connectedCallback() {
+        const track = this.querySelector('[data-press-track]');
+        const previous = this.querySelector('[data-press-prev]');
+        const next = this.querySelector('[data-press-next]');
+        const toggle = this.querySelector('[data-press-toggle]');
+        const controls = this.querySelector('.ks-coverage__controls');
+        if (!track || !previous || !next || !toggle || !controls) return;
+        const cards = Array.from(track.children);
+        if (cards.length < 2) return;
+
+        const listeners = new AbortController();
+        const options = { signal: listeners.signal };
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const canHover = window.matchMedia('(hover: hover)');
+        const speed = 32;
+        let autoplay = !reducedMotion.matches && !window.Shopify?.designMode;
+        let inView = false;
+        let activePointer = null;
+        let cycle = 0;
+        let frame = 0;
+        let lastTime;
+        let position;
+        let settleTimer = 0;
+
+        const updateToggle = () => {
+          toggle.setAttribute('aria-label', autoplay ? 'Pause automatic scrolling' : 'Start automatic scrolling');
+          toggle.querySelector('[data-press-pause]').hidden = !autoplay;
+          toggle.querySelector('[data-press-play]').hidden = autoplay;
+        };
+        const copyCards = () => {
+          const fragment = document.createDocumentFragment();
+          for (const card of cards) {
+            const copy = card.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            copy.setAttribute('data-press-copy', '');
+            copy.removeAttribute('data-shopify-editor-block');
+            copy.querySelector('a').tabIndex = -1;
+            fragment.append(copy);
+          }
+          return fragment;
+        };
+        const removeCopies = () => {
+          track.querySelectorAll('[data-press-copy]').forEach(copy => copy.remove());
+        };
+        const middlePosition = (value, length) => length + ((value % length) + length) % length;
+        const stop = () => {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+          lastTime = undefined;
+        };
+        const tick = (time) => {
+          // Keep fractional pixels between frames, even when the scroll element rounds them.
+          if (lastTime === undefined) position = middlePosition(track.scrollLeft, cycle);
+          else position += speed * Math.min(time - lastTime, 50) / 1000;
+          if (position >= 2 * cycle) position -= cycle;
+          track.scrollLeft = position;
+          lastTime = time;
+          frame = window.requestAnimationFrame(tick);
+        };
+        const hasReadingFocus = () => this.querySelector(':focus-visible:not([data-press-toggle])') !== null;
+        const sync = () => {
+          const shouldPlay = this.isConnected && cycle > 0 && autoplay && inView && !document.hidden &&
+            activePointer === null && !settleTimer && !hasReadingFocus() &&
+            !(canHover.matches && this.matches(':hover'));
+          if (!shouldPlay) stop();
+          else if (!frame) frame = window.requestAnimationFrame(tick);
+        };
+        const measure = () => {
+          const first = cards[0].getBoundingClientRect();
+          const last = cards[cards.length - 1].getBoundingClientRect();
+          controls.hidden = last.right - first.left <= track.clientWidth + 1;
+          if (controls.hidden) {
+            cycle = 0;
+            stop();
+            removeCopies();
+            return;
+          }
+          if (!cycle) {
+            track.prepend(copyCards());
+            track.append(copyCards());
+          }
+          const width = cards[0].getBoundingClientRect().left - track.firstElementChild.getBoundingClientRect().left;
+          if (width === cycle) return;
+          const progress = cycle ? middlePosition(track.scrollLeft, cycle) / cycle - 1 : 0;
+          stop();
+          cycle = width;
+          track.scrollLeft = cycle * (1 + progress);
+          sync();
+        };
+        const waitForScroll = () => {
+          window.clearTimeout(settleTimer);
+          settleTimer = window.setTimeout(() => {
+            settleTimer = 0;
+            if (cycle && activePointer === null && !hasReadingFocus()) {
+              const left = track.scrollLeft;
+              if (left < cycle - 1 || left > 2 * cycle + 1) track.scrollLeft = middlePosition(left, cycle);
+            }
+            sync();
+          }, 220);
+          sync();
+        };
+        const navigate = (direction) => {
+          if (!cycle) return;
+          waitForScroll();
+          const left = middlePosition(track.scrollLeft, cycle);
+          if (Math.abs(left - track.scrollLeft) > 1) track.scrollLeft = left;
+          const distance = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+          track.scrollBy({ left: distance * direction, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        };
+        const releasePointer = ({ pointerId }) => {
+          if (activePointer !== pointerId) return;
+          activePointer = null;
+          waitForScroll();
+        };
+
+        toggle.addEventListener('click', () => {
+          autoplay = !autoplay;
+          updateToggle();
+          sync();
+        }, options);
+        previous.addEventListener('click', () => navigate(-1), options);
+        next.addEventListener('click', () => navigate(1), options);
+        track.addEventListener('scroll', () => {
+          if (!frame) waitForScroll();
+        }, { ...options, passive: true });
+        track.addEventListener('wheel', waitForScroll, { ...options, passive: true });
+        track.addEventListener('pointerdown', ({ pointerId }) => {
+          activePointer = pointerId;
+          sync();
+        }, options);
+        window.addEventListener('pointerup', releasePointer, options);
+        window.addEventListener('pointercancel', releasePointer, options);
+        for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+          this.addEventListener(event, () => queueMicrotask(sync), options);
+        }
+        document.addEventListener('visibilitychange', sync, options);
+        reducedMotion.addEventListener('change', () => {
+          if (reducedMotion.matches) autoplay = false;
+          updateToggle();
+          sync();
+        }, options);
+        const sizeObserver = new ResizeObserver(measure);
+        sizeObserver.observe(track);
+        const viewObserver = new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+          sync();
+        }, { threshold: 0.15 });
+        viewObserver.observe(track);
+        updateToggle();
+        measure();
+        this.cleanup = () => {
+          stop();
+          window.clearTimeout(settleTimer);
+          listeners.abort();
+          sizeObserver.disconnect();
+          viewObserver.disconnect();
+          removeCopies();
+        };
+      }
+
+      disconnectedCallback() {
+        this.cleanup?.();
+        this.cleanup = undefined;
+      }
+    });
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Press & media coverage",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "As Seen In" },
+    {
+      "type": "select",
+      "id": "palette",
+      "label": "Section palette",
+      "default": "home",
+      "options": [
+        { "value": "home", "label": "Pale blue" },
+        { "value": "story", "label": "Pale pink" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Media article",
+      "settings": [
+        { "type": "text", "id": "publisher", "label": "Publication" },
+        { "type": "image_picker", "id": "logo", "label": "Publication logo" },
+        { "type": "text", "id": "logo_asset", "label": "Logo filename in theme assets" },
+        { "type": "text", "id": "recognition", "label": "Recognition or product mention" },
+        { "type": "text", "id": "title", "label": "Article title" },
+        { "type": "textarea", "id": "summary", "label": "Article summary" },
+        { "type": "url", "id": "article_url", "label": "Article link" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [{ "name": "Press & media coverage" }]
+}
+{% endschema %}
