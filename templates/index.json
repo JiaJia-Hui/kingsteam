@@ -293,16 +293,130 @@
         "view_all": "/pages/best-sellers"
       }
     },
-    "ks_steamer_feature": {
-      "type": "kingsteam-steamer-feature",
+    "ks_press_media": {
+      "type": "kingsteam-press-coverage",
+      "blocks": {
+        "press_instyle": {
+          "type": "article",
+          "settings": {
+            "publisher": "InStyle",
+            "recognition": "Best Overall Hair Steamer",
+            "title": "The 8 Best Hair Steamers for Deep Conditioning Your Coils and Curls",
+            "summary": "InStyle highlights the roomy hood and the separate facial attachment in its top pick.",
+            "article_url": "https://www.instyle.com/hair/natural/the-best-hair-steamers-for-natural-hair",
+            "logo_asset": "ks-press-instyle.svg"
+          }
+        },
+        "press_glamour": {
+          "type": "article",
+          "settings": {
+            "publisher": "Glamour",
+            "recognition": "Best Hooded",
+            "title": "5 Best Hair Steamers for Natural Hair, According to Hairstylists",
+            "summary": "A tabletop hood gives your arms a break on wash day. Switch attachments to use it as a facial steamer.",
+            "article_url": "https://www.glamour.com/story/best-hair-steamers",
+            "logo": "shopify://shop_images/glamour.svg"
+          }
+        },
+        "press_vogue": {
+          "type": "article",
+          "settings": {
+            "publisher": "Vogue",
+            "recognition": "Featured in the shopping guide",
+            "title": "Why This Hair Steamer Is My Go-To Beauty Tool for Fall",
+            "summary": "Vogue includes KingSteam’s 2-in-1 steamer among the shopping options in its story about at-home steaming.",
+            "article_url": "https://www.vogue.com/article/hair-steamer-hydration-benefits",
+            "logo": "shopify://shop_images/vogue.svg"
+          }
+        },
+        "press_cosmopolitan": {
+          "type": "article",
+          "settings": {
+            "publisher": "Cosmopolitan",
+            "recognition": "Best Tabletop Hair Steamer",
+            "title": "7 Best Hair Steamers for Natural Hair of 2024, According to Hairstylists",
+            "summary": "The guide points to the large dome for hair and the separate nozzle for facial steaming.",
+            "article_url": "https://www.cosmopolitan.com/style-beauty/beauty/g33248454/hair-steamers-for-natural-hair/",
+            "logo": "shopify://shop_images/cosmopolitian.svg"
+          }
+        },
+        "press_curlynikki": {
+          "type": "article",
+          "settings": {
+            "publisher": "CurlyNikki",
+            "recognition": "Best Tabletop Steamer",
+            "title": "6 Best Hair Steamers for Natural and 4C Hair in 2026",
+            "summary": "CurlyNikki recommends the hood for hands-free deep conditioning and notes its compact tabletop design.",
+            "article_url": "https://www.curlynikki.com/best-hair-steamers-for-natural-hair-2.html",
+            "logo_asset": "ks-press-curlynikki.png"
+          }
+        },
+        "press_bestreviews": {
+          "type": "article",
+          "settings": {
+            "publisher": "BestReviews",
+            "recognition": "Best of the Best",
+            "title": "Best Hair Steamers",
+            "summary": "The guide puts KingSteam’s 2-in-1 at the top of its comparison and calls out its hair and facial attachments.",
+            "article_url": "https://bestreviews.com/beauty-and-personal-care/hair-rollers/best-hair-steamers",
+            "logo_asset": "ks-press-bestreviews.svg"
+          }
+        },
+        "press_holistic_enchilada": {
+          "type": "article",
+          "settings": {
+            "publisher": "Holistic Enchilada",
+            "recognition": "Tabletop steamer pick",
+            "title": "Hair Steamers for Curly Hair: The Ultimate Guide",
+            "summary": "The guide features KingSteam’s tabletop steamer with a hard hood for hair and a separate wand for facials.",
+            "article_url": "https://holisticenchilada.com/hair-steamer/",
+            "logo_asset": "ks-press-holistic-enchilada.png"
+          }
+        },
+        "press_you_probably_need_a_haircut": {
+          "type": "article",
+          "settings": {
+            "publisher": "You Probably Need a Haircut",
+            "recognition": "Best Overall",
+            "title": "The 7 Best Hair Steamers for Volume in 2026",
+            "summary": "The guide highlights the tabletop 2-in-1 for its ability to steam both hair and face.",
+            "article_url": "https://youprobablyneedahaircut.com/best-hair-steamers/",
+            "logo_asset": "ks-press-you-probably-need-a-haircut.png"
+          }
+        },
+        "press_onlycaptions": {
+          "type": "article",
+          "settings": {
+            "publisher": "OnlyCaptions",
+            "recognition": "2-in-1 steamer pick",
+            "title": "12 Best Hair Steamers (December 2026) Deep Conditioning Reviews",
+            "summary": "The roundup features KingSteam’s compact tabletop design for hair conditioning and facial steaming.",
+            "article_url": "https://onlycaptions.com/best-hair-steamers/",
+            "logo_asset": "ks-press-onlycaptions.png"
+          }
+        }
+      },
+      "block_order": [
+        "press_instyle",
+        "press_glamour",
+        "press_vogue",
+        "press_cosmopolitan",
+        "press_curlynikki",
+        "press_bestreviews",
+        "press_holistic_enchilada",
+        "press_you_probably_need_a_haircut",
+        "press_onlycaptions"
+      ],
       "settings": {
-        "eyebrow": "Featured in Glamour",
-        "heading": "2-in-1 Hair & Facial Steamer",
-        "body": "<p>The tabletop hood delivers hands-free steam while you deep-condition your hair on wash day.</p><p>Switch to the facial nozzle for a separate facial steaming routine. Both attachments use the same base, and the steamer shuts off automatically.</p>",
-        "button_label": "View the steamer",
-        "product_url": "/products/hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1",
-        "source_label": "Read the Glamour feature",
-        "source_url": "https://www.glamour.com/story/best-hair-steamers?utm_source=chatgpt.com"
+        "heading": "As Seen In",
+        "palette": "home"
+      }
+    },
+    "ks_media_to_accessories_spacing": {
+      "type": "kingsteam-white-spacing",
+      "settings": {
+        "desktop_height": 56,
+        "mobile_height": 32
       }
     },
     "ks_home_accessories": {
@@ -503,7 +617,8 @@
     "17652464915a4d6add",
     "collection_image_showcase_pgLThU",
     "17649135672c0c9e9b",
-    "ks_steamer_feature",
+    "ks_press_media",
+    "ks_media_to_accessories_spacing",
     "ks_home_accessories",
     "ks_home_editorial",
     "scrolling_promotion_ezffbN",

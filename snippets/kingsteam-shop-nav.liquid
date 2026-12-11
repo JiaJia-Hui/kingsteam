@@ -78,6 +78,7 @@
               {% if request.page_type == 'index' %}
                 <li><a href="#routine"><span>Routines</span>{% unless mobile %}<small>Explore the KingSteam wash-day routine.</small>{% endunless %}</a></li>
               {% endif %}
+              <li><a href="{{ pages['about-us'].url }}#press-media"><span>Press &amp; Media Coverage</span></a></li>
               <li><a href="{{ curl_quiz_url }}"><span>{{ curl_quiz_label | escape }}</span>{% unless mobile %}<small>{% if request.page_type == 'index' %}Explore curl patterns and routines.{% else %}Find your curl type.{% endif %}</small>{% endunless %}</a></li>
               <li><a href="{{ blog_url }}"><span>{{ blog_label | escape }}</span>{% unless mobile %}<small>Browse the KingSteam blog.</small>{% endunless %}</a></li>
               <li><a href="{{ experience_url }}"><span>{{ experience_label | escape }}</span>{% unless mobile %}<small>{% if request.page_type == 'index' %}Find curl inspiration.{% else %}Hear from KingSteam customers.{% endif %}</small>{% endunless %}</a></li>
