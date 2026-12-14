@@ -30,6 +30,9 @@
   {% endif %}
 >
   <head>
+    {% if request.page_type == 'index' %}
+      <meta name="facebook-domain-verification" content="7dhjwoob3zed6roarkxuma7lt3h143" />
+    {% endif %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=GT-TBWH4CVG"></script>
     <script>
