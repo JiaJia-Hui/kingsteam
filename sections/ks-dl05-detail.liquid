@@ -1,39 +1,147 @@
-<section class="container ks-dl05-detail" aria-labelledby="dl05-detail-heading">
-  <h2 id="dl05-detail-heading">Meet the KingSteam DL-05</h2>
-  <div class="ks-dl05-detail__cards">
-    <article class="ks-dl05-detail__card">
-      <img src="{{ 'kingsteam-dl05-detail-27.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 dispenser on a bathroom vanity beside a woman using a face towel">
-      <h3>Daily skincare</h3>
-      <p>Reach for a fresh face towel before skincare, after shaving or when setting up a guest bathroom.</p>
-    </article>
-    <article class="ks-dl05-detail__card">
-      <img src="{{ 'kingsteam-dl05-detail-8.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 towel dispenser showing warm and cool mode">
-      <h3>Three heat settings and cool mode</h3>
-      <p>Choose one of three heat settings. For a cool compress, use chilled purified water.</p>
-    </article>
-    <article class="ks-dl05-detail__card">
-      <img src="{{ 'kingsteam-dl05-detail-9.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="Close-up of the DL-05 retracting towel tray">
-      <h3>One towel at a time</h3>
-      <p>Touch the towel button to dispense a moist towel. The tray retracts after use, and voice prompts guide operation.</p>
-    </article>
-    <article class="ks-dl05-detail__card">
-      <img src="{{ 'kingsteam-dl05-detail-10.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 machine, packaging and two towel cartridges">
-      <h3>50 compressed towels included</h3>
-      <p>The box includes a 30-count standard towel cartridge and a 20-count thicker towel cartridge.</p>
-    </article>
+{{ 'ks-pdp-detail.css' | asset_url | stylesheet_tag }}
+{{ 'ks-flagship-steamer.css' | asset_url | stylesheet_tag }}
+
+{%- assign main_id = section.id | split: '__' | first | append: '__main' | prepend: 'shopify-section-' -%}
+<section id="dl05-details-{{ section.id }}" class="ks-pdp ks-flagship ks-dl05-story" data-ks-pdp="dl05" aria-label="KingSteam DL-05 product details">
+  <nav class="ks-pdp-shell ks-pdp-nav" aria-label="DL-05 product details navigation">
+    <a href="#dl05-routine-{{ section.id }}">Everyday use</a>
+    <a href="#dl05-features-{{ section.id }}">Features</a>
+    <a href="#dl05-specs-{{ section.id }}">Design &amp; specs</a>
+    <a href="#dl05-use-{{ section.id }}">How to use</a>
+    <a href="#dl05-faq-{{ section.id }}">FAQs</a>
+  </nav>
+
+  <div class="ks-flagship-hero">
+    <div class="ks-flagship-hero-copy">
+      <p class="ks-flagship-label">KingSteam Hot Towel Dispenser DL-05</p>
+      <h2>A fresh towel,<br>on demand.</h2>
+      <p class="ks-flagship-intro">Add a warm towel to your skincare routine or reach for a cool one after a workout. The countertop DL-05 moistens and dispenses a single-use face towel at the touch of a button.</p>
+      <div class="ks-flagship-actions">
+        <a class="ks-pdp-button" href="#{{ main_id }}">Back to purchase <span aria-hidden="true">↑</span></a>
+        <a class="ks-flagship-link" href="#dl05-features-{{ section.id }}">Explore the features <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="ks-flagship-hero-media">
+      <img src="{{ 'kingsteam-dl05-story-goldfinch.webp' | asset_url }}" alt="A woman holds a face towel to her cheek beside the white DL-05 dispenser in a Goldfinch yellow bathroom" width="1254" height="1254" loading="lazy">
+    </div>
+  </div>
+
+  <dl class="ks-pdp-shell ks-pdp-facts" aria-label="Key DL-05 specifications">
+    <div><dt>3 heat settings</dt><dd>Plus cool compress mode</dd></div>
+    <div><dt>560 mL</dt><dd>Water tank capacity</dd></div>
+    <div><dt>50 towels</dt><dd>Included in two cartridges</dd></div>
+  </dl>
+
+  <section id="dl05-routine-{{ section.id }}" class="ks-pdp-shell ks-flagship-wash" aria-labelledby="dl05-routine-title-{{ section.id }}">
+    <div>
+      <h2 id="dl05-routine-title-{{ section.id }}">A countertop towel station.</h2>
+      <p class="ks-flagship-intro">Keep compressed towels close to where you use them. The dispenser moistens each towel as it comes out, so you can take just one at a time.</p>
+    </div>
+    <div class="ks-flagship-wash-notes">
+      <article>
+        <h3>Before skincare or shaving</h3>
+        <p>Dispense a warm towel, unfold it and check the temperature before holding it against your skin.</p>
+      </article>
+      <article>
+        <h3>After a workout or on a warm day</h3>
+        <p>Fill the tank with chilled purified water and use cool mode for a fresh towel for your face or hands.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="dl05-features-{{ section.id }}" class="ks-flagship-modes" aria-labelledby="dl05-features-title-{{ section.id }}">
+    <div class="ks-pdp-shell">
+      <div class="ks-flagship-section-intro">
+        <h2 id="dl05-features-title-{{ section.id }}">Choose the temperature. Tap to dispense.</h2>
+        <p>Use the front controls to select a setting and dispense a towel when you need it.</p>
+      </div>
+      <div class="ks-flagship-mode-grid">
+        <article class="ks-flagship-mode">
+          <img src="{{ 'kingsteam-dl05-story-temperature.webp' | asset_url }}" alt="White DL-05 dispenser showing three heat settings and cool compress mode" width="1200" height="900" loading="lazy">
+          <div class="ks-flagship-mode-copy">
+            <h3>Warm or cool</h3>
+            <p>Choose from three heat settings. For a cool towel, select cool mode and add chilled purified water.</p>
+          </div>
+        </article>
+        <article class="ks-flagship-mode">
+          <img src="{{ 'kingsteam-dl05-story-controls.webp' | asset_url }}" alt="A compressed towel rests on the DL-05 retracting tray beneath its touch controls" width="1200" height="900" loading="lazy">
+          <div class="ks-flagship-mode-copy">
+            <h3>One towel at a time</h3>
+            <p>The dispenser recognizes compatible cartridges automatically. Voice prompts guide operation, and the tray retracts after dispensing.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dl05-specs-{{ section.id }}" class="ks-pdp-shell ks-flagship-design" aria-labelledby="dl05-specs-title-{{ section.id }}">
+    <div class="ks-flagship-section-intro">
+      <h2 id="dl05-specs-title-{{ section.id }}">A closer look at what’s included.</h2>
+    </div>
+    <div class="ks-flagship-design-grid">
+      <figure>
+        <img src="{{ 'kingsteam-dl05-story-in-the-box.webp' | asset_url }}" alt="White KingSteam DL-05 dispenser with the two included compressed towel cartridges and box" width="1200" height="900" loading="lazy">
+        <figcaption>The two cartridges contain 50 towels in total.</figcaption>
+      </figure>
+      <dl class="ks-flagship-specs">
+        <div><dt>Model &amp; finish</dt><dd>KingSteam DL-05 in white, with a freestanding countertop design.</dd></div>
+        <div><dt>Unit dimensions</dt><dd>8.8 × 3.8 × 8.7 in.</dd></div>
+        <div><dt>Water tank</dt><dd>560 mL. Fill to the marked line with purified water.</dd></div>
+        <div><dt>In the box</dt><dd>One dispenser, a cartridge with 30 standard towels and a cartridge with 20 thicker towels.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="dl05-use-{{ section.id }}" class="ks-flagship-setup" aria-labelledby="dl05-use-title-{{ section.id }}">
+    <div class="ks-pdp-shell">
+      <h2 id="dl05-use-title-{{ section.id }}">From setup to your first towel.</h2>
+      <ol class="ks-flagship-steps">
+        <li><h3>Load a cartridge</h3><p>Place a compatible cartridge in the towel compartment with the towels inside it.</p></li>
+        <li><h3>Fill and select a setting</h3><p>Fill the tank to the marked line with purified water, then select the temperature setting.</p></li>
+        <li><h3>Dispense and unfold</h3><p>Press the Towel button. Remove and unfold the towel, then check its temperature before use.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="dl05-faq-{{ section.id }}" class="ks-pdp-shell ks-flagship-faq ks-pdp-faq" aria-labelledby="dl05-faq-title-{{ section.id }}">
+    <h2 id="dl05-faq-title-{{ section.id }}">Good to know before you use it.</h2>
+    <div>
+      <details><summary>Does the dispenser chill the water?</summary><p>Cool mode uses water at the temperature you add it. Fill the tank with chilled purified water for a cooler towel.</p></details>
+      <details><summary>Can I use loose compressed towels?</summary><p>Use compatible KingSteam cartridges, keeping the towels inside the cartridge when you load it.</p></details>
+      <details><summary>How many towels are included?</summary><p>You get 50 single-use compressed towels in two cartridges: 30 standard and 20 thicker towels.</p></details>
+      <details><summary>How large is the dispenser?</summary><p>The unit measures 8.8 × 3.8 × 8.7 in. Leave room in front for the tray to extend.</p></details>
+    </div>
+  </section>
+
+  <div class="ks-pdp-shell ks-flagship-return">
+    <a class="ks-pdp-button" href="#{{ main_id }}">Back to purchase <span aria-hidden="true">↑</span></a>
   </div>
 </section>
 
 {% stylesheet %}
-  .ks-dl05-detail { padding-block: clamp(32px, 5vw, 72px); }
-  .ks-dl05-detail h2 { margin: 0 0 26px; }
-  .ks-dl05-detail__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
-  .ks-dl05-detail__card img { display: block; width: 100%; height: auto; }
-  .ks-dl05-detail__card h3 { margin: 14px 0 5px; font-size: 1.125em; }
-  .ks-dl05-detail__card p { margin: 0; }
-  @media (max-width: 749px) { .ks-dl05-detail__cards { grid-template-columns: 1fr; } }
+  .ks-dl05-story {
+    --steam-dark: #30271f;
+    --steam-accent: #f7dc6a;
+    --steam-paper: #faf6ee;
+    --steam-wheat: #f2e9d7;
+  }
+
+  .ks-dl05-story .ks-flagship-hero h2 { white-space: normal; }
+  .ks-dl05-story .ks-flagship-hero-media { background: #f7dc6a; }
+  .ks-dl05-story .ks-flagship-hero-media img { object-position: 50% 49%; }
+  .ks-dl05-story .ks-flagship-mode img { aspect-ratio: 4 / 3; object-fit: contain; }
+  .ks-dl05-story .ks-pdp-button:hover { text-decoration: none; }
+
+  @media (max-width: 749px) {
+    .ks-dl05-story .ks-flagship-hero-media { aspect-ratio: 1; }
+  }
 {% endstylesheet %}
 
 {% schema %}
-{"name":"DL-05 product details","settings":[]}
+{
+  "name": "DL-05 product details",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
 {% endschema %}
+
