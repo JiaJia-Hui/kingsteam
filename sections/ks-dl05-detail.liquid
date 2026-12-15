@@ -1,0 +1,39 @@
+<section class="container ks-dl05-detail" aria-labelledby="dl05-detail-heading">
+  <h2 id="dl05-detail-heading">Meet the KingSteam DL-05</h2>
+  <div class="ks-dl05-detail__cards">
+    <article class="ks-dl05-detail__card">
+      <img src="{{ 'kingsteam-dl05-detail-27.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 dispenser on a bathroom vanity beside a woman using a face towel">
+      <h3>Daily skincare</h3>
+      <p>Reach for a fresh face towel before skincare, after shaving or when setting up a guest bathroom.</p>
+    </article>
+    <article class="ks-dl05-detail__card">
+      <img src="{{ 'kingsteam-dl05-detail-8.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 towel dispenser showing warm and cool mode">
+      <h3>Three heat settings and cool mode</h3>
+      <p>Choose one of three heat settings. For a cool compress, use chilled purified water.</p>
+    </article>
+    <article class="ks-dl05-detail__card">
+      <img src="{{ 'kingsteam-dl05-detail-9.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="Close-up of the DL-05 retracting towel tray">
+      <h3>One towel at a time</h3>
+      <p>Touch the towel button to dispense a moist towel. The tray retracts after use, and voice prompts guide operation.</p>
+    </article>
+    <article class="ks-dl05-detail__card">
+      <img src="{{ 'kingsteam-dl05-detail-10.jpg' | asset_url }}" width="1600" height="656" loading="lazy" alt="White DL-05 machine, packaging and two towel cartridges">
+      <h3>50 compressed towels included</h3>
+      <p>The box includes a 30-count standard towel cartridge and a 20-count thicker towel cartridge.</p>
+    </article>
+  </div>
+</section>
+
+{% stylesheet %}
+  .ks-dl05-detail { padding-block: clamp(32px, 5vw, 72px); }
+  .ks-dl05-detail h2 { margin: 0 0 26px; }
+  .ks-dl05-detail__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
+  .ks-dl05-detail__card img { display: block; width: 100%; height: auto; }
+  .ks-dl05-detail__card h3 { margin: 14px 0 5px; font-size: 1.125em; }
+  .ks-dl05-detail__card p { margin: 0; }
+  @media (max-width: 749px) { .ks-dl05-detail__cards { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{"name":"DL-05 product details","settings":[]}
+{% endschema %}
