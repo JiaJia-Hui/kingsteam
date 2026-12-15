@@ -4,17 +4,16 @@
   const size = 240;
   const rate = 24;
   const leadFrames = 7;
-  const motionFrames = 121;
   const exitFrames = 7;
   const reactionBlendMs = 120;
   const retryDelays = [400, 1000, 2500];
   const idleRetryDelay = 15000;
   const clips = {
-    idle: {join: 2},
-    wave: {join: 5},
-    point: {join: 5},
-    beg: {join: 5},
-    pat: {join: 2}
+    idle: {frames: 121, join: 2},
+    wave: {frames: 97, join: 5},
+    point: {frames: 97, join: 5},
+    beg: {frames: 97, join: 5},
+    pat: {frames: 97, join: 2}
   };
   const scenes = {index: 'wave', product: 'point', cart: 'beg'};
   const gestures = {
@@ -51,7 +50,7 @@
       if (!sheets.has(name)) {
         const image = new Image();
         image.src = assets[name];
-        const {join} = clips[name];
+        const {frames: motionFrames, join} = clips[name];
         const cycle = motionFrames + join;
         const frames = leadFrames + cycle + exitFrames;
         const columns = 11;
@@ -60,7 +59,7 @@
               image.naturalHeight !== Math.ceil(frames / columns) * size) {
             throw new Error('Invalid Curla animation sheet');
           }
-          return {image, name, columns, cycle};
+          return {image, name, columns, cycle, motionFrames};
         }).catch(() => {
           sheets.delete(name);
           return null;
@@ -167,7 +166,7 @@
       let timeline = firstFrame + Math.floor(elapsed * rate / 1000);
       if (requested && requested !== active && exitAt === null) {
         const cycleStart = leadFrames + Math.floor(Math.max(0, timeline - leadFrames) / active.cycle) * active.cycle;
-        const motionEnd = cycleStart + motionFrames;
+        const motionEnd = cycleStart + active.motionFrames;
         exitAt = timeline <= motionEnd ? motionEnd : motionEnd + active.cycle;
       }
       if (requested && exitAt !== null && timeline >= exitAt + exitFrames) {
