@@ -16,6 +16,7 @@
     beg: {frames: 97, join: 5},
     pat: {frames: 97, join: 2}
   };
+  const idleChoices = ['idle', 'idleSnow', 'wave'];
   const scenes = {index: 'wave', product: 'point', cart: 'beg'};
   const gestures = {
     idle: 'idle', wave: 'wave', point: 'point', pat: 'pat',
@@ -38,11 +39,11 @@
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const sheets = new Map();
+    const readySheets = new Map();
     const pageLoop = autoplay !== false && (stage === 'product' || stage === 'cart') ? scenes[stage] : 'idle';
     let restingClip = pageLoop;
     let active, loading, requested;
     let retryTimer;
-    let standardIdleSheet, snowSheet;
     let idleCycleStart = -1;
     let interrupt = false;
     let firstFrame = 0, exitAt = null, blendMs = 0;
@@ -62,7 +63,9 @@
               image.naturalHeight !== Math.ceil(frames / columns) * size) {
             throw new Error('Invalid Curla animation sheet');
           }
-          return {image, name, columns, cycle, motionFrames};
+          const sheet = {image, name, columns, cycle, motionFrames};
+          readySheets.set(name, sheet);
+          return sheet;
         }).catch(() => {
           sheets.delete(name);
           return null;
@@ -72,12 +75,13 @@
     }
 
     function clipIsActive(name) {
-      return active?.name === name || (name === 'idle' && active?.name === 'idleSnow');
+      return active?.name === name || (name === 'idle' && (active?.name === 'idleSnow' || active?.name === 'idleWave'));
     }
 
-    function preloadSnow() {
-      if (!assets.idleSnow || sheets.has('idleSnow')) return;
-      fetchSheet('idleSnow').then(sheet => { snowSheet = sheet; });
+    function preloadIdleChoices() {
+      for (const name of idleChoices) {
+        if (assets[name] && !sheets.has(name)) fetchSheet(name);
+      }
     }
 
     function schedule() {
@@ -133,6 +137,7 @@
       if (!Object.hasOwn(gestures, gesture) || reduced.matches) return;
       const next = gestures[gesture];
       if (next === active?.name && next !== 'idle') return;
+      if (next === 'wave' && active?.name === 'idleWave') return;
       selectClip(next, immediate);
     }
 
@@ -161,10 +166,7 @@
       idleCycleStart = -1;
       const isIdle = clipIsActive('idle');
       portrait.dataset.motion = isIdle ? 'idle' : active.name;
-      if (active.name === 'idle') {
-        standardIdleSheet = sheet;
-        preloadSnow();
-      }
+      if (isIdle) preloadIdleChoices();
       interrupt = false;
       pending = restingClip;
       if (!clipIsActive(restingClip)) {
@@ -189,9 +191,14 @@
         if (!requested && !loading && pending === 'idle' && restingClip === 'idle' && clipIsActive('idle') &&
             idleCycleStart !== cycleStart && timeline >= motionEnd - 6 && timeline <= motionEnd) {
           idleCycleStart = cycleStart;
-          preloadSnow();
-          if (snowSheet && Math.random() < 0.5) {
-            requested = active.name === 'idle' ? snowSheet : standardIdleSheet;
+          preloadIdleChoices();
+          const choices = idleChoices.filter(name => readySheets.has(name));
+          const selected = choices[Math.floor(Math.random() * choices.length)];
+          const current = active.name === 'idleWave' ? 'wave' : active.name;
+          if (selected !== current) {
+            const sheet = readySheets.get(selected);
+            // Keep auto-waving in the idle rotation while a gesture wave remains a reaction.
+            requested = selected === 'wave' ? {...sheet, name: 'idleWave'} : sheet;
           }
         }
         if (requested && requested !== active) {
