@@ -19,6 +19,19 @@
 
 {% if section.settings.show_announcement %}
   {% if section.settings.homepage_only == false or request.page_type == 'index' %}
+    {% style %}
+      #m-announcement--{{ section.id }} {
+        --color-foreground: 32, 70, 52;
+        color: rgb(var(--color-foreground));
+        background-color: #fef5f0;
+        background-image:
+          linear-gradient(90deg, #fef5f026, #fef5f0c4 50%, #fef5f026),
+          url('{{ 'kingsteam-announcement-green-ribbon-pattern.png' | asset_url }}');
+        background-position: center;
+        background-repeat: no-repeat, repeat;
+        background-size: 100% 100%, 150px auto;
+      }
+    {% endstyle %}
     <section
       id="m-announcement--{{ section.id }}"
       data-section-id="{{ section.id }}"
