@@ -1,0 +1,72 @@
+{%- liquid
+  case product.id
+    when 6867794788502
+      assign demos = 'hair-facial-steamer'
+    when 11053518324058
+      assign demos = 'hair-facial-steamer,care-ritual-kit'
+    when 10528884425050
+      assign demos = 'hooded-dryer'
+    when 10528897663322
+      assign demos = 'curl-diffuser'
+    when 11079553253722
+      assign demos = 'hairbrush-cleaner'
+  endcase
+-%}
+{%- if demos != blank -%}
+  {{ 'ks-product-usage-videos.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'ks-product-usage-videos.js' | asset_url }}" defer></script>
+  <ks-usage-videos class="ks-usage-videos">
+    <section aria-labelledby="KsUsageTitle-{{ section_id }}">
+      <h2 id="KsUsageTitle-{{ section_id }}" class="ks-usage-title">Watch it in use</h2>
+      <ul class="ks-usage-strip" role="list">
+        {%- assign demo_keys = demos | split: ',' -%}
+        {%- for demo in demo_keys -%}
+          {%- liquid
+            case demo
+              when 'hair-facial-steamer'
+                assign label = 'Use the 2-in-1 steamer'
+                assign duration = '0:23'
+              when 'care-ritual-kit'
+                assign label = 'Unbox the Care Ritual Kit'
+                assign duration = '0:20'
+              when 'hooded-dryer'
+                assign label = 'Watch the hooded dryer'
+                assign duration = '0:10'
+              when 'curl-diffuser'
+                assign label = 'Dry curls with the diffuser'
+                assign duration = '0:11'
+              when 'hairbrush-cleaner'
+                assign label = 'Clean a hairbrush'
+                assign duration = '0:20'
+            endcase
+            assign prefix = 'ks-demo-' | append: demo
+            assign media_name = prefix | append: '.mp4'
+            assign poster_name = prefix | append: '.webp'
+          -%}
+          <li class="ks-usage-item">
+            <a class="ks-usage-card" href="{{ media_name | asset_url }}" data-usage-video="{{ label | escape }}">
+              <span class="ks-usage-cover">
+                <img src="{{ poster_name | asset_url }}" alt="" loading="lazy" decoding="async" width="360" height="640">
+                <span class="ks-usage-play" aria-hidden="true"></span>
+                <span class="ks-usage-duration" aria-hidden="true">{{ duration }}</span>
+              </span>
+              <span class="ks-usage-label">{{ label }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    <dialog class="ks-usage-dialog" aria-labelledby="KsUsagePlayerTitle-{{ section_id }}">
+      <div class="ks-usage-player">
+        <div class="ks-usage-player-header">
+          <h2 id="KsUsagePlayerTitle-{{ section_id }}" data-usage-title>Product video</h2>
+          <form method="dialog">
+            <button class="ks-usage-close" type="submit" aria-label="Close video" autofocus>×</button>
+          </form>
+        </div>
+        <video controls playsinline preload="none" width="720" height="1280"></video>
+        <p class="ks-usage-error" data-usage-error role="status" hidden>Video unavailable. Close the player to try again.</p>
+      </div>
+    </dialog>
+  </ks-usage-videos>
+{%- endif -%}
