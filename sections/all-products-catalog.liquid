@@ -37,7 +37,7 @@
     {%- capture home_handles -%}{%- render 'kingsteam-category-products', category: 'home-accessory' -%}{%- endcapture -%}
     {%- capture hair_care_handles -%}{%- render 'kingsteam-category-products', category: 'hair-care' -%}{%- endcapture -%}
     {%- assign catalog_products = hair_handles | append: '|' | append: home_handles | append: '|' | append: hair_care_handles | split: '|' | uniq -%}
-    {%- render 'kingsteam-catalog-groups', categories: categories, catalog_products: catalog_products, from_product_handles: true, intro: page.content, section: section -%}
+    {%- render 'kingsteam-catalog-groups', categories: categories, catalog_products: catalog_products, from_product_handles: true, section: section -%}
   {%- else -%}
     {%- paginate search.results by 24 -%}
       {%- render 'kingsteam-catalog-groups', categories: categories, catalog_products: search.results, section: section, paginate: paginate -%}
