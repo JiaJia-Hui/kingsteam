@@ -10,6 +10,7 @@
   const idleRetryDelay = 15000;
   const clips = {
     idle: {frames: 121, join: 2},
+    idleSnow: {frames: 169, join: 5},
     wave: {frames: 97, join: 5},
     point: {frames: 97, join: 5},
     beg: {frames: 97, join: 5},
@@ -41,6 +42,8 @@
     let restingClip = pageLoop;
     let active, loading, requested;
     let retryTimer;
+    let standardIdleSheet, snowSheet;
+    let idleCycleStart = -1;
     let interrupt = false;
     let firstFrame = 0, exitAt = null, blendMs = 0;
     let raf = 0, last = 0, elapsed = 0, lastFrame = -1, visible = true;
@@ -66,6 +69,15 @@
         }));
       }
       return sheets.get(name);
+    }
+
+    function clipIsActive(name) {
+      return active?.name === name || (name === 'idle' && active?.name === 'idleSnow');
+    }
+
+    function preloadSnow() {
+      if (!assets.idleSnow || sheets.has('idleSnow')) return;
+      fetchSheet('idleSnow').then(sheet => { snowSheet = sheet; });
     }
 
     function schedule() {
@@ -103,7 +115,7 @@
     }
 
     function prepare() {
-      if (!retryTimer && pending !== active?.name && requested?.name !== pending) request(pending);
+      if (!retryTimer && !clipIsActive(pending) && requested?.name !== pending) request(pending);
       schedule();
     }
 
@@ -127,7 +139,7 @@
     function setBrowsing(browsing) {
       const next = browsing ? 'point' : pageLoop;
       if (next === restingClip) return;
-      const wasLooping = active?.name === restingClip;
+      const wasLooping = clipIsActive(restingClip);
       restingClip = next;
       // Let an explicitly requested reaction play before returning to the current scene.
       if (!interrupt) selectClip(restingClip, wasLooping);
@@ -146,10 +158,16 @@
       exitAt = null;
       lastFrame = -1;
       requested = undefined;
-      portrait.dataset.motion = active.name;
+      idleCycleStart = -1;
+      const isIdle = clipIsActive('idle');
+      portrait.dataset.motion = isIdle ? 'idle' : active.name;
+      if (active.name === 'idle') {
+        standardIdleSheet = sheet;
+        preloadSnow();
+      }
       interrupt = false;
       pending = restingClip;
-      if (active.name !== restingClip) {
+      if (!clipIsActive(restingClip)) {
         // Prepare the scene loop while the reaction plays.
         prepare();
       }
@@ -164,10 +182,21 @@
       if (!active) return;
 
       let timeline = firstFrame + Math.floor(elapsed * rate / 1000);
-      if (requested && requested !== active && exitAt === null) {
+      if (exitAt === null) {
         const cycleStart = leadFrames + Math.floor(Math.max(0, timeline - leadFrames) / active.cycle) * active.cycle;
         const motionEnd = cycleStart + active.motionFrames;
-        exitAt = timeline <= motionEnd ? motionEnd : motionEnd + active.cycle;
+        // Choose the next idle near the end of a full cycle and use the shared neutral pose to switch.
+        if (!requested && !loading && pending === 'idle' && restingClip === 'idle' && clipIsActive('idle') &&
+            idleCycleStart !== cycleStart && timeline >= motionEnd - 6 && timeline <= motionEnd) {
+          idleCycleStart = cycleStart;
+          preloadSnow();
+          if (snowSheet && Math.random() < 0.5) {
+            requested = active.name === 'idle' ? snowSheet : standardIdleSheet;
+          }
+        }
+        if (requested && requested !== active) {
+          exitAt = timeline <= motionEnd ? motionEnd : motionEnd + active.cycle;
+        }
       }
       if (requested && exitAt !== null && timeline >= exitAt + exitFrames) {
         switchTo(requested, true);
@@ -232,7 +261,7 @@
       clearTimeout(retryTimer);
     }, {once: true});
     launcher.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && active?.name === 'idle') play('wave', {immediate: true});
+      if (event.pointerType === 'mouse' && clipIsActive('idle')) play('wave', {immediate: true});
     }, {signal});
     sync();
     return {play, setBrowsing, refresh: sync};
