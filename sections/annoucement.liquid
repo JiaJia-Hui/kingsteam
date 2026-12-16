@@ -21,15 +21,21 @@
   {% if section.settings.homepage_only == false or request.page_type == 'index' %}
     {% style %}
       #m-announcement--{{ section.id }} {
-        --color-foreground: 32, 70, 52;
-        color: rgb(var(--color-foreground));
-        background-color: #fef5f0;
-        background-image:
-          linear-gradient(90deg, #fef5f026, #fef5f0c4 50%, #fef5f026),
-          url('{{ 'kingsteam-announcement-green-ribbon-pattern.png' | asset_url }}');
-        background-position: center;
-        background-repeat: no-repeat, repeat;
-        background-size: 100% 100%, 150px auto;
+        isolation: isolate;
+      }
+
+      #m-announcement--{{ section.id }}::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: url('{{ 'kingsteam-announcement-green-ribbon-pattern.png' | asset_url }}') center / 150px auto repeat;
+        /* Turn the cream field into black so screen blending leaves the theme color visible. */
+        filter: grayscale(1) invert(1) contrast(1.2);
+        mix-blend-mode: screen;
+        opacity: .46;
+        mask-image: linear-gradient(90deg, #000, #0006 50%, #000);
       }
     {% endstyle %}
     <section
