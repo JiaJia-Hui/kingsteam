@@ -757,6 +757,9 @@
           </template>
         </pickup-availability>
         <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+        {%- if request.page_type == 'product' and is_featured != true -%}
+          {%- render 'ks-product-usage-videos', product: product, section_id: section.id -%}
+        {%- endif -%}
 
       {%- when 'collapsible_tab' -%}
         {% if block.settings.heading != blank %}
