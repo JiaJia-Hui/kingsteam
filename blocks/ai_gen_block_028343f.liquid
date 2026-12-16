@@ -444,6 +444,71 @@
     }
   }
 
+  [data-hero-copy] .ai-slider-subheading-{{ ai_gen_id }} {
+    max-width: 30ch;
+    margin: clamp(9px, 1.04cqw, 22px) 0 0;
+    font-size: clamp(15px, 1.35cqw, 26px);
+    font-weight: 540;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  [data-pantone-art="4ab"][data-hero-copy] .ai-slider-subheading-{{ ai_gen_id }} {
+    max-width: 28ch;
+    margin-inline: auto;
+  }
+
+  @media screen and (max-width: 749px) {
+    [data-hero-copy] .ai-slider-image-wrapper-{{ ai_gen_id }} {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    [data-hero-copy] .ai-slider-image-{{ ai_gen_id }} {
+      height: auto;
+      flex: none;
+      aspect-ratio: 2.1;
+    }
+
+    [data-hero-copy] .ai-slider-content-{{ ai_gen_id }} {
+      position: static;
+      width: 100%;
+      flex: 1 0 auto;
+      box-sizing: border-box;
+      transform: none;
+      padding: 16px clamp(16px, 5.5vw, 34px) 43px;
+      text-align: left;
+      color: #211e1d;
+      background-color: var(--hero-copy-bg);
+    }
+
+    [data-pantone-slide="1"][data-hero-copy] { --hero-copy-bg: #e7eefb; }
+    [data-pantone-slide="2"][data-hero-copy] { --hero-copy-bg: #deedf8; }
+    [data-pantone-slide="3"][data-hero-copy] { --hero-copy-bg: #d8f2f3; }
+    [data-pantone-slide="4"][data-hero-copy] { --hero-copy-bg: #fff4cd; }
+    [data-pantone-slide="5"][data-hero-copy] { --hero-copy-bg: #fce4ed; }
+
+    [data-hero-copy] .ai-slider-heading-{{ ai_gen_id }} {
+      font-size: clamp(25px, 5.6vw, 36px);
+    }
+
+    [data-pantone-slide][data-hero-copy] .ai-slider-subheading-{{ ai_gen_id }} {
+      max-width: 38ch;
+      margin: 7px 0 0;
+      font-size: clamp(14px, 3.8vw, 18px);
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+
+    [data-hero-copy] .ai-slider-cta-{{ ai_gen_id }} {
+      min-height: 40px;
+      margin-top: 11px;
+      font-size: 13px;
+    }
+  }
+
   .ks-winter-slide-{{ ai_gen_id }} {
     position: relative;
     overflow: hidden;
@@ -586,6 +651,7 @@
             class="ai-slider-slide-{{ ai_gen_id }}"
             {% if block.settings.pantone_editorial %}
               data-pantone-slide="{{ i }}"
+              {% if slide_subheading != blank %}data-hero-copy{% endif %}
               data-pantone-art="{{ slide_asset | split: '-' | last | remove: '.webp' | escape }}"
             {% endif %}
             {% if slide_asset == 'kingsteam-black-friday-2026.jpg' %}
