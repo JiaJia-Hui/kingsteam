@@ -5,7 +5,7 @@
   const player = window.CurlyGuideMotion;
   if (!config || !player) return;
 
-  const {stage, cartCount, poster, idle, wave, point, beg, pat} = config.dataset;
+  const {stage, cartCount, poster, idle, idleSnow, wave, point, beg, pat} = config.dataset;
   const activatorSelector = 'button[part~="activator"]';
   const floatingSelector = '.floating-input-launcher__field';
   const promoSelector = 'shopify-forms-embed#app-embed-container-961213';
@@ -49,7 +49,7 @@
       hint.setAttribute('aria-hidden', 'true');
       motion = player.mount(art, art, hostScope.signal, {}, {
         stage: stage === 'cart' && Number(cartCount) === 0 ? 'idle' : stage,
-        assets: {poster, idle, wave, point, beg, pat}
+        assets: {poster, idle, idleSnow, wave, point, beg, pat}
       });
       const sizeChanges = new ResizeObserver(updatePromoPosition);
       sizeChanges.observe(art);
