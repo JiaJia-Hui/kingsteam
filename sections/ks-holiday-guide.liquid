@@ -1,0 +1,355 @@
+{%- liquid
+  assign names = 'For Curly Hair|For Self-Care|For Everyone' | split: '|'
+  assign photos = 'ks-gg-curls-7de09a81.png|ks-gg-self-c318f27a.png|ks-gg-everyone-0d21050f.png' | split: '|'
+  assign curly = '2-in-1-hair-and-facial-steamer-care-ritual-kit|hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1|facial-steamer-with-extendable-arm-ozone-table-top-mini-spa-face-steamer-design-for-personal-care-use-at-home-or-salon-white|hooded-hair-dryer|stand-ionic-hair-dryer|dryer-diffuser-for-curly-hair' | split: '|'
+  assign self_care = 'hair-steamer-kingsteam-2-in-1-ozone-facial-steamer-design-for-personal-care-use-at-home-or-salon-1|facial-steamer-with-extendable-arm-ozone-table-top-mini-spa-face-steamer-design-for-personal-care-use-at-home-or-salon-white|hooded-hair-dryer|stand-ionic-hair-dryer|dryer-diffuser-for-curly-hair|kingsteam-cordless-beard-straightener-for-men|kingsteam-hot-towel-dispenser-dl-05' | split: '|'
+  capture hair
+    render 'kingsteam-category-products', category: 'hair-tools'
+  endcapture
+  capture home
+    render 'kingsteam-category-products', category: 'home-accessory'
+  endcapture
+  capture care
+    render 'kingsteam-category-products', category: 'hair-care'
+  endcapture
+  assign everyone = hair | append: '|' | append: home | append: '|' | append: care | split: '|' | uniq
+-%}
+<ks-gift-guide id="holiday-gift-guide" aria-labelledby="gg-title-{{ section.id }}" role="region">
+  <div class="gg-wrap">
+    <div class="gg-intro">
+      <h2 id="gg-title-{{ section.id }}">WRAPPED WITH CARE</h2>
+      <p>The Holiday Gift Guide</p>
+    </div>
+    <div class="gg-ribbon" aria-hidden="true"><div class="gg-bow"></div><canvas class="gg-powder"></canvas></div>
+    <div class="gg-frame">
+      <div class="gg-options">
+        {% for name in names %}
+          {% assign image = photos[forloop.index0] | asset_url %}
+          {% assign prefix = image | append: '&width=' %}
+          {% unless image contains '?' %}{% assign prefix = image | append: '?width=' %}{% endunless %}
+          <a class="gg-option" href="#gg-{{ section.id }}-{{ forloop.index }}" aria-controls="gg-{{ section.id }}-{{ forloop.index }}">
+            <img src="{{ image }}" alt="" loading="lazy" width="1203" height="1308"
+              srcset="{{ prefix | escape }}420 420w, {{ prefix | escape }}640 640w, {{ prefix | escape }}900 900w, {{ image }} 1203w"
+              sizes="(max-width: 699px) 76vw, (max-width: 1600px) 28vw, 450px">
+            <span class="gg-tag">{{ name }}</span>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="gg-pager" hidden>
+        {% for name in names %}<button type="button" aria-label="Show {{ name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+      </div>
+    </div>
+    {% for name in names %}
+      {%- liquid
+        assign group = forloop.index
+        case group
+          when 1
+            assign handles = curly
+          when 2
+            assign handles = self_care
+          else
+            assign handles = everyone
+        endcase
+      -%}
+      <section class="gg-results" id="gg-{{ section.id }}-{{ group }}" aria-labelledby="gg-h-{{ section.id }}-{{ group }}" tabindex="-1">
+        <div class="gg-head"><h3 id="gg-h-{{ section.id }}-{{ group }}">{{ name }}</h3>
+        <button hidden class="gg-close" type="button" aria-label="Close {{ name }}">×</button></div>
+        <div class="gg-items" role="group" aria-label="{{ name }} products">
+          {% assign count = 0 %}
+          {% for handle in handles %}
+            {% if handle == blank %}{% continue %}{% endif %}
+            {% assign gift = all_products[handle] %}
+            {% if gift == blank %}{% continue %}{% endif %}
+            {% if group == 3 and gift.available == false %}{% continue %}{% endif %}
+            {% assign count = count | plus: 1 %}
+            <a class="gg-item" draggable="false" href="{{ gift.url }}">
+              {% if gift.featured_image %}{{ gift.featured_image | image_url: width: 600 | image_tag: widths: '180, 300, 420, 600', sizes: '(max-width:699px) 41vw, 240px', alt: '', loading: 'lazy' }}{% endif %}
+              <span>{{ gift.title | escape }}</span>
+              <small>{% if gift.available %}{% if gift.price_varies %}From {% endif %}{{ gift.price | money }}{% else %}Sold out{% endif %}</small>
+            </a>
+          {% endfor %}
+          {% if count == 0 %}<p>More gifts coming soon.</p>{% endif %}
+        </div>
+        <div class="gg-controls" hidden>
+          <button type="button" aria-label="Previous products in {{ name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <div class="gg-line" aria-hidden="true"><span></span></div>
+          <button type="button" aria-label="Next products in {{ name }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</ks-gift-guide>
+<style>
+#holiday-gift-guide{display:block;background:#fcf4e9;color:#721226;scroll-margin-top:78px}
+#holiday-gift-guide *{box-sizing:border-box}
+#holiday-gift-guide [hidden]{display:none!important}
+#holiday-gift-guide .gg-wrap{max-width:1620px;margin:auto;padding:0 0 clamp(24px,3vw,50px);position:relative}
+#holiday-gift-guide .gg-bow{background:url("{{ 'ks-gg-bow-a3fbc124.png' | asset_url }}") center/100% 100% no-repeat;aspect-ratio:5.9;mix-blend-mode:multiply;filter:brightness(1.18);mask-image:linear-gradient(black 84%,transparent);pointer-events:none}
+#holiday-gift-guide .gg-frame{position:relative;margin:-4.4% 5.27% 0;padding:1.85% 2.4% 2.4%;text-align:center}
+#holiday-gift-guide h2,#holiday-gift-guide h3{color:#811429;font-size:clamp(26px,3.25vw,52px);font-weight:700;line-height:1.15;letter-spacing:.064em;margin:0;text-align:center;text-wrap:balance}
+#holiday-gift-guide .gg-intro{padding:clamp(28px,2.9vw,48px) 5% 0;text-align:center}
+#holiday-gift-guide .gg-intro>p{font:italic clamp(21px,2.2vw,36px)/1.18 Georgia,serif;color:#204330;letter-spacing:.005em;margin:7px 0 0}
+#holiday-gift-guide .gg-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65%}
+#holiday-gift-guide a,#holiday-gift-guide button{cursor:pointer;text-decoration:none!important;color:inherit}
+#holiday-gift-guide .gg-option{position:relative;display:block;overflow:hidden;border-radius:5px;background:#600e15;aspect-ratio:1203/1308}
+#holiday-gift-guide .gg-option img{width:100%;height:100%;object-fit:cover;display:block}
+#holiday-gift-guide .gg-tag{position:absolute;inset:auto 7% 6%;height:17.6%;display:flex;align-items:center;justify-content:center;color:#fff6df;font:normal 500 clamp(16px,1.65vw,27px)/1.2 Georgia,serif;letter-spacing:.012em;border:1px solid #caa967;border-radius:7px;
+ isolation:isolate;overflow:hidden;text-shadow:0 1px 3px #061000,0 0 7px #0a1605a1;
+ background:#243617;box-shadow:0 4px 10px #27030691,0 1px 2px #2d0d068a;
+ transition:transform .22s,filter .22s}
+#holiday-gift-guide .gg-tag:before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;border-radius:inherit;
+ background:#204d34 url("{{ 'ks-gg-velvet-23a63e01.png' | asset_url }}") center 37% / 144% auto no-repeat;
+ background-blend-mode:luminosity;
+ filter:brightness(1.32);
+ box-shadow:inset 0 1px 3px #fff3c738,inset 0 -3px 6px #03190080}
+#holiday-gift-guide [aria-expanded=true] .gg-tag{filter:brightness(1.12)}
+#holiday-gift-guide :is(a,button):focus-visible{outline:3px solid #8a1529;outline-offset:3px}
+#holiday-gift-guide .gg-results{margin:2.2% 7.67% 0;position:relative;scroll-margin-top:110px;outline:none;padding-top:8px}
+#holiday-gift-guide .gg-head{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 18px;padding-left:28px}
+#holiday-gift-guide h3{font-size:clamp(20px,2vw,32px);margin:0;letter-spacing:.01em}
+#holiday-gift-guide .gg-close{width:44px;height:44px;font:normal 23px/1 Arial,sans-serif;border:0;background:radial-gradient(circle at center,#f3e6d5 49%,transparent 51%);padding:0;display:grid;place-items:center}
+#holiday-gift-guide .gg-item{flex:0 0 23.75%;color:#30251e;font-size:clamp(14px,1.1vw,18px);font-weight:500;line-height:1.36;letter-spacing:0}
+#holiday-gift-guide .gg-item img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:contain;background:#fff;margin-bottom:12px}
+#holiday-gift-guide .gg-item small{display:block;color:#821429;font-size:.95em;margin-top:6px}
+#holiday-gift-guide{position:relative}
+#holiday-gift-guide:before,#holiday-gift-guide:after{
+ content:"";position:absolute;top:0;bottom:0;left:0;width:max(7.5%,calc(50% - 692px));pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22116%22%20height%3D%22470%22%20viewBox%3D%220%200%20116%20470%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cdefs%3E%0A%3Cg%20id%3D%22pine%22%20stroke%3D%22%233b634b%22%20stroke-width%3D%222%22%3E%0A%3Cpath%20d%3D%22M0%20-31%20Q-4%20-19%20-14%20-11%20L-7%20-12%20Q-10%20-6%20-21%204%20L-11%202%20Q-16%2013%20-27%2021%20Q0%2029%2027%2021%20Q14%2010%2011%202%20L21%204%20Q10%20-6%207%20-12%20L14%20-11%20Q4%20-19%200%20-31Z%22%2F%3E%0A%3Cpath%20d%3D%22M-4%2025V31H4V25M-10%20-5Q-1%202%2011%20-5M-16%2012Q-4%2020%2016%2012%22%20%2F%3E%0A%3Cpath%20d%3D%22M0%20-40L2%20-36L7%20-35L3%20-32L4%20-27L0%20-29L-4%20-27L-3%20-32L-7%20-35L-2%20-36Z%22%20fill%3D%22%23b98033%22%20stroke%3D%22none%22%2F%3E%0A%3Cg%20fill%3D%22%238d293a%22%20stroke%3D%22none%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%22-9%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22-6%22%20cy%3D%227%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%225%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2220%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3Cg%20id%3D%22cane%22%20stroke%3D%22%239c263e%22%20stroke-width%3D%222%22%3E%0A%3Cpath%20d%3D%22M-13%20-7v-7a15%2015%200%200%201%2030%200v43a5%205%200%200%201-10%200v-43a5%205%200%200%200-10%200v7a5%205%200%200%201-10%200Z%22%2F%3E%0A%3Cpath%20fill%3D%22%239c263e%22%20stroke%3D%22none%22%20d%3D%22M7%2026l10-6v-6L7%2020zm0-14l10-6V0L7%206zM7-2l10-6v-6L7-8zm-1-15%205-9%205%206-9%207zM-9%20-24l6%209%204-4-3-10zM-13-8l10-4v5l-8%204z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20id%3D%22glint%22%20fill%3D%22%23b87b24%22%20d%3D%22M0-12Q1-1%208%200Q1%201%200%2012Q-1%201-8%200Q-1-1%200-12Z%22%2F%3E%0A%3Cg%20id%3D%22sweet%22%20stroke%3D%22%23912239%22%20stroke-width%3D%222%22%3E%3Ccircle%20r%3D%2212%22%2F%3E%3Cpath%20d%3D%22M0%200Q8-2%205-11M0%200Q2%208%2011%205M0%200Q-8%202-5%2011M0%200Q-2-8-11-5M12%200L24-9L22-4L25%200L22%204L24%209Z%20M-12%200L-24-9L-22-4L-25%200L-22%204L-24%209Z%22%2F%3E%3C%2Fg%3E%0A%3C%2Fdefs%3E%0A%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate%2843%2052%29%20rotate%28-15%29%20scale%28.91%29%22%2F%3E%0A%3Cuse%20href%3D%22%23glint%22%20transform%3D%22translate%2889%2095%29%22%2F%3E%0A%3Cuse%20href%3D%22%23cane%22%20transform%3D%22translate%2862%20146%29%20rotate%2831%29%22%2F%3E%0A%3Cuse%20href%3D%22%23glint%22%20transform%3D%22translate%2823%20197%29%20scale%28.8%29%22%2F%3E%0A%3Cuse%20href%3D%22%23pine%22%20transform%3D%22translate%2874%20253%29%20rotate%2814%29%20scale%28.82%29%22%2F%3E%0A%3Cuse%20href%3D%22%23glint%22%20transform%3D%22translate%2825%20285%29%22%2F%3E%0A%3Cuse%20href%3D%22%23sweet%22%20transform%3D%22translate%2849%20336%29%20rotate%28-29%29%22%2F%3E%0A%3Cuse%20href%3D%22%23glint%22%20transform%3D%22translate%2892%20370%29%20scale%28.7%29%22%2F%3E%0A%3Cuse%20href%3D%22%23cane%22%20transform%3D%22translate%2867%20418%29%20rotate%28-32%29%20scale%28.79%29%22%2F%3E%0A%3Cuse%20href%3D%22%23glint%22%20transform%3D%22translate%2822%20456%29%20scale%28.85%29%22%2F%3E%0A%3C%2Fsvg%3E") center top / clamp(74px,7.3vw,126px) auto repeat;opacity:.175;
+ mask-image:linear-gradient(to right,#000 70%,transparent 100%)}
+#holiday-gift-guide:after{left:auto;right:0;background-position:center 128px;transform:scaleX(-1)}
+#holiday-gift-guide .gg-ribbon{position:relative;pointer-events:none}
+#holiday-gift-guide .gg-powder{display:block;width:100%;height:100%;position:absolute;inset:0}
+body:not(:has(#ks-snow[data-scene="snow"])) #holiday-gift-guide .gg-powder{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#holiday-gift-guide .gg-powder{visibility:hidden}}
+#holiday-gift-guide .gg-items{display:flex;flex-wrap:nowrap;gap:1.65%;text-align:left;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x mandatory}
+#holiday-gift-guide .gg-items::-webkit-scrollbar{display:none}
+#holiday-gift-guide .gg-items .gg-item{min-width:0;scroll-snap-align:start;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#holiday-gift-guide .gg-items .gg-item img{pointer-events:none}
+#holiday-gift-guide .gg-items .gg-item:focus-visible{outline-offset:-3px}
+#holiday-gift-guide .gg-items:focus-visible{outline:2px solid #811429;outline-offset:3px}
+#holiday-gift-guide .gg-items.dragging{scroll-snap-type:none}
+#holiday-gift-guide .gg-items.dragging,#holiday-gift-guide .gg-items.dragging .gg-item{cursor:grabbing}
+#holiday-gift-guide .gg-controls{margin:14px auto 0;width:min(260px,78%);display:flex;align-items:center;gap:14px}
+#holiday-gift-guide .gg-controls button{flex:none;color:#223f2d;display:grid;place-items:center;width:42px;height:42px;border:0;background:none;padding:0;border-radius:50%}
+#holiday-gift-guide .gg-controls button[aria-disabled=true]{opacity:.35;cursor:default}
+#holiday-gift-guide .gg-controls button[aria-disabled=false]:hover{background:#efe4d5}
+#holiday-gift-guide .gg-controls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+#holiday-gift-guide .gg-controls button:first-child svg{transform:rotate(180deg)}
+#holiday-gift-guide .gg-line{height:3px;border-radius:2px;background:#e8d8c4;flex:1}
+#holiday-gift-guide .gg-line span{display:block;height:100%;background:#28513a;border-radius:inherit}
+@media(max-width:699px){
+ #holiday-gift-guide:before,#holiday-gift-guide:after{width:10%;background-size:clamp(40px,9vw,59px) auto;opacity:.15}
+ #holiday-gift-guide:after{background-position:center 64px}
+}
+@media(hover:hover){#holiday-gift-guide .gg-option:hover .gg-tag{transform:translateY(-3px);filter:brightness(1.06)}
+#holiday-gift-guide .gg-item:hover{color:#811429}}
+#holiday-gift-guide .gg-options,#holiday-gift-guide .gg-item img{position:relative;z-index:13}
+@media(min-width:1100px){#holiday-gift-guide .gg-item{flex-basis:15.28%}}
+@media(max-width:980px){#holiday-gift-guide .gg-item{flex-basis:32.2%}}
+@media(max-width:699px){
+ #holiday-gift-guide .gg-bow{aspect-ratio:3.35;background-image:url("{{ 'ks-gg-bow-a3fbc124.png' | asset_url }}&width=1080")}
+ #holiday-gift-guide .gg-frame{margin-top:-6.6%;padding:3.5% 0 2%}
+ #holiday-gift-guide h2{font-size:5.95vw;letter-spacing:.035em}
+ #holiday-gift-guide .gg-intro>p{margin:4px 0 0;font-size:5.3vw}
+ #holiday-gift-guide .gg-options{display:flex;gap:3vw;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 6vw}
+ #holiday-gift-guide .gg-option{flex:0 0 100%;scroll-snap-align:center}
+ #holiday-gift-guide .gg-tag{font-size:5.2vw}
+ #holiday-gift-guide .gg-pager{display:flex;justify-content:center}
+ #holiday-gift-guide .gg-pager button{background:none;border:0;padding:0;width:44px;height:40px;display:grid;place-items:center}
+ #holiday-gift-guide .gg-pager button:before{content:"";width:24px;height:3px;background:#d2b89c}
+ #holiday-gift-guide .gg-pager button[aria-pressed=true]:before{background:#811429}
+ #holiday-gift-guide .gg-results{margin:16px 5.27% 0}
+ #holiday-gift-guide .gg-items{gap:20px 12px}
+ #holiday-gift-guide .gg-item{flex-basis:calc(50% - 6px)}
+}
+@media(max-width:529px){
+ #holiday-gift-guide h2{font-size:min(7.3vw,32px);max-width:7em;line-height:1.04;margin-inline:auto}
+ #holiday-gift-guide .gg-intro>p{margin-top:8px;font-size:min(5vw,22px)}
+}
+@media(min-width:700px){#holiday-gift-guide .gg-pager{display:none}}
+@media(prefers-reduced-motion:reduce){#holiday-gift-guide .gg-tag{transition:none}}
+</style>
+<script>
+if(!customElements.get('ks-gift-guide')){
+  customElements.define('ks-gift-guide',class extends HTMLElement{
+    connectedCallback(){
+      if(this.ready){this.resumeGifts();return;}
+      if(this.querySelectorAll('.gg-results').length!==3){
+        document.addEventListener('DOMContentLoaded',()=>this.connectedCallback(),{once:true});
+        return;
+      }
+      this.ready=true;
+      const rail=this.querySelector('.gg-options');
+      const links=[...rail.children], panels=[...this.querySelectorAll('.gg-results')];
+      const pager=this.querySelector('.gg-pager'), dots=[...pager.children];
+      const behavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';
+      const snow=this.querySelector('.gg-powder');
+      const ctx=snow.getContext('2d');
+      // Upper contours of the two ribbon loops and tails, in original artwork coordinates.
+      const ridges=[
+        [[128,483],[188,432],[271,385],[373,352],[460,342],[544,348],[675,373],[758,385],[825,388],[902,382],[975,363],[1046,331]],
+        [[665,123],[684,105],[722,98],[770,105],[835,131],[910,176],[975,225],[1044,290]],
+        [[1115,286],[1203,219],[1293,160],[1360,128],[1420,109],[1462,104],[1494,110],[1511,125]],
+        [[1150,378],[1190,395],[1249,411],[1319,419],[1390,415],[1460,402],[1523,388],[1587,364],[1666,340],[1744,325],[1803,320],[1878,328],[1936,345],[1994,376],[2041,416]]
+      ];
+      let elapsed=0,visible=false,next;
+      const draw=()=>{
+        const w=snow.clientWidth,h=snow.clientHeight;
+        if(!ctx||!w||!h)return;
+        const scale=Math.min(devicePixelRatio||1,2);
+        const W=Math.round(w*scale),H=Math.round(h*scale);
+        if(snow.width!==W||snow.height!==H){snow.width=W;snow.height=H}
+        ctx.setTransform(W/w,0,0,H/h,0,0);
+        ctx.clearRect(0,0,w,h);
+        const t=.12+.88*Math.min(elapsed/32,1);
+        const depth=Math.max(3.6,Math.min(8.8,w*.006));
+        let seed=3953;
+        const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+        const wave=x=>.55+.34*Math.sin(.026*x)+.18*Math.cos(.071*x)+.1*Math.sin(.157*x);
+        for(const pts of ridges){
+          const first=pts[0][0],last=pts[pts.length-1][0];
+          for(let j=0;j<pts.length-1;j++){
+            const [x0,y0]=pts[j],[x1,y1]=pts[j+1];
+            const [l,u]=pts[j-1]||pts[j],[r,v]=pts[j+2]||pts[j+1];
+            const a=(y1-u)/(x1-l)*(x1-x0),b=(v-y0)/(r-x0)*(x1-x0);
+            for(let X=x0;X<x1;X+=.8){
+              const k=(X-x0)/(x1-x0),x=X*w/2172;
+              const y=(y0+(y1-y0)*k*k*(3-2*k)+k*(1-k)*(a*(1-k)-b*k))*h/724;
+              const edge=Math.min(1,(X-first)/28,(last-X)/28);
+              const bank=Math.max(0,wave(X)+t*.46-.42)*edge;
+              const size=depth*bank*t*(.83+.28*rnd());
+              const chance=rnd(),flake=rnd(),offset=rnd();
+              if(size<.3||chance>bank*.75+t*.65)continue;
+              const width=Math.max(.7,w/1100),floor=y+size*.32+1;
+              ctx.fillStyle='rgba(121,142,159,.48)';
+              ctx.fillRect(x,floor-size,width,size+.85);
+              ctx.fillStyle='#e0ecf5';
+              ctx.fillRect(x,floor-size,width,size);
+              ctx.fillStyle='#fffefa';
+              ctx.fillRect(x,floor-size,width,size*.67);
+              if(flake<.26){
+                ctx.beginPath();ctx.arc(x,floor-size-.4,offset*.87+.28,0,Math.PI*2);ctx.fill();
+              }
+            }
+          }
+        }
+      };
+      const tick=()=>{
+        if(!visible||!this.isConnected)return;
+        if(!document.hidden&&document.querySelector('#ks-snow')?.dataset.scene==='snow'){
+          elapsed+=.5;
+          draw();
+        }
+        if(elapsed<32)next=setTimeout(tick,500);
+      };
+      const view=new IntersectionObserver(entries=>{
+        visible=entries[0].isIntersecting;
+        clearTimeout(next);
+        if(visible&&elapsed<32)tick();
+      });
+      view.observe(snow);
+      const resize=new ResizeObserver(draw);
+      resize.observe(snow);
+      this.stopSnow=()=>{clearTimeout(next);view.disconnect();resize.disconnect()};
+      const watch=new ResizeObserver(entries=>entries.forEach(({target})=>target.syncGifts()));
+      panels.forEach(panel=>{
+        const row=panel.querySelector('.gg-items'), controls=panel.querySelector('.gg-controls');
+        const [prev,forward]=controls.querySelectorAll('button'),bar=controls.querySelector('.gg-line span');
+        const stride=()=>row.children[1]?row.children[1].offsetLeft-row.children[0].offsetLeft:row.clientWidth;
+        const moveBy=dir=>row.scrollBy({left:dir*stride(),behavior:behavior()});
+        row.syncGifts=()=>{
+          const max=row.scrollWidth-row.clientWidth;
+          controls.hidden=max<=1;
+          row.tabIndex=max>1?0:-1;
+          if(max<=1)return;
+          prev.setAttribute('aria-disabled',String(row.scrollLeft<1));
+          forward.setAttribute('aria-disabled',String(row.scrollLeft>=max-1));
+          bar.style.width=(100*row.clientWidth/row.scrollWidth)+'%';
+          bar.style.transform='translateX('+(100*row.scrollLeft/row.clientWidth)+'%)';
+        };
+        watch.observe(row);
+        row.addEventListener('scroll',row.syncGifts,{passive:true});
+        prev.addEventListener('click',()=>{if(prev.getAttribute('aria-disabled')!=='true')moveBy(-1)});
+        forward.addEventListener('click',()=>{if(forward.getAttribute('aria-disabled')!=='true')moveBy(1)});
+        row.addEventListener('keydown',e=>{
+          if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+            e.preventDefault();moveBy(e.key==='ArrowRight'?1:-1);
+          }
+        });
+        // Native touch scrolling. Capture the mouse only after a drag starts, preserving product clicks.
+        let start=null,dragged=false;
+        row.addEventListener('dragstart',e=>e.preventDefault());
+        row.addEventListener('pointerdown',e=>{
+          dragged=false;
+          if(e.pointerType!=='mouse'||e.button!==0||controls.hidden)return;
+          start={x:e.clientX,scroll:row.scrollLeft,id:e.pointerId};
+        });
+        row.addEventListener('pointermove',e=>{
+          if(!start||start.id!==e.pointerId)return;
+          if(!(e.buttons&1)){start=null;return}
+          const dx=start.x-e.clientX;
+          if(!dragged&&Math.abs(dx)<5)return;
+          if(!dragged){
+            dragged=true;
+            row.setPointerCapture(e.pointerId);
+            row.classList.add('dragging');
+          }
+          row.scrollLeft=start.scroll+dx;
+        });
+        const end=e=>{
+          if(!start||start.id!==e.pointerId)return;
+          start=null;
+          row.classList.remove('dragging');
+        };
+        for(const type of ['pointerup','pointercancel','lostpointercapture'])row.addEventListener(type,end);
+        row.addEventListener('click',e=>{
+          if(dragged&&e.detail){e.preventDefault();e.stopPropagation()}
+          dragged=false;
+        },true);
+      });
+      this.stopWatch=()=>watch.disconnect();
+      this.resumeGifts=()=>{
+        resize.observe(snow);view.observe(snow);
+        panels.forEach(p=>watch.observe(p.querySelector('.gg-items')));
+      };
+      const show=(index,returnTo)=>{
+        links.forEach((a,i)=>{
+          panels[i].hidden=index!==i;
+          a.setAttribute('aria-expanded',String(index===i));
+        });
+        if(index>=0){
+          panels[index].querySelector('.gg-items').syncGifts();
+          panels[index].focus({preventScroll:true});
+          panels[index].scrollIntoView({block:'start',behavior:behavior()});
+        } else if(returnTo){
+          returnTo.focus({preventScroll:true});
+          returnTo.scrollIntoView({block:'center',inline:'center',behavior:behavior()});
+        }
+      };
+      show(-1);
+      pager.hidden=false;
+      links.forEach((a,i)=>{
+        a.setAttribute('role','button');
+        a.addEventListener('click',e=>{
+          e.preventDefault();
+          show(panels[i].hidden?i:-1);
+        });
+        a.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();a.click()}});
+        const close=panels[i].querySelector('button');
+        close.hidden=false;
+        close.addEventListener('click',()=>show(-1,a));
+        panels[i].addEventListener('keydown',e=>{if(e.key==='Escape')show(-1,a)});
+        dots[i].addEventListener('click',()=>rail.scrollTo({left:i*(links[1].offsetLeft-links[0].offsetLeft),behavior:behavior()}));
+      });
+      rail.addEventListener('scroll',()=>{
+        const index=rail.scrollLeft?Math.round(rail.scrollLeft/(links[1].offsetLeft-links[0].offsetLeft)):0;
+        dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));
+      },{passive:true});
+    }
+    disconnectedCallback(){this.stopWatch?.();this.stopSnow?.()}
+  });
+}
+</script>
+{% schema %}
+{"name":"Holiday gift guide","limit":1,"enabled_on":{"templates":["index"]},"settings":[],"presets":[{"name":"Holiday gift guide"}]}
+{% endschema %}

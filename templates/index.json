@@ -278,6 +278,10 @@
         "animations": "inherit"
       }
     },
+    "ks_holiday_guide": {
+      "type": "ks-holiday-guide",
+      "settings": {}
+    },
     "17649135672c0c9e9b": {
       "type": "kingsteam-home-accessories",
       "settings": {
@@ -616,6 +620,7 @@
     "16233155804447b3cd",
     "17652464915a4d6add",
     "collection_image_showcase_pgLThU",
+    "ks_holiday_guide",
     "17649135672c0c9e9b",
     "ks_press_media",
     "ks_media_to_accessories_spacing",
