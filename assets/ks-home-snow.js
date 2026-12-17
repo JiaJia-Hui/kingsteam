@@ -128,7 +128,10 @@
     if(floor.style.height!==(58+extra)+'px')floor.style.height=(58+extra)+'px';
     ground=floor.getBoundingClientRect().top+sy+58;
     landscape();
-    button.style.bottom='calc('+ (14+offset)+'px + env(safe-area-inset-bottom))';
+    // Clear the storefront bottom navigation as well as Shopify's preview bar.
+    const nav=document.querySelector('.m-mobile-sticky-bar')?.getBoundingClientRect();
+    const occupied=nav?.width&&nav.height&&nav.bottom>=H-offset-3?clamp(H-nav.top,0,H*.35):0;
+    button.style.bottom='calc('+ (14+Math.max(offset,occupied))+'px + env(safe-area-inset-bottom))';
   };
   function dot(ctx,x,y,r,color){
     ctx.beginPath(); ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill();

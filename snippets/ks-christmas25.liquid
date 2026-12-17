@@ -2,8 +2,7 @@
 {%- assign ks_xmas_time = 'now' | date: '%s' | plus: 0 -%}
 {%- if ks_xmas_time >= 1797474600 and ks_xmas_time < 1798992000 -%}
 <style>
-#ks-xmas25{--base-w:94px;--w:calc(var(--base-w) * var(--image-scale, 1));--thread:35px;--loop:-0.8448;--arc:6deg;position:absolute;top:100%;width:0;height:0;z-index:2;pointer-events:none;text-align:left;color:#24201f;line-height:1.4;text-transform:none;letter-spacing:normal}
-#ks-xmas25.ks-xmas-home{--image-scale:.666667}
+#ks-xmas25{--base-w:94px;--w:calc(var(--base-w) * .666667);--thread:35px;--loop:-0.8448;--arc:6deg;position:absolute;top:100%;width:0;height:0;z-index:2;pointer-events:none;text-align:left;color:#24201f;line-height:1.4;text-transform:none;letter-spacing:normal}
 #ks-xmas25 [hidden],#ks-xmas25[hidden]{display:none!important}
 #ks-xmas25 button{font:inherit;color:inherit;padding:0;background:none;box-shadow:none;border:0;cursor:pointer;letter-spacing:normal;min-width:0;min-height:0;text-transform:none}
 #ks-xmas25 :focus-visible{outline:3px solid #1264ae;outline-offset:3px}
@@ -24,12 +23,11 @@
 #ks-xmas25 .ks-apply{display:block;text-align:center;background:#a31632;color:#fff;border-radius:30px;padding:10px 8px;margin:14px 0 9px;font-weight:600;text-decoration:none}
 #ks-xmas25 .ks-apply:hover{background:#84102a;text-decoration:none}
 @media(max-width:1023px){#ks-xmas25{--base-w:74px;--thread:27px;--arc:4deg}}
-@media(max-width:480px){#ks-xmas25{--base-w:64px;--thread:23px;--arc:4deg}#ks-xmas25 .ks-ticket{top:calc(var(--thread) + 143px);max-height:calc(100dvh - 242px)}}
-@media(max-width:480px){#ks-xmas25.ks-xmas-home .ks-ticket{top:calc(var(--thread) + var(--w) * 2.0396 + 10px)}}
+@media(max-width:480px){#ks-xmas25{--base-w:64px;--thread:23px;--arc:4deg}#ks-xmas25 .ks-ticket{top:calc(var(--thread) + var(--w) * 2.0396 + 10px);max-height:calc(100dvh - 242px)}}
 @media(prefers-reduced-motion:reduce){#ks-xmas25 .ks-pendulum{animation:none}}
 @media print{#ks-xmas25{display:none}}
 </style>
-<div id="ks-xmas25"{% if request.page_type == 'index' %} class="ks-xmas-home"{% endif %} hidden>
+<div id="ks-xmas25" hidden>
   <div class="ks-pendulum">
     <span class="ks-thread" aria-hidden="true"></span>
     <button type="button" class="ks-stocking" aria-label="Claim 25% off your order" aria-expanded="false" aria-controls="ks-xmas-offer">
