@@ -6,6 +6,11 @@
 {%- capture black_friday_end -%}{%- render 'black-friday-end' -%}{%- endcapture -%}
 {%- assign black_friday_end = black_friday_end | plus: 0 -%}
 {%- assign slider_timestamp = 'now' | date: '%s' | plus: 0 -%}
+{%- assign christmas_until = 1797921660 -%}
+{%- assign christmas_hero = false -%}
+{%- if request.page_type == 'index' and slider_timestamp < christmas_until -%}
+  {%- assign christmas_hero = true -%}
+{%- endif -%}
 {%- assign winter_end = block.settings.winter_end | date: '%s' | plus: 0 -%}
 {%- assign winter_code = block.settings.winter_discount_code | strip -%}
 {%- assign show_winter_slide = false -%}
@@ -509,6 +514,28 @@
     }
   }
 
+  .ai-slider-{{ ai_gen_id }} [data-christmas-until] {
+    align-self: flex-start;
+    background: #a5181e;
+  }
+  .ai-slider-{{ ai_gen_id }} [data-christmas-until] img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: contain;
+  }
+  @media (max-width: 749px) {
+    .ai-slider-{{ ai_gen_id }}[data-greeting-active] .ai-slider-track-{{ ai_gen_id }} {
+      max-height: calc(100vw * 3 / 7);
+
+    }
+    .ai-slider-{{ ai_gen_id }}[data-greeting-active] .ai-slider-controls-{{ ai_gen_id }}--dots-only {
+      position: static;
+      background: #fff;
+    }
+  }
+
   .ks-winter-slide-{{ ai_gen_id }} {
     position: relative;
     overflow: hidden;
@@ -585,12 +612,24 @@
 
 <image-slider-{{ ai_gen_id }}
   class="ai-slider-{{ ai_gen_id }}"
+  {% if christmas_hero %}data-greeting-active{% endif %}
   {% if show_winter_slide %}data-winter-campaign{% endif %}
   {% if block.settings.autoplay %}data-autoplay-delay="{{ block.settings.autoplay_speed | times: 1000 }}"{% endif %}
   {{ block.shopify_attributes }}
 >
   <div class="ai-slider-wrapper-{{ ai_gen_id }}">
     <div class="ai-slider-track-{{ ai_gen_id }}">
+      {% if christmas_hero %}
+        {%- assign greeting_url = 'ks-christmas-curla-fe43768d.png' | asset_url -%}
+        {%- assign greeting_sep = '?' -%}
+        {%- if greeting_url contains '?' -%}{%- assign greeting_sep = '&amp;' -%}{%- endif -%}
+        <div class="ai-slider-slide-{{ ai_gen_id }}" data-christmas-until="{{ christmas_until }}">
+          <img src="{{ greeting_url | escape }}"
+            srcset="{{ greeting_url | escape }}{{ greeting_sep }}width=640 640w, {{ greeting_url | escape }}{{ greeting_sep }}width=960 960w, {{ greeting_url | escape }}{{ greeting_sep }}width=1440 1440w, {{ greeting_url | escape }} 1911w"
+            sizes="100vw" width="1911" height="819" loading="eager" fetchpriority="high"
+            alt="Wrapped in love, curled with joy. May your holidays be as beautiful as your curls. Merry Christmas!">
+        </div>
+      {% endif %}
       {% if show_winter_slide %}
         <div class="ai-slider-slide-{{ ai_gen_id }} ks-winter-slide-{{ ai_gen_id }}" data-winter-finish="{{ winter_end }}">
           <div class="ks-winter-creative-{{ ai_gen_id }}">
@@ -614,6 +653,7 @@
         </div>
       {% endif %}
       {% assign first_slide_found = show_winter_slide %}
+      {% if christmas_hero %}{% assign first_slide_found = true %}{% endif %}
       {% for i in (1..5) %}
         {% liquid
           assign slide_image_key = 'slide_' | append: i | append: '_image'
@@ -752,7 +792,35 @@
         const options = { signal: this.events.signal };
         this.currentSlide = 0;
         this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-        this.autoplayDelay = Number(this.dataset.autoplayDelay);
+        const greeting = this.track.querySelector('[data-christmas-until]');
+        this.autoplayDelay = greeting ? 0 : Number(this.dataset.autoplayDelay);
+        if (greeting) {
+          const deadline = Number(greeting.dataset.christmasUntil) * 1000;
+          // Reuse the original carousel when an open tab crosses the deadline.
+          const restore = () => {
+            if (options.signal.aborted) return;
+            this.disconnectedCallback();
+            greeting.remove();
+            this.removeAttribute('data-greeting-active');
+            this.connectedCallback();
+          };
+          const checkTime = () => {
+            clearTimeout(this.greetingTimer);
+            const remaining = deadline - Date.now();
+            if (remaining <= 0) restore();
+            else this.greetingTimer = setTimeout(checkTime, remaining);
+          };
+          const image = greeting.querySelector('img');
+          if (Date.now() >= deadline || (image.complete && !image.naturalWidth)) {
+            restore();
+            return;
+          }
+          image.addEventListener('error', restore, options);
+          document.addEventListener('visibilitychange', checkTime, options);
+          window.addEventListener('pageshow', checkTime, options);
+          checkTime();
+          if (options.signal.aborted) return;
+        }
 
         const winterSlide = this.querySelector('[data-winter-finish]');
         if (winterSlide) {
@@ -851,6 +919,7 @@
       }
 
       updateControls() {
+        this.toggleAttribute('data-greeting-active', this.slides[this.currentSlide].hasAttribute('data-christmas-until'));
         this.slides.forEach((slide, index) => {
           const active = index === this.currentSlide;
           slide.inert = !active;
@@ -868,6 +937,7 @@
 
       disconnectedCallback() {
         this.events?.abort();
+        clearTimeout(this.greetingTimer);
         clearTimeout(this.autoplayTimer);
         clearTimeout(this.wrapTimer);
         this.wrapTimer = null;
