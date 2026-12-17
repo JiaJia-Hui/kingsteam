@@ -201,6 +201,7 @@
     {%- endif -%}
     {%- if request.page_type == 'index' -%}
       {% render 'kingsteam-qr-coupon' %}
+      <script src="{{ 'ks-home-snow.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
     {%- assign ks_review_products = '11079569244506,11079561838938,11079557022042,11079553253722,11053518324058,10731150049626,10529034240346,10528897663322,10528884425050,6867794788502,6867359072406' | split: ',' -%}
     {%- assign ks_review_product_id = product.id | append: '' -%}
