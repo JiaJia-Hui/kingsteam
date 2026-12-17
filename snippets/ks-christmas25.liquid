@@ -1,0 +1,137 @@
+{%- comment -%}Shop time GMT+8. Exclusive end at midnight after Jan 3.{%- endcomment -%}
+{%- assign ks_xmas_time = 'now' | date: '%s' | plus: 0 -%}
+{%- if ks_xmas_time >= 1797474600 and ks_xmas_time < 1798992000 -%}
+<style>
+#ks-xmas25{--base-w:94px;--w:calc(var(--base-w) * var(--image-scale, 1));--thread:35px;--loop:-0.8448;--arc:6deg;position:absolute;top:100%;width:0;height:0;z-index:2;pointer-events:none;text-align:left;color:#24201f;line-height:1.4;text-transform:none;letter-spacing:normal}
+#ks-xmas25.ks-xmas-home{--image-scale:.666667}
+#ks-xmas25 [hidden],#ks-xmas25[hidden]{display:none!important}
+#ks-xmas25 button{font:inherit;color:inherit;padding:0;background:none;box-shadow:none;border:0;cursor:pointer;letter-spacing:normal;min-width:0;min-height:0;text-transform:none}
+#ks-xmas25 :focus-visible{outline:3px solid #1264ae;outline-offset:3px}
+#ks-xmas25 .ks-pendulum{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;animation:ks-sway25 1.72s ease-in-out infinite alternate}
+@keyframes ks-sway25{from{transform:rotate(calc(-1 * var(--arc)))}to{transform:rotate(var(--arc))}}
+#ks-xmas25 .ks-thread{position:absolute;left:-1px;width:2px;height:calc(var(--thread) + 2px);background:repeating-linear-gradient(33deg,#dfb358 0 3px,#fff1ce 3px 5px);box-shadow:0 0 1px #6d3d13;transform-origin:top}
+#ks-xmas25 .ks-thread:before{content:"";position:absolute;left:-1px;top:0;width:4px;height:4px;background:#dda943;border:1px solid #a87420;border-radius:50%}
+#ks-xmas25 .ks-stocking{position:absolute;left:calc(var(--loop) * var(--w));top:var(--thread);width:var(--w);height:auto;display:block;pointer-events:auto;touch-action:manipulation;filter:drop-shadow(0 3px 3px #43121f38);transition:filter .2s}
+#ks-xmas25 .ks-stocking:hover{filter:drop-shadow(0 5px 5px #43121f50) brightness(1.06)}
+#ks-xmas25 .ks-stocking img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+#ks-xmas25 .ks-ticket{box-sizing:border-box;position:absolute;top:calc(var(--thread) + 4px);left:var(--ticket-x);width:min(302px,calc(100vw - 28px));pointer-events:auto;border-radius:15px;padding:21px;background:#fffcf5;box-shadow:0 12px 40px #22102330,0 1px 4px #29031818;border:1px solid #eedecb;max-height:calc(100dvh - 165px);overflow:auto;font-size:14px;line-height:1.45}
+#ks-xmas25 .ks-ticket strong{display:block;font-size:21px;color:#a3132e;line-height:1.2;letter-spacing:-.6px;margin:3px 0 6px}
+#ks-xmas25 .ks-ticket small{font-size:12px;display:block;color:#60524d}
+#ks-xmas25 .ks-ticket .ks-close{position:absolute;right:6px;top:5px;width:32px;height:32px;display:grid;place-items:center;font:23px Arial,sans-serif}
+#ks-xmas25 .ks-code{display:flex;align-items:center;justify-content:space-between;background:white;border:1px dashed #bf8c6b;border-radius:7px;padding:9px 11px;margin:13px 0 4px}
+#ks-xmas25 .ks-code b{font-size:16px;letter-spacing:.6px;user-select:all;-webkit-user-select:all}
+#ks-xmas25 .ks-code button{color:#95223b;font-weight:700;font-size:13px;padding:3px}
+#ks-xmas25 .ks-apply{display:block;text-align:center;background:#a31632;color:#fff;border-radius:30px;padding:10px 8px;margin:14px 0 9px;font-weight:600;text-decoration:none}
+#ks-xmas25 .ks-apply:hover{background:#84102a;text-decoration:none}
+@media(max-width:1023px){#ks-xmas25{--base-w:74px;--thread:27px;--arc:4deg}}
+@media(max-width:480px){#ks-xmas25{--base-w:64px;--thread:23px;--arc:4deg}#ks-xmas25 .ks-ticket{top:calc(var(--thread) + 143px);max-height:calc(100dvh - 242px)}}
+@media(max-width:480px){#ks-xmas25.ks-xmas-home .ks-ticket{top:calc(var(--thread) + var(--w) * 2.0396 + 10px)}}
+@media(prefers-reduced-motion:reduce){#ks-xmas25 .ks-pendulum{animation:none}}
+@media print{#ks-xmas25{display:none}}
+</style>
+<div id="ks-xmas25"{% if request.page_type == 'index' %} class="ks-xmas-home"{% endif %} hidden>
+  <div class="ks-pendulum">
+    <span class="ks-thread" aria-hidden="true"></span>
+    <button type="button" class="ks-stocking" aria-label="Claim 25% off your order" aria-expanded="false" aria-controls="ks-xmas-offer">
+    <img src="{{ 'ks-christmas25-knit-7f257a4d.webp' | asset_url }}" width="480" height="979" alt="" draggable="false">
+    </button>
+  </div>
+  <section class="ks-ticket" id="ks-xmas-offer" role="region" aria-label="Your Christmas discount" hidden>
+    <button type="button" class="ks-close" aria-label="Close offer">×</button>
+    <strong>25% off your order</strong>
+    <span>Use this code at checkout.</span>
+    <div class="ks-code"><b>CHRISTMAS25</b><button type="button">Copy</button></div>
+    <small role="status" aria-live="polite"></small>
+    <a class="ks-apply" href="{{ routes.root_url }}{% unless routes.root_url == '/' %}/{% endunless %}discount/CHRISTMAS25?redirect={{ request.path | url_encode }}">Apply discount</a>
+    <small>Through Jan 3, 2027 (GMT+8). Cannot be combined with other discounts.</small>
+  </section>
+</div>
+<script>
+(()=>{
+ const el=document.getElementById('ks-xmas25');
+ if(!el||el.dataset.bound)return;
+ el.dataset.bound='1';
+ const wrapper=el.closest('.m-header__wrapper');
+ if(!wrapper)return;
+ const get=s=>el.querySelector(s);
+ const sock=get('.ks-stocking'), rope=get('.ks-thread'), ticket=get('.ks-ticket'), status=get('[role="status"]');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const gifts=[...wrapper.querySelectorAll('.ks-gift-trigger svg')];
+ const until=Date.parse('2027-01-04T00:00:00+08:00');
+ let timer,showTimer,stale=false;
+ const events=new AbortController();
+ const on=(node,event,callback)=>node.addEventListener(event,callback,{signal:events.signal});
+ function close(){
+   clearTimeout(showTimer);
+   ticket.hidden=true;sock.setAttribute('aria-expanded','false');
+ }
+ function locate(){
+   if(stale)return;
+   const icon=gifts.find(g=>g.getClientRects().length&&g.getBoundingClientRect().width);
+   if(!icon){close();el.hidden=true;return}
+   const r=icon.getBoundingClientRect(),a=wrapper.getBoundingClientRect();
+   const mid=r.left+r.width/2;
+   el.style.left=(mid-a.left)+'px';
+   const width=Math.min(302,innerWidth-28);
+   const left=innerWidth<=480?(innerWidth-width)/2:Math.max(14,mid-width-97);
+   el.style.setProperty('--ticket-x',(left-mid)+'px');
+   el.hidden=false;
+ }
+ const watcher=new ResizeObserver(locate);
+ function check(){
+   clearTimeout(timer);
+   const ms=until-Date.now();
+   if(ms<=0||!el.isConnected){
+     stale=true;close();el.hidden=true;watcher.disconnect();events.abort();return false;
+   }
+   timer=setTimeout(check,Math.min(ms,3600000));
+   return true;
+ }
+ function copy(){
+   const fallback='Enter CHRISTMAS25 at checkout.';
+   status.textContent=fallback;
+   if(navigator.clipboard?.writeText){
+     navigator.clipboard.writeText('CHRISTMAS25').then(()=>{status.textContent='Code copied!'},()=>{status.textContent=fallback});
+   }
+ }
+ function claim(){
+   if(!check())return;
+   if(!ticket.hidden){close();return}
+   clearTimeout(showTimer);
+   if(!reduced.matches&&sock.animate){
+     const offsets=[0,1,-.28,.13,0],dur={duration:670,easing:'linear'};
+     for(const target of [rope,sock]){
+       for(const a of target.getAnimations())if(a.id==='ks-tug')a.cancel();
+       const dist=innerWidth<=480?12:21;
+       const anim=target.animate(offsets.map((v,i)=>({
+         offset:[0,.25,.52,.76,1][i],easing:'ease-in-out',
+         transform:target===rope?'scaleY('+(1+v*dist/rope.offsetHeight)+')':'translateY('+v*dist+'px)'
+       })),dur);
+       anim.id='ks-tug';
+     }
+   }
+   copy();
+   showTimer=setTimeout(()=>{
+     ticket.hidden=false;sock.setAttribute('aria-expanded','true');
+     if(!reduced.matches&&ticket.animate)ticket.animate([{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'translateY(0)'}],{duration:200});
+   },reduced.matches?0:210);
+ }
+ on(sock,'click',claim);
+ on(get('.ks-code button'),'click',copy);
+ on(get('.ks-close'),'click',()=>{close();sock.focus({preventScroll:true})});
+ on(document,'keydown',event=>{if(event.key==='Escape'&&!ticket.hidden){close();sock.focus({preventScroll:true})}});
+ on(document,'pointerdown',event=>{if(!el.contains(event.target))close()});
+ on(document,'focusin',event=>{if(!el.contains(event.target))close()});
+ on(window,'pageshow',()=>{if(check())locate()});
+ on(document,'visibilitychange',check);
+ on(window,'resize',locate);
+ if(check()){
+   watcher.observe(wrapper);
+   for(const g of gifts)watcher.observe(g.parentElement);
+   locate();
+   document.fonts?.ready.then(locate);
+ }
+})();
+</script>
+{%- endif -%}
+
