@@ -184,6 +184,7 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
   width: var(--curla-wreath-size) !important;
   min-width: var(--curla-wreath-size) !important;
   height: var(--curla-wreath-size) !important;
+  margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 50%;
