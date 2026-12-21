@@ -180,6 +180,10 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] {
+  --curla-wreath-slide: 50%;
+  --curla-wreath-tag-x: 25%;
+  --curla-wreath-off-opacity: 0;
+  --curla-wreath-off-delay: 0ms;
   display: block !important;
   width: var(--curla-wreath-size) !important;
   min-width: var(--curla-wreath-size) !important;
@@ -192,8 +196,23 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
   background: var(--curla-wreath-image) center / contain no-repeat !important;
   overflow: visible !important;
   pointer-events: auto !important;
-  transform: translateX(50%);
+  transform: translateX(var(--curla-wreath-slide));
   transition: transform 260ms cubic-bezier(.2, .75, .25, 1);
+}
+
+:host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]::before {
+  position: absolute;
+  top: 34%;
+  left: var(--curla-wreath-tag-x);
+  width: 4px;
+  height: 20%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(118deg, #8a511d 0 1px, #d9a34e 1px 2px, #ffdf9b 2px 3px);
+  box-shadow: 1px 1px 2px rgb(28 19 9 / 75%);
+  transform: translateX(-50%) rotate(-8deg);
+  transform-origin: top;
+  pointer-events: none;
+  content: '';
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]::after {
@@ -203,44 +222,61 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3 {
-  top: 58%;
-  left: 25%;
+  top: 60%;
+  left: var(--curla-wreath-tag-x);
   box-sizing: border-box;
-  width: 34px;
-  padding: 3px 2px;
-  white-space: normal;
-  border: 1px solid #dab875;
-  border-radius: 5px;
-  background: #fff5df;
-  color: #741d28;
-  font: 800 9.5px/1.1 system-ui, sans-serif;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  transform: translate(-50%, -50%);
-  transition: left 260ms cubic-bezier(.2, .75, .25, 1);
+  width: clamp(32px, calc(var(--curla-wreath-size) * .31), 38px);
+  height: 33px;
+  padding: 0;
+  border: 1px solid #f6d089;
+  border-radius: 43% 43% 42% 42% / 23% 23% 31% 31%;
+  background: radial-gradient(ellipse at 24% 12%, #ba4750, transparent 61%), linear-gradient(152deg, #9b2633 15%, #5d111f 87%);
+  color: #fff6e0;
+  box-shadow: inset 0 0 0 1px rgb(255 221 145 / 25%), inset 0 -2px 3px #4b0c16, 1px 3px 5px rgb(30 15 10 / 58%);
+  font-size: 0;
+  line-height: 0;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  pointer-events: none;
+}
+
+:host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::before {
+  position: absolute;
+  inset: 7px 0 auto;
+  color: #fff6e0;
+  font: 800 11px/1 Georgia, serif;
+  letter-spacing: -.035em;
+  content: '20%';
+}
+
+:host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::after {
+  position: absolute;
+  inset: auto 0 4px;
+  color: #ffe5ad;
+  font: 800 7px/1 system-ui, sans-serif;
+  letter-spacing: .075em;
+  opacity: var(--curla-wreath-off-opacity);
+  transition: opacity 70ms linear var(--curla-wreath-off-delay);
+  content: 'OFF';
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:is(:focus-visible, [data-curla-wreath-expanded]) {
-  transform: translateX(-6px);
-}
-
-:host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:is(:focus-visible, [data-curla-wreath-expanded]) > h3 {
-  left: 50%;
+  --curla-wreath-slide: -6px;
+  --curla-wreath-off-opacity: 1;
+  --curla-wreath-off-delay: 240ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
   :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:hover {
-    transform: translateX(-6px);
-  }
-
-  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:hover > h3 {
-    left: 50%;
+    --curla-wreath-slide: -6px;
+    --curla-wreath-off-opacity: 1;
+    --curla-wreath-off-delay: 240ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"],
-  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3 {
+  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::after {
     transition: none;
   }
 }
