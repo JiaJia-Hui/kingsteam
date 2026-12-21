@@ -9,6 +9,9 @@
   const activatorSelector = 'button[part~="activator"]';
   const floatingSelector = '.floating-input-launcher__field';
   const promoSelector = 'shopify-forms-embed#app-embed-container-961213';
+  const teaserSelector = '#app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]';
+  const expandedAttribute = 'data-curla-wreath-expanded';
+  const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let host, shellRoot, runtimeRoot, button, art, hint, motion, hostScope, scope;
   const shadowChanges = new MutationObserver(bindLauncher);
   const runtimeChanges = new MutationObserver(bindLauncher);
@@ -144,6 +147,26 @@
     stylesheet.rel = 'stylesheet';
     stylesheet.href = config.dataset.styles;
     stylesheet.setAttribute('data-curla-promo-styles', '');
+    const wreath = new Image();
+    wreath.addEventListener('load', () => {
+      promo.style.setProperty('--curla-wreath-image', `url("${wreath.src}")`);
+      promo.setAttribute('data-curla-offer-wreath', '');
+      forms.addEventListener('click', event => {
+        const teaser = event.target.closest?.(teaserSelector);
+        if (!teaser) return;
+        const canHover = event.pointerType !== 'touch' && hoverPointer.matches && teaser.matches(':hover');
+        if (event.detail === 0 || canHover || teaser.hasAttribute(expandedAttribute)) {
+          teaser.removeAttribute(expandedAttribute);
+          return;
+        }
+        // A touch or non-hover pointer reveals the wreath before opening the native form.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        teaser.setAttribute(expandedAttribute, '');
+      }, true);
+    }, {once: true});
+    const cssUrl = new URL(config.dataset.styles, document.baseURI);
+    wreath.src = new URL('kingsteam-christmas-offer-wreath-20261221.webp', cssUrl).href;
     forms.append(stylesheet);
   }
 
@@ -151,6 +174,20 @@
     bindHost();
     bindPromo();
   }
+
+  function collapseWreath(event) {
+    const promo = document.querySelector(promoSelector);
+    if (!promo) return;
+    const shouldCollapse = event.type === 'keydown'
+      ? event.key === 'Escape'
+      : !event.composedPath().includes(promo);
+    if (shouldCollapse) {
+      promo.shadowRoot?.querySelector(`[${expandedAttribute}]`)?.removeAttribute(expandedAttribute);
+    }
+  }
+
+  document.addEventListener('pointerdown', collapseWreath, true);
+  document.addEventListener('keydown', collapseWreath, true);
 
   customElements.whenDefined('shopify-chat').then(() => {
     bindWidgets();
