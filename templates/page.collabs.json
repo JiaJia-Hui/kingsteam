@@ -15,17 +15,46 @@
         "af56d69d-657b-48a4-83ed-660dfd874005": {
           "type": "shopify://apps/collabs/blocks/application-page/54758706-9f25-4fa9-a553-64720a4c998b",
           "settings": {
-            "heading": "Join the KINGSTEAM community"
+            "heading": "Join the KINGSTEAM community",
+            "show_square_logo": true,
+            "show_partnership_info": true,
+            "button_text": "Apply now",
+            "number_of_images": "4",
+            "logo_position": "above",
+            "corner_style": "square",
+            "button_background_color": "#000000",
+            "button_label_color": "#ffffff",
+            "link_color": "#2c6ecb"
           }
         }
       },
       "block_order": [
         "af56d69d-657b-48a4-83ed-660dfd874005"
       ],
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_size": "h3",
+        "subheading": "",
+        "header_alignment": "center",
+        "container": "container",
+        "background_color": "",
+        "padding_top": 50,
+        "padding_bottom": 50,
+        "custom_class": ""
+      }
+    },
+    "custom_liquid_rYEEyV": {
+      "type": "custom-liquid",
+      "name": "Custom liquid",
+      "settings": {
+        "custom_liquid": "<style>\n.ks-creator{--ks-blue:#0050b5;--ks-ink:#1c2233;color:var(--ks-ink);background:#fff;font:400 16px/1.55 Satoshi,Arial,sans-serif}\n.ks-creator .ks-inner{width:min(1200px,calc(100% - 80px));margin-inline:auto}\n.ks-creator h1,.ks-creator h2,.ks-creator h3{color:inherit;font-family:Montserrat,Arial,sans-serif;font-weight:650;line-height:1.06;margin:0;text-transform:none}\n.ks-creator h1{font-size:clamp(42px,5.1vw,78px);letter-spacing:-.065em;text-wrap:balance}\n.ks-creator h2{font-size:clamp(29px,4vw,48px);letter-spacing:-.04em}\n.ks-creator h3{font-size:19px;letter-spacing:-.025em}\n.ks-creator p{margin:0}\n.ks-creator-hero{position:relative;isolation:isolate;background:#fac9d9}\n.ks-creator-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}\n.ks-creator-hero .ks-inner{min-height:min(560px,52vw);display:flex;align-items:center;padding-block:60px}\n.ks-creator-copy{width:min(46%,540px)}\n.ks-creator-copy p{max-width:410px;margin:24px 0 30px;font-size:clamp(16px,1.5vw,20px)}\n.ks-creator a.ks-creator-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid transparent;border-radius:999px;background:var(--ks-blue);color:#fff;font-weight:700;text-decoration:none}\n.ks-creator a.ks-creator-cta:hover{background:#003e89;color:#fff;text-decoration:none}\n.ks-creator a:focus-visible{outline:2px solid var(--ks-ink);outline-offset:4px}\n.ks-creator-benefits{padding-block:70px 80px}\n.ks-creator-benefits ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:32px 0 0;padding:0;list-style:none}\n.ks-creator-benefits li{border-top:3px solid var(--ks-blue);padding:20px 0 0}\n.ks-creator-benefits li p{margin-top:10px;max-width:340px}\n.ks-creator-apply{background:#edf4fc;padding-block:70px;scroll-margin-top:105px}\n.ks-creator-apply .ks-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(28px,7vw,120px)}\n.ks-creator-apply p{margin:18px 0 22px;max-width:420px}\n.ks-creator-apply ol{margin:0;padding:0 0 0 25px}\n.ks-creator-apply li{padding:0 0 16px 8px}\n.ks-creator-apply a.ks-creator-login{display:inline-block;color:var(--ks-blue);margin:14px 0 0;text-decoration:underline}\n@media(max-width:760px){\n.ks-creator .ks-inner{width:calc(100% - 40px)}\n.ks-creator-hero{display:flex;flex-direction:column}\n.ks-creator-hero .ks-inner{min-height:auto;padding-block:42px 30px}\n.ks-creator-copy{width:100%}\n.ks-creator-copy p{margin-block:19px 23px}\n.ks-creator-hero img{position:static;width:100%;height:clamp(220px,75vw,330px);object-position:76% center;order:1;z-index:auto}\n.ks-creator-benefits,.ks-creator-apply{padding-block:48px}\n.ks-creator-benefits ul,.ks-creator-apply .ks-inner{grid-template-columns:minmax(0,1fr);gap:26px}\n}\n</style>\n<div class=\"ks-creator\">\n  <section class=\"ks-creator-hero\" aria-labelledby=\"ks-creator-heading\">\n    <img src=\"{{ 'kingsteam-pantone-slide-our-story-model.webp' | asset_url }}\" alt=\"A KingSteam model with natural curls against a soft pink backdrop\" width=\"1916\" height=\"821\" fetchpriority=\"high\">\n    <div class=\"ks-inner\"><div class=\"ks-creator-copy\">\n      <h1 id=\"ks-creator-heading\">Create with KingSteam</h1>\n      <p>Share the routines that make wash day yours. We partner with creators who help people care for curls, coils, and textured hair.</p>\n      <a class=\"ks-creator-cta\" href=\"#ks-creator-apply\">Apply to collaborate</a>\n    </div></div>\n  </section>\n  <section class=\"ks-inner ks-creator-benefits\" aria-labelledby=\"ks-creator-partnership\">\n    <h2 id=\"ks-creator-partnership\">What partnership can look like</h2>\n    <ul>\n      <li><h3>Product collaborations</h3><p>Put KingSteam tools to work in wash-day routines, how-to videos, and honest product demos.</p></li>\n      <li><h3>Affiliate opportunities</h3><p>Approved partners can earn commission on eligible sales through a trackable Shopify Collabs link.</p></li>\n      <li><h3>Ongoing collaborations</h3><p>We’re open to repeat projects when your content, audience, and our products are a good fit.</p></li>\n    </ul>\n  </section>\n  <section class=\"ks-creator-apply\" id=\"ks-creator-apply\" aria-labelledby=\"ks-creator-apply-heading\">\n    <div class=\"ks-inner\">\n      <div>\n        <h2 id=\"ks-creator-apply-heading\">Apply through Shopify Collabs</h2>\n        <p>Tell us what you create and what you’d like to make with KingSteam. We review applications before offering a partnership.</p>\n        <a class=\"ks-creator-cta\" href=\"https://api.collabs.shopify.com/creator/signup/community_application/1ceabf20b23e6437?origin=THEME_EXTENSION\">Start your application</a><br>\n        <a class=\"ks-creator-login\" href=\"https://api.collabs.shopify.com/creator/login/community_application/1ceabf20b23e6437?origin=THEME_EXTENSION\">Already a member? Log in</a>\n      </div>\n      <ol>\n        <li>Connect your Instagram creator profile.</li>\n        <li>Tell us what you would create with KingSteam.</li>\n        <li>Send your application for review.</li>\n      </ol>\n    </div>\n  </section>\n</div>",
+        "custom_class": ""
+      }
     }
   },
   "order": [
-    "collabs"
+    "collabs",
+    "custom_liquid_rYEEyV"
   ]
 }
