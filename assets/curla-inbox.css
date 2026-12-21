@@ -182,8 +182,6 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] {
   --curla-wreath-slide: 50%;
   --curla-wreath-tag-x: 25%;
-  --curla-wreath-off-opacity: 0;
-  --curla-wreath-off-delay: 0ms;
   display: block !important;
   width: var(--curla-wreath-size) !important;
   min-width: var(--curla-wreath-size) !important;
@@ -222,61 +220,57 @@ button[data-curla-inbox] > :not(.curla-inbox-art, .curla-inbox-hint, .activator_
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3 {
-  top: 60%;
+  top: 61%;
   left: var(--curla-wreath-tag-x);
   box-sizing: border-box;
-  width: clamp(32px, calc(var(--curla-wreath-size) * .31), 38px);
-  height: 33px;
+  width: clamp(40px, calc(var(--curla-wreath-size) * .44), 53px);
+  height: auto;
+  aspect-ratio: 1.65;
   padding: 0;
-  border: 1px solid #f6d089;
-  border-radius: 43% 43% 42% 42% / 23% 23% 31% 31%;
-  background: radial-gradient(ellipse at 24% 12%, #ba4750, transparent 61%), linear-gradient(152deg, #9b2633 15%, #5d111f 87%);
-  color: #fff6e0;
-  box-shadow: inset 0 0 0 1px rgb(255 221 145 / 25%), inset 0 -2px 3px #4b0c16, 1px 3px 5px rgb(30 15 10 / 58%);
+  border: 0;
+  border-radius: 0;
+  background: url('./kingsteam-christmas-wood-sign-20261221.webp') center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px rgb(30 15 10 / 72%));
   font-size: 0;
   line-height: 0;
   text-align: center;
-  transform: translate(-50%, -50%) rotate(-8deg);
+  transform: translate(-50%, -50%) rotate(-5deg);
   pointer-events: none;
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::before {
   position: absolute;
-  inset: 7px 0 auto;
-  color: #fff6e0;
-  font: 800 11px/1 Georgia, serif;
+  inset: 31% 8% auto 25%;
+  color: #fff7e5;
+  font: 900 clamp(9px, calc(var(--curla-wreath-size) * .095), 11px)/1 Georgia, serif;
   letter-spacing: -.035em;
+  text-shadow: 0 1px 2px #4b1118;
   content: '20%';
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::after {
   position: absolute;
-  inset: auto 0 4px;
-  color: #ffe5ad;
-  font: 800 7px/1 system-ui, sans-serif;
-  letter-spacing: .075em;
-  opacity: var(--curla-wreath-off-opacity);
-  transition: opacity 70ms linear var(--curla-wreath-off-delay);
+  inset: 66% 8% auto 25%;
+  color: #fff7e5;
+  font: 900 clamp(6px, calc(var(--curla-wreath-size) * .064), 7.5px)/1 system-ui, sans-serif;
+  letter-spacing: .045em;
+  text-shadow: 0 1px 2px #4b1118;
   content: 'OFF';
 }
 
 :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:is(:focus-visible, [data-curla-wreath-expanded]) {
   --curla-wreath-slide: -6px;
-  --curla-wreath-off-opacity: 1;
-  --curla-wreath-off-delay: 240ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
   :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"]:hover {
     --curla-wreath-slide: -6px;
-    --curla-wreath-off-opacity: 1;
-    --curla-wreath-off-delay: 240ms;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"],
-  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] > h3::after {
+  :host([data-curla-offer-wreath]) #app-embed[data-current-step="tease"][data-position^="right-"] button[data-testid="form-teaser"][aria-label="20% off"] {
     transition: none;
   }
 }
