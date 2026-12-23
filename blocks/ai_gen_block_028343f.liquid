@@ -6,7 +6,7 @@
 {%- capture black_friday_end -%}{%- render 'black-friday-end' -%}{%- endcapture -%}
 {%- assign black_friday_end = black_friday_end | plus: 0 -%}
 {%- assign slider_timestamp = 'now' | date: '%s' | plus: 0 -%}
-{%- assign christmas_until = 1797921660 -%}
+{%- assign christmas_until = 1798387200 -%}
 {%- assign christmas_hero = false -%}
 {%- if request.page_type == 'index' and slider_timestamp < christmas_until -%}
   {%- assign christmas_hero = true -%}
