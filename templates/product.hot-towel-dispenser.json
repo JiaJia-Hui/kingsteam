@@ -71,6 +71,12 @@
             "show_gift_card_recipient": true
           }
         },
+        "custom_liquid_GRXQrp": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.handle == 'kingsteam-hot-towel-dispenser' and product.available == false -%}\n  {%- assign dl05 = all_products['kingsteam-hot-towel-dispenser-dl-05'] -%}\n  {%- if dl05 != blank and dl05.available -%}\n    <style>\n      .ks-towel-alternative { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid #e3d3a7; border-radius: 10px; background: #fdf7e8; color: #332a25; font-family: var(--font-body-family, inherit); font-size: 14px; line-height: 1.45; }\n      .ks-towel-alternative img { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 5px; object-fit: contain; background: #f3f3f3; }\n      .ks-towel-alternative p { margin: 0; }\n      .ks-towel-alternative strong { font-family: var(--font-heading-family, inherit); }\n      .ks-towel-alternative a { display: inline-block; padding: 6px 0; color: #284768; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }\n      .ks-towel-alternative a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }\n    </style>\n    <aside class=\"ks-towel-alternative\" aria-label=\"Available alternative\">\n      {%- if dl05.featured_image != blank -%}\n        {{ dl05.featured_image | image_url: width: 168 | image_tag: widths: '56, 112, 168', sizes: '56px', loading: 'lazy', alt: '' }}\n      {%- endif -%}\n      <div>\n        <p><strong>DL-05 Hot Towel Dispenser</strong></p>\n        <p>3 heat settings plus cool mode. Includes 50 face towels.</p>\n        <a href=\"{{ dl05.url }}\">Shop the DL-05 <span aria-hidden=\"true\">&rarr;</span></a>\n      </div>\n    </aside>\n  {%- endif -%}\n{%- endif -%}"
+          }
+        },
         "rating_UwM4Yg": {
           "type": "rating",
           "settings": {}
@@ -117,6 +123,7 @@
         "visitors_iebkP6",
         "variant_picker",
         "buy_buttons",
+        "custom_liquid_GRXQrp",
         "rating_UwM4Yg",
         "shipping_T6i4ny",
         "collapsible_tab_NBcE6z",
@@ -142,6 +149,10 @@
         "sticky_atc_compare": false
       }
     },
+    "ks_hot_towel_detail": {
+      "type": "ks-hot-towel-detail",
+      "settings": {}
+    },
     "17629351106d35bb0b": {
       "type": "ks-unified-product-reviews",
       "blocks": {
@@ -162,10 +173,6 @@
         "heading": "Customer Reviews",
         "initial_limit": 10
       }
-    },
-    "ks_hot_towel_detail": {
-      "type": "ks-hot-towel-detail",
-      "settings": {}
     }
   },
   "order": [
