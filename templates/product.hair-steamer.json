@@ -68,6 +68,12 @@
             "show_gift_card_recipient": true
           }
         },
+        "custom_liquid_zWKBBk": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.id == 6867794788502 -%}\n  {%- assign care_kit = all_products['2-in-1-hair-and-facial-steamer-care-ritual-kit'] -%}\n  <style>\n    .ks-steamer-box {\n      padding: 14px;\n      border: 1px solid #dcd4ca;\n      border-radius: 10px;\n      background: #faf7f2;\n      color: #332a25;\n      font-family: var(--font-body-family, inherit);\n      font-size: 14px;\n      line-height: 1.45;\n    }\n    .ks-steamer-box h2 {\n      margin: 0 0 4px;\n      color: inherit;\n      font-family: var(--font-heading-family, inherit);\n      font-size: 15px;\n      font-weight: 700;\n      line-height: 1.35;\n    }\n    .ks-steamer-box p { margin: 0; }\n    .ks-steamer-box__kit {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      margin-top: 12px;\n      padding-top: 10px;\n      border-top: 1px solid #dcd4ca;\n    }\n    .ks-steamer-box__kit img {\n      flex: 0 0 52px;\n      width: 52px;\n      height: 52px;\n      border-radius: 5px;\n      object-fit: contain;\n      background: #f3f3f3;\n    }\n    .ks-steamer-box__link {\n      display: inline-block;\n      padding: 5px 0;\n      color: #284768;\n      text-decoration: underline;\n      text-underline-offset: 3px;\n      font-weight: 700;\n    }\n    .ks-steamer-box__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }\n  </style>\n  <section class=\"ks-steamer-box\" aria-labelledby=\"KsSteamerBox-{{ product.id }}\">\n    <h2 id=\"KsSteamerBox-{{ product.id }}\">What’s in the box</h2>\n    <p>One steamer base, a hands-free hair hood and an adjustable facial nozzle. Both attachments are included.</p>\n    {%- if care_kit != blank and care_kit.available -%}\n      <div class=\"ks-steamer-box__kit\">\n        {%- if care_kit.featured_image != blank -%}\n          {{ care_kit.featured_image | image_url: width: 156 | image_tag: widths: '52, 104, 156', sizes: '52px', loading: 'lazy', alt: '' }}\n        {%- endif -%}\n        <div>\n          <p>The Care Ritual Kit adds a boxed set of hair and self-care accessories.</p>\n          <a class=\"ks-steamer-box__link\" href=\"{{ care_kit.url }}\">View the Care Ritual Kit <span aria-hidden=\"true\">&rarr;</span></a>\n        </div>\n      </div>\n    {%- endif -%}\n  </section>\n{%- endif -%}"
+          }
+        },
         "addons": {
           "type": "addons",
           "settings": {
@@ -125,6 +131,7 @@
         "1bfc8830-45fe-4840-b192-262d4a0ed107",
         "variant_picker",
         "buy_buttons",
+        "custom_liquid_zWKBBk",
         "addons",
         "98eecea7-1e9e-46dd-8fc4-b00c7702dbda",
         "95858a21-0a8c-42d1-be95-cd4f1797f5fc",
@@ -150,6 +157,55 @@
         "sticky_atc_wishtlist": false,
         "sticky_atc_compare": false
       }
+    },
+    "ks_product_story": {
+      "type": "ks-pdp-detail",
+      "settings": {}
+    },
+    "image_comparison_7zamyF": {
+      "type": "image-comparison",
+      "blocks": {
+        "image_eMN4df": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/2242bfc8-7d8c-42bf-ae59-f229857c6092.jpg",
+            "image_mobile": "shopify://shop_images/2242bfc8-7d8c-42bf-ae59-f229857c6092_d40043c1-4830-4a28-85ef-905577147c73.jpg",
+            "heading": "Before"
+          }
+        },
+        "image_zqkNH4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/c8ed5c8e-9d99-4b5f-b4a8-08fc877b7219.jpg",
+            "image_mobile": "shopify://shop_images/c8ed5c8e-9d99-4b5f-b4a8-08fc877b7219_416485ff-90cc-44b6-82bf-175c33d18d4a.jpg",
+            "heading": "After"
+          }
+        }
+      },
+      "block_order": [
+        "image_eMN4df",
+        "image_zqkNH4"
+      ],
+      "name": "Before/after image slider",
+      "settings": {
+        "container": "container-fluid",
+        "color_scheme": "scheme-6b1359fd-0c64-48f5-bf30-9cc3d526d779",
+        "heading": "",
+        "heading_size": "h3",
+        "subheading": "",
+        "description": "",
+        "header_alignment": "center",
+        "layout": "horizontal",
+        "image_height": "adapt",
+        "padding_top": 46,
+        "padding_bottom": 50,
+        "custom_class": "",
+        "enable_preload_image": false
+      }
+    },
+    "ks_flagship_after_comparison": {
+      "type": "ks-flagship-steamer-details",
+      "settings": {}
     },
     "custom_content_nLaLwh": {
       "type": "custom-content",
@@ -196,47 +252,6 @@
         "padding_bottom": 50,
         "enable_preload_image": false,
         "custom_class": ""
-      }
-    },
-    "image_comparison_7zamyF": {
-      "type": "image-comparison",
-      "blocks": {
-        "image_eMN4df": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/2242bfc8-7d8c-42bf-ae59-f229857c6092.jpg",
-            "image_mobile": "shopify://shop_images/2242bfc8-7d8c-42bf-ae59-f229857c6092_d40043c1-4830-4a28-85ef-905577147c73.jpg",
-            "heading": "Before"
-          }
-        },
-        "image_zqkNH4": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/c8ed5c8e-9d99-4b5f-b4a8-08fc877b7219.jpg",
-            "image_mobile": "shopify://shop_images/c8ed5c8e-9d99-4b5f-b4a8-08fc877b7219_416485ff-90cc-44b6-82bf-175c33d18d4a.jpg",
-            "heading": "After"
-          }
-        }
-      },
-      "block_order": [
-        "image_eMN4df",
-        "image_zqkNH4"
-      ],
-      "name": "Before/after image slider",
-      "settings": {
-        "container": "container-fluid",
-        "color_scheme": "scheme-6b1359fd-0c64-48f5-bf30-9cc3d526d779",
-        "heading": "",
-        "heading_size": "h3",
-        "subheading": "",
-        "description": "",
-        "header_alignment": "center",
-        "layout": "horizontal",
-        "image_height": "adapt",
-        "padding_top": 46,
-        "padding_bottom": 50,
-        "custom_class": "",
-        "enable_preload_image": false
       }
     },
     "blocks_jcpQxR": {
@@ -293,14 +308,6 @@
         "ai_gen_block_1049ae1_YqeNbp"
       ],
       "name": "Full width image",
-      "settings": {}
-    },
-    "ks_product_story": {
-      "type": "ks-pdp-detail",
-      "settings": {}
-    },
-    "ks_flagship_after_comparison": {
-      "type": "ks-flagship-steamer-details",
       "settings": {}
     },
     "ks_customer_reviews": {
