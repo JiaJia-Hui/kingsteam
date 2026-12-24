@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "16341791918a8fdfdd": {
@@ -37,8 +46,15 @@
             "sale_badge_type": "percentage"
           }
         },
+        "custom_liquid_Nyq9jX": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.id == 11113161752922 -%}\n  <style>\n    .ks-dl05-buy-summary {\n      padding: 12px;\n      border: 1px solid #e3d3a7;\n      border-radius: 10px;\n      background: #fdf7e8;\n      color: #332a25;\n      font-family: var(--font-body-family, inherit);\n      line-height: 1.4;\n    }\n    .ks-dl05-buy-summary dl {\n      display: grid;\n      grid-template-columns: repeat(3, minmax(0, 1fr));\n      gap: 8px;\n      margin: 0;\n    }\n    .ks-dl05-buy-summary dt {\n      font-family: var(--font-heading-family, inherit);\n      font-size: 13px;\n      font-weight: 700;\n    }\n    .ks-dl05-buy-summary dd {\n      margin: 2px 0 0;\n      color: #54483c;\n      font-size: 12px;\n    }\n    .ks-dl05-buy-summary__notes {\n      display: flex;\n      flex-wrap: wrap;\n      align-items: baseline;\n      gap: 0 14px;\n      margin-top: 8px;\n      padding-top: 7px;\n      border-top: 1px solid #e3d3a7;\n      font-size: 12px;\n    }\n    .ks-dl05-buy-summary__notes p { margin: 0; }\n    .ks-dl05-buy-summary__notes a {\n      display: inline-block;\n      padding: 4px 0;\n      color: #284768;\n      text-decoration: underline;\n      text-underline-offset: 3px;\n    }\n    .ks-dl05-buy-summary__notes a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }\n  </style>\n  <section class=\"ks-dl05-buy-summary\" aria-label=\"DL-05 at a glance\">\n    <dl>\n      <div><dt>3 heat settings</dt><dd>Plus cool mode</dd></div>\n      <div><dt>50 towels included</dt><dd>30 standard + 20 thick</dd></div>\n      <div><dt>560 mL</dt><dd>Water tank</dd></div>\n    </dl>\n    <div class=\"ks-dl05-buy-summary__notes\">\n      <p>For cool towels, add chilled purified water.</p>\n      <a href=\"mailto:official@kingsteam.com?subject=DL-05%20refill%20cartridges\">Ask about refills</a>\n    </div>\n  </section>\n{%- endif -%}"
+          }
+        },
         "visitors_iebkP6": {
           "type": "visitors",
+          "disabled": true,
           "settings": {
             "color_scheme": "",
             "live_views_text": "{count_number} people are viewing this right now",
@@ -87,6 +103,7 @@
         "title",
         "judge_me_reviews_preview_badge_xeHjiP",
         "price",
+        "custom_liquid_Nyq9jX",
         "visitors_iebkP6",
         "variant_picker",
         "buy_buttons",
@@ -113,6 +130,10 @@
         "sticky_atc_compare": false
       }
     },
+    "dl05_detail": {
+      "type": "ks-dl05-detail",
+      "settings": {}
+    },
     "17629351106d35bb0b": {
       "type": "ks-unified-product-reviews",
       "blocks": {
@@ -133,10 +154,6 @@
         "heading": "Customer Reviews",
         "initial_limit": 10
       }
-    },
-    "dl05_detail": {
-      "type": "ks-dl05-detail",
-      "settings": {}
     }
   },
   "order": [
