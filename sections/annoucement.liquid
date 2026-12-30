@@ -87,13 +87,23 @@
             width: min(20vw, 84px);
             background-position: center 42%;
           }
-          #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__content {
-            padding-inline: 22vw 2vw;
-            font-size: clamp(11px, 3.3vw, 16px);
+          #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__item .m-announcement-bar__content {
+            padding-inline: 22vw 1vw;
+            font-size: clamp(10.5px, 3.2vw, 16px);
+            letter-spacing: 0;
           }
-          #m-announcement--{{ section.id }}[data-new-year] .ks-new-year-greeting {
-            padding-inline: 22vw;
+          #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__item .ks-new-year-greeting {
+            padding-inline: 22vw 18vw;
             font-size: clamp(13px, 3.5vw, 17px);
+            letter-spacing: .1em;
+          }
+        }
+        @media (max-width: 359px) {
+          #m-announcement--{{ section.id }}[data-new-year]::after {
+            width: 17vw;
+          }
+          #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__item .m-announcement-bar__content {
+            padding-inline: 19vw 1vw;
           }
         }
       {% endif %}

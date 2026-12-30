@@ -96,6 +96,13 @@
     --color-background: 255, 255, 255;
     --color-background-2: 255, 255, 255;
   }
+  #m-theme[data-ks-page-tone] .m-header :is(.m-header__desktop, .m-header__mobile, .m-header__bg) {
+    --color-foreground: 47, 39, 28;
+    background-color: rgb(var(--color-background));
+  }
+  #m-theme[data-ks-page-tone="best-sellers"] .m-header .m-logo img {
+    filter: none;
+  }
   :root {
     --logo-width-desktop: {{ section.settings.logo_max_width }}px;
     --logo-width-mobile: {{ section.settings.mobile_logo_max_width }}px;
@@ -103,13 +110,15 @@
     --logo-height-sticky: {{ section.settings.sticky_logo_max_width | divided_by: logo_aspect_ratio }}px;
     --header-transparent-text-color: {{ section.settings.transparent_text_color.red }}, {{ section.settings.transparent_text_color.green }}, {{ section.settings.transparent_text_color.blue }};
   }
-  {% if logo_reference_prefix == 'asset:' %}
-    @media (max-width: 374px) {
-      .m-header__mobile .m-logo--mobile {
-        padding-inline: 0 14px;
-      }
+  @media (max-width: 639px) {
+    .m-header .m-header__mobile > .m-logo--mobile {
+      min-width: 0;
+      padding-inline: 8px 12px;
     }
-  {% endif %}
+    .m-header__mobile > .m-logo--mobile a {
+      max-width: 100%;
+    }
+  }
 {% endstyle %}
 <m-header
   data-section-id="{{ section.id }}"
