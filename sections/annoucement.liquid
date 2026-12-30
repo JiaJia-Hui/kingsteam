@@ -23,7 +23,7 @@
     {%- assign greeting_end = greeting_end | plus: 0 -%}
     {%- assign now_seconds = 'now' | date: '%s' | plus: 0 -%}
     {%- assign new_year = false -%}
-    {%- if request.page_type == 'index' and now_seconds < greeting_end -%}
+    {%- if now_seconds < greeting_end -%}
       {%- assign new_year = true -%}
     {%- endif -%}
     {% style %}
@@ -50,24 +50,21 @@
         #m-announcement--{{ section.id }}[data-new-year]::before {
           content: none;
         }
-        #m-announcement--{{ section.id }} .ks-new-year-greeting {
-          position: relative;
-          display: grid;
-          place-items: center;
-          min-height: 40px;
-          padding: 0;
-          margin: 0;
+        #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__content {
           color: #fff;
-          font-size: clamp(13px, 3.5vw, 17px);
           font-weight: 600;
-          line-height: 1.2;
-          letter-spacing: .14em;
           text-shadow: 0 1px 3px #802369;
         }
-        #m-announcement--{{ section.id }} .ks-new-year-greeting::before {
+        #m-announcement--{{ section.id }} .ks-new-year-greeting {
+          font-size: clamp(13px, 3.5vw, 17px);
+          letter-spacing: .14em;
+        }
+        #m-announcement--{{ section.id }}[data-new-year]::after {
           content: "";
           position: absolute;
           left: 4%;
+          top: 0;
+          pointer-events: none;
           width: 94px;
           height: 40px;
           background: url('{{ 'ks-new-year-balloons-2027.png' | asset_url }}') center 45% / 100% auto no-repeat;
@@ -75,11 +72,28 @@
                       linear-gradient(180deg, transparent, black 12%, black 89%, transparent);
           mask-composite: intersect;
         }
+        @media (min-width: 750px) and (max-width: 1100px) {
+          #m-announcement--{{ section.id }}[data-new-year] .m-slider-controls__button-prev {
+            left: 100px;
+          }
+          #m-announcement--{{ section.id }}[data-new-year]::after {
+            left: 1%;
+            width: 80px;
+          }
+        }
         @media (max-width: 749px) {
-          #m-announcement--{{ section.id }} .ks-new-year-greeting::before {
+          #m-announcement--{{ section.id }}[data-new-year]::after {
             left: 2%;
             width: min(20vw, 84px);
             background-position: center 42%;
+          }
+          #m-announcement--{{ section.id }}[data-new-year] .m-announcement-bar__content {
+            padding-inline: 22vw 2vw;
+            font-size: clamp(11px, 3.3vw, 16px);
+          }
+          #m-announcement--{{ section.id }}[data-new-year] .ks-new-year-greeting {
+            padding-inline: 22vw;
+            font-size: clamp(13px, 3.5vw, 17px);
           }
         }
       {% endif %}
@@ -94,10 +108,6 @@
         style="--border-width: 1px"
       {% endif %}
     >
-      {% if new_year %}
-        <div class="ks-new-year-greeting">HAPPY NEW YEAR</div>
-        <template data-regular-announcements>
-      {% endif %}
       <m-announcement-bar
         data-enable-slider="{{ enable_slider }}"
         {% if enable_slider %}
@@ -109,18 +119,19 @@
           <div class="m-announcement-bar__wrapper{% if enable_slider %} swiper-container{% endif %}">
             <div class="m-announcement-bar__inner{% if enable_slider %} swiper-wrapper{% endif %}">
               {% for block in section.blocks %}
+                {% if block.settings.message == blank %}{% continue %}{% endif %}
                 <div class="m-announcement-bar__item{% if enable_slider %} swiper-slide{% endif %}">
                   {% if block.settings.message_link != blank %}
                     <a href="{{ block.settings.message_link }}" class="m-announcement-bar__link"></a>
                   {% endif %}
-                  {% if block.settings.message != blank %}
-                    <div class="m-announcement-bar__content">
-                      {% if block.settings.message == '25% OFF for CHRISTMAS TIME!!!!' %}
-                        Discover KingSteam Hair &amp; Beauty
-                      {% else %}
-                        {{ block.settings.message }}
-                      {% endif %}
-                    </div>
+                  {% if block.settings.message == 'HAPPY NEW YEAR' %}
+                    {% if new_year %}
+                      <div class="m-announcement-bar__content ks-new-year-greeting">{{ block.settings.message }}</div>
+                    {% else %}
+                      <div class="m-announcement-bar__content">Discover KingSteam Hair &amp; Beauty</div>
+                    {% endif %}
+                  {% else %}
+                    <div class="m-announcement-bar__content">{{ block.settings.message }}</div>
                   {% endif %}
                 </div>
               {% endfor %}
@@ -131,7 +142,6 @@
           {% endif %}
         </div>
       </m-announcement-bar>
-      {% if new_year %}</template>{% endif %}
       {% if section.settings.show_close %}
         <div class="m-announcement-bar__close m:flex m:items-center">
           <svg
@@ -156,20 +166,21 @@
       <script>
         (() => {
           const bar = document.getElementById('m-announcement--{{ section.id }}');
-          const end = Number(bar.dataset.newYear) * 1000;
+          const greetingEnd = Number(bar.dataset.newYear) * 1000;
           let timer;
           function checkEnd() {
             clearTimeout(timer);
             if (!bar.isConnected || !bar.hasAttribute('data-new-year')) return;
-            const remaining = end - Date.now();
+            const remaining = greetingEnd - Date.now();
             if (remaining > 0) {
               timer = setTimeout(checkEnd, Math.min(remaining, 86400000));
               return;
             }
             bar.removeAttribute('data-new-year');
-            const regular = bar.querySelector('[data-regular-announcements]');
-            bar.querySelector('.ks-new-year-greeting').replaceWith(regular.content);
-            regular.remove();
+            bar.querySelectorAll('.ks-new-year-greeting').forEach(greeting => {
+              greeting.classList.remove('ks-new-year-greeting');
+              greeting.textContent = 'Discover KingSteam Hair & Beauty';
+            });
             document.removeEventListener('visibilitychange', checkEnd);
             window.removeEventListener('pageshow', checkEnd);
           }
