@@ -1,16 +1,15 @@
 {{ 'footer.css' | asset_url | stylesheet_tag }}
+{{ 'kingsteam-home.css' | asset_url | stylesheet_tag }}
 {%- if section.settings.show_currency_selector
   or section.settings.show_country_selector
   or section.settings.show_language_selector
 -%}
   <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
-<m-footer class="m-footer m:block" data-section-type="footer" data-section-id="{{ section.id }}">
-  {% render 'footer-blocks',
-    blocks: section.blocks,
-    bordered: section.settings.bordered,
-    container: section.settings.container
-  %}
+<m-footer class="m-footer m:block ks-storefront-footer" data-section-type="footer" data-section-id="{{ section.id }}">
+  <div class="ks-home-refresh">
+    {% render 'kingsteam-storefront-footer' %}
+  </div>
   {% render 'footer-design', container: section.settings.container %}
 </m-footer>
 <script src="{{ 'footer.js' | asset_url }}" defer="defer"></script>

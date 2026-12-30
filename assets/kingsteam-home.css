@@ -1,4 +1,5 @@
-.template-index {
+.template-index,
+.ks-storefront-footer {
   --ks-concept-blue: #0a4fab;
   --ks-concept-sky: #9ebfe8;
   --ks-concept-pink: #e5adc9;
@@ -328,7 +329,7 @@
 .ks-home-refresh .values span, .ks-home-refresh .values a { color: var(--muted); font-size: 14px; }
 .ks-home-refresh .values a span { display: inline; }
 .ks-home-refresh .footer { background: var(--ks-concept-gold); }
-.template-index:has([data-ks-home-editorial] #newsletter) .m-footer--bottom {
+.ks-storefront-footer .m-footer--bottom {
   --color-foreground: 9, 15, 31;
   background: var(--ks-concept-gold);
   border-top: 1px solid rgb(9 15 31 / 23%);
@@ -485,6 +486,3 @@
 .ks-home-refresh .signup form { display: block; }
 .ks-home-refresh section[id], .ks-home-refresh[id] { scroll-margin-top: 110px; }
 .ks-home-refresh dialog:not([open]) { display: none; }
-body:has(.ks-home-refresh #newsletter) [id^="shopify-section-"][id$="__blocks_pBn6yW"],
-body:has(.ks-home-refresh #newsletter) [id^="shopify-section-"][id$="__newsletter_AhdNBf"],
-body:has(.ks-home-refresh #newsletter) m-footer .m-footer--middle { display: none; }
