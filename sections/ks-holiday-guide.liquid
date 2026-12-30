@@ -1,3 +1,7 @@
+{%- comment -%}2027-01-01 00:00 in Beijing, exclusive.{%- endcomment -%}
+{%- assign guide_end = 1798732800 -%}
+{%- assign now_seconds = 'now' | date: '%s' | plus: 0 -%}
+{%- if now_seconds < guide_end -%}
 {%- liquid
   assign names = 'For Curly Hair|For Self-Care|For Everyone' | split: '|'
   assign photos = 'ks-gg-curls-7de09a81.png|ks-gg-self-c318f27a.png|ks-gg-everyone-0d21050f.png' | split: '|'
@@ -14,7 +18,7 @@
   endcapture
   assign everyone = hair | append: '|' | append: home | append: '|' | append: care | split: '|' | uniq
 -%}
-<ks-gift-guide id="holiday-gift-guide" aria-labelledby="gg-title-{{ section.id }}" role="region">
+<ks-gift-guide id="holiday-gift-guide" data-until="{{ guide_end }}" aria-labelledby="gg-title-{{ section.id }}" role="region">
   <div class="gg-wrap">
     <div class="gg-intro">
       <h2 id="gg-title-{{ section.id }}">WRAPPED WITH CARE</h2>
@@ -173,6 +177,19 @@ body:not(:has(#ks-snow[data-scene="snow"])) #holiday-gift-guide .gg-powder{visib
 if(!customElements.get('ks-gift-guide')){
   customElements.define('ks-gift-guide',class extends HTMLElement{
     connectedCallback(){
+      const checkEnd=()=>{
+        clearTimeout(this.endTimer);
+        const remaining=Number(this.dataset.until)*1000-Date.now();
+        if(remaining<=0){this.remove();return;}
+        this.endTimer=setTimeout(checkEnd,Math.min(remaining,86400000));
+      };
+      checkEnd();
+      if(!this.isConnected)return;
+      this.expiry?.abort();
+      this.expiry=new AbortController();
+      const options={signal:this.expiry.signal};
+      document.addEventListener('visibilitychange',checkEnd,options);
+      window.addEventListener('pageshow',checkEnd,options);
       if(this.ready){this.resumeGifts();return;}
       if(this.querySelectorAll('.gg-results').length!==3){
         document.addEventListener('DOMContentLoaded',()=>this.connectedCallback(),{once:true});
@@ -346,10 +363,16 @@ if(!customElements.get('ks-gift-guide')){
         dots.forEach((d,i)=>d.setAttribute('aria-pressed',String(i===index)));
       },{passive:true});
     }
-    disconnectedCallback(){this.stopWatch?.();this.stopSnow?.()}
+    disconnectedCallback(){
+      clearTimeout(this.endTimer);
+      this.expiry?.abort();
+      this.stopWatch?.();
+      this.stopSnow?.();
+    }
   });
 }
 </script>
+{%- endif -%}
 {% schema %}
 {"name":"Holiday gift guide","limit":1,"enabled_on":{"templates":["index"]},"settings":[],"presets":[{"name":"Holiday gift guide"}]}
 {% endschema %}
