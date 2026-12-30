@@ -92,6 +92,12 @@
 %}
 
 {% style %}
+  {% if page.handle == 'all-products' or template.suffix == 'all-products' %}
+    .m-header :is(.m-header__desktop, .m-header__mobile, .m-header__bg) {
+      --color-background: 255, 255, 255;
+      --color-background-2: 255, 255, 255;
+    }
+  {% endif %}
   :root {
     --logo-width-desktop: {{ section.settings.logo_max_width }}px;
     --logo-width-mobile: {{ section.settings.mobile_logo_max_width }}px;
