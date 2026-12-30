@@ -17,7 +17,7 @@
         "item_WTPGEz": {
           "type": "item",
           "settings": {
-            "message": "25% OFF for CHRISTMAS TIME!!!!",
+            "message": "HAPPY NEW YEAR",
             "message_link": ""
           }
         },
@@ -28,10 +28,10 @@
             "message_link": ""
           }
         },
-        "item_R3FJEK": {
+        "item_new_customer": {
           "type": "item",
           "settings": {
-            "message": "Winter Sale Is On Now",
+            "message": "Welcome! Enjoy 20% OFF Your First Order.",
             "message_link": ""
           }
         }
@@ -39,13 +39,13 @@
       "block_order": [
         "item_WTPGEz",
         "item_Kp4CKp",
-        "item_R3FJEK"
+        "item_new_customer"
       ],
       "settings": {
         "container": "container",
         "color_scheme": "scheme-6b1359fd-0c64-48f5-bf30-9cc3d526d779",
         "show_announcement": true,
-        "homepage_only": true,
+        "homepage_only": false,
         "show_close": false,
         "show_divider": false,
         "show_nav": true,
