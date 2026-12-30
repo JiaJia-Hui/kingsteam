@@ -13,6 +13,7 @@
   "sections": {
     "blocks_pBn6yW": {
       "type": "_blocks",
+      "disabled": true,
       "blocks": {
         "ai_gen_block_1049ae1_XFnKkY": {
           "type": "ai_gen_block_1049ae1",
@@ -33,6 +34,7 @@
     },
     "newsletter_AhdNBf": {
       "type": "newsletter",
+      "disabled": true,
       "name": "Newsletter",
       "settings": {
         "container": "container-fluid",
